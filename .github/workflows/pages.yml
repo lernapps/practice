@@ -27,16 +27,16 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@db54ae49d9d00d792edd9d78c48fc573b8815491 # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@99bd72c1b4566b14370064bf9e43b15df78fedf7 # main
     with:
-      tooling-ref: db54ae49d9d00d792edd9d78c48fc573b8815491 # the classifier of the same commit
+      tooling-ref: 99bd72c1b4566b14370064bf9e43b15df78fedf7 # the classifier of the same commit
 
   build: # builds and checks the site
     needs: changes
     if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: lernapps/tooling/actions/site-check@db54ae49d9d00d792edd9d78c48fc573b8815491 # main
+      - uses: lernapps/tooling/actions/site-check@99bd72c1b4566b14370064bf9e43b15df78fedf7 # main
 
   deploy:
     if: github.ref == 'refs/heads/main' && needs.changes.outputs.site == 'true'
@@ -48,7 +48,7 @@ jobs:
       group: gh-pages
       cancel-in-progress: false
     steps:
-      - uses: lernapps/tooling/actions/site-deploy@db54ae49d9d00d792edd9d78c48fc573b8815491 # main
+      - uses: lernapps/tooling/actions/site-deploy@99bd72c1b4566b14370064bf9e43b15df78fedf7 # main
         with:
           keep: i/ # the previews of the submissions (submission.yml)
 
