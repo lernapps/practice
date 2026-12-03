@@ -26,7 +26,7 @@
   "type": "module",
   "scripts": {
     "build": "./scripts/build.sh",
-    "check": "site-check --site /practice/",
+    "check": "site-check --site /practice/ && node --test --test-reporter=spec \"test/site/*.test.ts\"",
     "test": "node --test --test-reporter=spec \"test/*.test.ts\"",
     "try": "node scripts/try.ts",
     "prepack": "node scripts/dist-skills.ts"
@@ -40,7 +40,7 @@
     "marked": "18.2.1"
   },
   "dependencies": {
-    "@lernapps/tooling": "0.21.1"
+    "@lernapps/tooling": "0.21.2"
   },
   "lernapps": {
     "planTemplate": "guidance/plan-template.md"

@@ -1,7 +1,8 @@
-// Unit tests for browser-safe in-memory ZIP inspection and unpacking (actions/lib/zip-core.ts).
+// Unit tests for browser-safe in-memory ZIP inspection and unpacking (actions/lib/zip-core.ts) and store helpers.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { unpackZipMemory } from "../actions/lib/zip-core.ts";
+import { appSlug } from "../player/store.ts";
 import { buildZip } from "./zip-builder.ts";
 
 const MINIMAL_ENTRIES = [
@@ -58,5 +59,13 @@ describe("unpackZipMemory (browser-safe ZIP + SVG checks)", () => {
     const corrupt = buildZip([{ ...MINIMAL_ENTRIES[0]!, crc: 0x12345678 }, ...MINIMAL_ENTRIES.slice(1)]);
     const r2 = await unpackZipMemory(corrupt);
     assert.ok(r2.problems.some((p) => p.code === "checksum"));
+  });
+});
+
+describe("player store helpers", () => {
+  it("normalises German titles into safe offline filenames", () => {
+    assert.equal(appSlug("Bruchrechnen – Übung 5. Klasse!"), "bruchrechnen-uebung-5-klasse");
+    assert.equal(appSlug("Größen & Maße"), "groessen-masse");
+    assert.equal(appSlug("   "), "lernapp");
   });
 });
