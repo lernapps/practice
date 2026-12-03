@@ -25,20 +25,23 @@ const TOOLING = ["lernapps-content-questions", "lernapps-exercise-patterns", "le
 const ARCHETYPE = ["lernapps-explainer", "lernapps-explainer-design"];
 
 describe("docs/llms.txt", () => {
-  it("is short: the first instruction only", () => {
-    assert.ok(guide.split("\n").length <= 25, `${guide.split("\n").length} lines`);
+  it("is short: the first routing instruction only", () => {
+    assert.ok(guide.split("\n").length <= 30, `${guide.split("\n").length} lines`);
     assert.ok(!/^## \d/m.test(guide), "no numbered steps of a process");
   });
-  it("starts the app with `npx --yes @lernapps/practice init <anlass>`, which writes the plan template", () => {
+  it("starts shell apps with `npx --yes @lernapps/practice init <anlass>`, which writes the plan template", () => {
     assert.ok(guide.includes("npx --yes @lernapps/practice init <anlass>"));
     assert.ok(guide.includes(".vibe/plans/01-<anlass>.md"));
     assert.ok(existsSync(join(root, TEMPLATE)));
   });
-  it("downloads nothing: no address, no curl", () => {
-    assert.ok(!/https?:\/\//.test(guide.replace(/^>.*$/m, "")), "an address in the instruction");
+  it("routes browser chats without npx to the static agent bundle and local player", () => {
+    assert.ok(guide.includes("https://lernapps.net/practice/agent/guide.md"));
+    assert.ok(guide.includes("https://lernapps.net/practice/agent/explainer.v1.schema.json"));
+    assert.ok(guide.includes("https://lernapps.net/practice/agent/lernapps-practice-kit.zip"));
+    assert.ok(guide.includes("https://lernapps.net/practice/open/"));
     assert.ok(!/curl/.test(guide));
   });
-  it("names the prerequisite and says to read the template in full and follow it", () => {
+  it("names the prerequisite for the shell path and says to read the template in full and follow it", () => {
     assert.match(guide, /Node 22\.18/);
     assert.match(guide, /git/);
     assert.match(guide, /npm-Registry/);

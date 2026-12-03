@@ -290,3 +290,44 @@ sequenceDiagram
     preview->>tooling: for a pull request of the same repository
     tooling->>branch: preview below pr-preview/
 ```
+
+## Opening and saving a practice app locally in the browser
+
+A creator without a development environment or GitHub account lets their chat assistant build a content ZIP using the
+static agent bundle (`bb-agent-bundle`) and opens that ZIP on `lernapps.net/practice/open/` (`bb-local-player`). The
+browser unpacks and checks the ZIP with `bb-lib` (path, limit and SVG rules) and validates and bundles it into one
+self-contained HTML document via `if-explainer-browser`. The original ZIP is stored locally in IndexedDB, the app runs
+isolated in a sandboxed iframe (`sandbox="allow-scripts allow-forms"`, opaque origin, `connect-src 'none'`), and the creator can
+download the same single HTML file for offline or tablet use.
+
+```arc42
+:::runtime-scenario
+id: rs-local-player
+title: Opening and saving a practice app locally in the browser
+trigger: A creator drops an explainer content ZIP onto lernapps.net/practice/open/
+involves: bb-agent-bundle, bb-local-player, bb-lib, bb-app-templates
+:::
+```
+
+```arc42
+:::diagram
+id: rs-local-player-sequence
+scenario: rs-local-player
+notation: mermaid-sequence
+aliases: bundle=bb-agent-bundle, player=bb-local-player, lib=bb-lib, templates=bb-app-templates
+:::
+```
+
+```mermaid
+sequenceDiagram
+    participant bundle as No-npx agent bundle
+    participant player as Local browser player
+    participant lib as Library
+    participant templates as App templates
+    bundle-->>player: content ZIP produced from guide and schema
+    player->>lib: unpack and check ZIP limits, paths and SVGs
+    lib-->>player: src/ files or plain German problems
+    player->>templates: validate and bundle single HTML (if-explainer-browser)
+    templates-->>player: single-HTML document or file/line problems
+    player->>player: save original ZIP in IndexedDB, render in sandboxed iframe, offer HTML download
+```

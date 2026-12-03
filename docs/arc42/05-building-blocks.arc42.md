@@ -40,6 +40,8 @@ flowchart LR
         bb-plan-template["Plan template"]
         bb-package-command["Package command"]
         bb-assistant-skills["Skills for assistants"]
+        bb-agent-bundle["No-npx agent bundle"]
+        bb-local-player["Local browser player"]
         bb-trial-run["Trial run"]
         bb-documentation["Pages for people"]
         bb-site-build["Site build"]
@@ -72,6 +74,11 @@ flowchart LR
     bb-plan-template -->|"if-practice-skills"| bb-assistant-skills
     bb-plan-template -->|"if-tooling-guidance"| bb-tooling
     bb-package-command -->|"if-tooling-guidance"| bb-tooling
+    bb-local-player -->|"if-lib"| bb-lib
+    bb-local-player -->|"if-explainer-browser"| bb-app-templates
+    bb-agent-bundle -->|"if-practice-skills"| bb-assistant-skills
+    bb-agent-bundle -->|"if-archetypes"| bb-app-templates
+    bb-agent-bundle -->|"if-tooling-guidance"| bb-tooling
     bb-action-build -->|"if-tooling-pin"| bb-tooling
     bb-trial-run -->|"if-tooling-pin"| bb-tooling
     bb-trial-run -->|"if-lib"| bb-lib
@@ -614,6 +621,72 @@ path: scripts/build.sh
 :::
 ```
 
+### No-npx agent bundle
+
+Generated during the site build (`scripts/build-agent-bundle.mjs`) from `@lernapps/tooling`, `@lernapps/app-templates`
+and this repository's skills: a chat guide without `npx`, the exact `explainer.v1.schema.json`, explainer/photo
+references, a working minimal example and a downloadable starter kit ZIP (`agent/lernapps-practice-kit.zip`).
+
+```arc42
+:::ignore W018 the agent bundle generator is one script in the folder scripts, which the site build covers; it produces the static no-npx bundle :::
+:::building-block
+id: bb-agent-bundle
+title: No-npx agent bundle
+technology: Node.js, Markdown, JSON Schema, ZIP
+parent: bb-guidance
+path: scripts/build-agent-bundle.mjs
+requires: if-practice-skills, if-archetypes, if-tooling-guidance
+implements: concept-local-sandbox-player
+:::
+```
+
+#### No-npx agent bundle interface
+
+Static files under `lernapps.net/practice/agent/` for browser chats without `npx`.
+
+```arc42
+:::interface
+id: if-agent-bundle
+title: Static no-npx agent bundle and starter kit
+provider: bb-agent-bundle
+protocol: Static Markdown, JSON Schema and ZIP under lernapps.net/practice/agent/
+path: scripts/build-agent-bundle.mjs
+:::
+```
+
+### Local browser player
+
+Static page at `lernapps.net/practice/open/` (and `/en/open/`) built by `scripts/build-player.mjs` from `player/`.
+Unpacks a content ZIP in memory (`zip-core.ts`), checks it with `if-explainer-browser`, stores the original ZIP in
+IndexedDB (`player/store.ts`), runs the rendered single-HTML document inside a sandboxed iframe (`sandbox="allow-scripts allow-forms"`,
+opaque origin, `connect-src 'none'`), and offers one-click offline single-HTML download.
+
+```arc42
+:::building-block
+id: bb-local-player
+title: Local browser player
+technology: TypeScript, IndexedDB, Web DecompressionStream, sandboxed iframe
+parent: bb-guidance
+path: player
+requires: if-lib, if-explainer-browser
+implements: concept-local-sandbox-player, concept-bounded-input, concept-svg-only-draws
+:::
+```
+
+#### Local browser player interface
+
+How creators and learners open, save and export a practice app directly in the browser without a GitHub account.
+
+```arc42
+:::interface
+id: if-practice-player
+title: Local browser player and single-HTML export
+provider: bb-local-player
+protocol: Static page under lernapps.net/practice/open/ (ZIP import, IndexedDB library, sandboxed iframe, single-HTML download)
+path: player/player.ts
+:::
+```
+
 ## App templates
 
 The explainer template and its runtime, from which every preview is built ([its architecture](https://github.com/lernapps/app-templates/blob/main/docs/arc42/05-building-blocks.arc42.md)).
@@ -639,6 +712,20 @@ id: if-archetypes
 title: Archetypes
 provider: bb-app-templates
 protocol: npm package @lernapps/app-templates at the exact version that @lernapps/tooling depends on
+:::
+```
+
+### Explainer browser runtime
+
+What the local player imports to validate content in memory and bundle a single-HTML document.
+
+```arc42
+:::ignore H014 implemented in another repository, lernapps/app-templates: https://github.com/lernapps/app-templates :::
+:::interface
+id: if-explainer-browser
+title: Explainer browser runtime
+provider: bb-app-templates
+protocol: TypeScript/ESM export @lernapps/app-templates/explainer/browser (checkAndBundle)
 :::
 ```
 

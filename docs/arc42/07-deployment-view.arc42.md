@@ -105,7 +105,7 @@ id: dn-pages-practice
 title: lernapps.net/practice
 type: server
 parent: env-github
-hosts: bb-previews, bb-assistant-guide, bb-documentation
+hosts: bb-previews, bb-assistant-guide, bb-documentation, bb-local-player, bb-agent-bundle
 :::
 ```
 

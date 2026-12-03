@@ -91,3 +91,21 @@ title: A plan and skills per phase
 category: documentation
 :::
 ```
+
+## Local sandbox player and single-HTML export
+
+Creators without a development environment or GitHub account use the static no-`npx` agent bundle (`bb-agent-bundle`)
+to produce a content ZIP and open it directly on `lernapps.net/practice/open/` (`bb-local-player`). The player reuses
+the exact ZIP/SVG checks (`zip-core.ts`, `svg.ts`) and `@lernapps/app-templates/explainer/browser` (`if-explainer-browser`)
+to produce one self-contained HTML document with inline styles, `data:` media URLs, a hash router and a strict
+`connect-src 'none'` CSP. The player runs that document inside `<iframe sandbox="allow-scripts allow-forms">` (opaque origin, no
+`allow-same-origin`) so untrusted content never touches `lernapps.net` storage, stores the original ZIP locally in
+IndexedDB (`lernapps-practice-library`), and lets the user download that same HTML file for offline use.
+
+```arc42
+:::concept
+id: concept-local-sandbox-player
+title: Local sandbox player and single-HTML export
+category: security
+:::
+```
