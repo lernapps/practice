@@ -293,18 +293,16 @@ sequenceDiagram
 
 ## Opening and saving a practice app locally in the browser
 
-A creator without a development environment or GitHub account lets their chat assistant build a content ZIP using the
-static agent bundle (`bb-agent-bundle`) and opens that ZIP on `lernapps.net/practice/open/` (`bb-local-player`). The
-browser unpacks and checks the ZIP with `bb-lib` (path, limit and SVG rules) and validates and bundles it into one
-self-contained HTML document via `if-explainer-browser`. The original ZIP is stored locally in IndexedDB, the app runs
-isolated in a sandboxed iframe (`sandbox="allow-scripts allow-forms"`, opaque origin, `connect-src 'none'`), and the creator can
-download the same single HTML file for offline or tablet use.
+A creator without a development environment or GitHub account lets their chat assistant prepare a content archive using
+the static agent bundle (`bb-agent-bundle`) and opens it in the local player (`bb-local-player`). The player checks the
+archive's bounds, paths and drawings through `bb-lib`, validates and renders the app through `if-explainer-browser`,
+runs it isolated on the device, keeps the original archive locally, and offers an offline export.
 
 ```arc42
 :::runtime-scenario
 id: rs-local-player
 title: Opening and saving a practice app locally in the browser
-trigger: A creator drops an explainer content ZIP onto lernapps.net/practice/open/
+trigger: A creator opens an explainer content archive in the local browser player
 involves: bb-agent-bundle, bb-local-player, bb-lib, bb-app-templates
 :::
 ```
@@ -324,10 +322,10 @@ sequenceDiagram
     participant player as Local browser player
     participant lib as Library
     participant templates as App templates
-    bundle-->>player: content ZIP produced from guide and schema
-    player->>lib: unpack and check ZIP limits, paths and SVGs
-    lib-->>player: src/ files or plain German problems
-    player->>templates: validate and bundle single HTML (if-explainer-browser)
-    templates-->>player: single-HTML document or file/line problems
-    player->>player: save original ZIP in IndexedDB, render in sandboxed iframe, offer HTML download
+    bundle-->>player: content archive prepared from guidance and schema
+    player->>lib: check archive limits, paths and drawings
+    lib-->>player: content files or plain-language problems
+    player->>templates: validate content and render self-contained app
+    templates-->>player: ready app or validation findings
+    player->>player: keep archive locally, run isolated, offer offline export
 ```

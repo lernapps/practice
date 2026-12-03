@@ -114,16 +114,15 @@ mitigation: docs/privacy.md says so; the submitter deletes the issue and the att
 :::
 ```
 
-## Browsers may evict local IndexedDB storage
+## Browsers may evict local device storage
 
-Some browsers (notably Safari) delete IndexedDB data of a site after seven days without a visit or under storage
-pressure.
+Some browsers clear a site's local device storage after a period of inactivity or under storage pressure.
 
 ```arc42
 :::risk
 id: risk-browser-storage-eviction
-title: Browsers may evict local IndexedDB storage
+title: Browsers may evict local device storage
 severity: low
-mitigation: The local player tells users honestly about browser eviction and provides one-click single-HTML and original-ZIP downloads (dec-local-indexeddb-library, dec-local-sandbox-player).
+mitigation: The local player warns users about browser storage eviction and provides one-click offline export and archive download (dec-local-archive-storage, dec-local-sandbox-player).
 :::
 ```

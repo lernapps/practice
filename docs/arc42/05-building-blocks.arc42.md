@@ -623,16 +623,16 @@ path: scripts/build.sh
 
 ### No-npx agent bundle
 
-Generated during the site build (`scripts/build-agent-bundle.mjs`) from `@lernapps/tooling`, `@lernapps/app-templates`
-and this repository's skills: a chat guide without `npx`, the exact `explainer.v1.schema.json`, explainer/photo
-references, a working minimal example and a downloadable starter kit ZIP (`agent/lernapps-practice-kit.zip`).
+Publishes self-contained guidance, content schemas, references and a minimal starter example derived from
+`@lernapps/tooling`, `@lernapps/app-templates` and this repository's skills, so chat assistants without a shell can
+produce valid explainer content.
 
 ```arc42
 :::ignore W018 the agent bundle generator is one script in the folder scripts, which the site build covers; it produces the static no-npx bundle :::
 :::building-block
 id: bb-agent-bundle
 title: No-npx agent bundle
-technology: Node.js, Markdown, JSON Schema, ZIP
+technology: Static Markdown, JSON Schema, ZIP
 parent: bb-guidance
 path: scripts/build-agent-bundle.mjs
 requires: if-practice-skills, if-archetypes, if-tooling-guidance
@@ -642,30 +642,29 @@ implements: concept-local-sandbox-player
 
 #### No-npx agent bundle interface
 
-Static files under `lernapps.net/practice/agent/` for browser chats without `npx`.
+Static guidance and schema bundle for AI assistants without a local shell.
 
 ```arc42
 :::interface
 id: if-agent-bundle
-title: Static no-npx agent bundle and starter kit
+title: Static no-npx agent bundle
 provider: bb-agent-bundle
-protocol: Static Markdown, JSON Schema and ZIP under lernapps.net/practice/agent/
+protocol: Static files under lernapps.net/practice/agent/
 path: scripts/build-agent-bundle.mjs
 :::
 ```
 
 ### Local browser player
 
-Static page at `lernapps.net/practice/open/` (and `/en/open/`) built by `scripts/build-player.mjs` from `player/`.
-Unpacks a content ZIP in memory (`zip-core.ts`), checks it with `if-explainer-browser`, stores the original ZIP in
-IndexedDB (`player/store.ts`), runs the rendered single-HTML document inside a sandboxed iframe (`sandbox="allow-scripts allow-forms"`,
-opaque origin, `connect-src 'none'`), and offers one-click offline single-HTML download.
+Static browser page where creators open a content archive directly on their device: it applies the repository's input
+and drawing checks (`if-lib`), validates and renders the app via `if-explainer-browser`, runs the result isolated from
+the platform origin without network access, keeps opened apps locally for return visits, and offers an offline export.
 
 ```arc42
 :::building-block
 id: bb-local-player
 title: Local browser player
-technology: TypeScript, IndexedDB, Web DecompressionStream, sandboxed iframe
+technology: TypeScript, static web page
 parent: bb-guidance
 path: player
 requires: if-lib, if-explainer-browser
@@ -675,14 +674,14 @@ implements: concept-local-sandbox-player, concept-bounded-input, concept-svg-onl
 
 #### Local browser player interface
 
-How creators and learners open, save and export a practice app directly in the browser without a GitHub account.
+How creators and learners open, keep locally and export a practice app in the browser without a GitHub account.
 
 ```arc42
 :::interface
 id: if-practice-player
-title: Local browser player and single-HTML export
+title: Local browser player and offline export
 provider: bb-local-player
-protocol: Static page under lernapps.net/practice/open/ (ZIP import, IndexedDB library, sandboxed iframe, single-HTML download)
+protocol: Static page under lernapps.net/practice/open/
 path: player/player.ts
 :::
 ```
@@ -717,7 +716,7 @@ protocol: npm package @lernapps/app-templates at the exact version that @lernapp
 
 ### Explainer browser runtime
 
-What the local player imports to validate content in memory and bundle a single-HTML document.
+Validates explainer content and renders a self-contained app directly in the browser.
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/app-templates: https://github.com/lernapps/app-templates :::
@@ -725,7 +724,7 @@ What the local player imports to validate content in memory and bundle a single-
 id: if-explainer-browser
 title: Explainer browser runtime
 provider: bb-app-templates
-protocol: TypeScript/ESM export @lernapps/app-templates/explainer/browser (checkAndBundle)
+protocol: Browser runtime export of @lernapps/app-templates
 :::
 ```
 

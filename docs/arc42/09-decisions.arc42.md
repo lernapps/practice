@@ -149,43 +149,41 @@ addresses: qg-understandable, con-explainer-only, risk-content-unchecked
 :::
 ```
 
-## Local browser player in a sandboxed iframe with single-HTML export
+## Local isolated playback and offline export
 
-**Context.** Requiring Node, `npx`, Codespaces and a GitHub account creates a high barrier for parents and teachers
-using everyday browser chats. **Decision.** Practice publishes a static no-`npx` agent bundle (guide, Format 1 schema,
-references and downloadable starter kit ZIP) alongside a static local player at `/practice/open/`
-(`concept-local-sandbox-player`). The player validates the ZIP with `zip-core.ts` and `@lernapps/app-templates/explainer/browser`,
-renders one self-contained HTML document (with `connect-src 'none'`), displays it inside `<iframe sandbox="allow-scripts allow-forms">`
-without `allow-same-origin`, and downloads that exact document on demand. **Rejected:** rendering untrusted content
-directly on the `lernapps.net` DOM (`risk-shared-origin`); a server-side compiler (`con-static-pages`).
-**Consequences.** Casual users need neither a dev environment nor a GitHub account, and private school-material
-derivations never leave their device. Public GitHub submission remains available as an optional path for sharing or
-catalog review.
+**Context.** Requiring a local development environment and a GitHub account creates a high barrier for parents and
+teachers using everyday browser chats. **Decision.** Practice publishes a static no-`npx` agent bundle alongside a local
+player (`concept-local-sandbox-player`) that applies the same intake and explainer checks in the browser, runs the
+resulting app isolated from the platform origin without network access, and exports that same self-contained app for
+offline use. **Rejected:** rendering untrusted content on the platform's own origin (`risk-shared-origin`); server-side
+compilation (`con-static-pages`). **Consequences.** Casual users need neither local tools nor an account, and private
+school-material derivations never leave their device. Public GitHub submission remains available as an optional path for
+sharing or catalog review.
 
 ```arc42
 :::decision
 id: dec-local-sandbox-player
-title: Local browser player in a sandboxed iframe with single-HTML export
+title: Local isolated playback and offline export
 status: accepted
 date: 2026-11-28
 addresses: qg-understandable, qg-nothing-collected, qg-safe-input, con-static-pages, con-explainer-only, risk-shared-origin
 :::
 ```
 
-## Original ZIPs saved locally in IndexedDB
+## Store original validated archives locally on the device
 
-**Context.** Learners return to a practice app over several days before a test, while `localStorage` is small and
-shared across apps on `lernapps.net`. **Decision.** `bb-local-player` stores each opened, validated original ZIP in a
-dedicated IndexedDB database (`lernapps-practice-library`) on the user's device, re-rendering it on open with the
-current browser runtime. **Rejected:** storing rendered HTML blobs (larger and frozen at an older runtime version);
-using `localStorage` (5 MB limit shared with catalog apps). **Consequences.** Returning learners reopen saved apps
-with one click; browsers that evict site storage after inactivity (`risk-browser-storage-eviction`) are mitigated by
-the single-HTML and original-ZIP download buttons.
+**Context.** Learners return to a practice app over several days before a test, while key-value browser storage is small
+and shared with catalog apps on the same origin. **Decision.** `bb-local-player` keeps each validated original content
+archive in dedicated local device storage and re-renders it with the current browser runtime when reopened.
+**Rejected:** storing rendered app snapshots (larger and frozen at an older runtime version); sharing small key-value
+storage with catalog apps. **Consequences.** Returning learners reopen saved apps with one click and receive runtime
+updates automatically; browser eviction of site storage (`risk-browser-storage-eviction`) is mitigated by offline export
+and archive download.
 
 ```arc42
 :::decision
-id: dec-local-indexeddb-library
-title: Original ZIPs saved locally in IndexedDB
+id: dec-local-archive-storage
+title: Store original validated archives locally on the device
 status: accepted
 date: 2026-11-28
 addresses: qg-nothing-collected, qg-quick, con-static-pages, risk-browser-storage-eviction

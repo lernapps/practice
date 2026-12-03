@@ -92,20 +92,18 @@ category: documentation
 :::
 ```
 
-## Local sandbox player and single-HTML export
+## Local sandbox player and offline export
 
-Creators without a development environment or GitHub account use the static no-`npx` agent bundle (`bb-agent-bundle`)
-to produce a content ZIP and open it directly on `lernapps.net/practice/open/` (`bb-local-player`). The player reuses
-the exact ZIP/SVG checks (`zip-core.ts`, `svg.ts`) and `@lernapps/app-templates/explainer/browser` (`if-explainer-browser`)
-to produce one self-contained HTML document with inline styles, `data:` media URLs, a hash router and a strict
-`connect-src 'none'` CSP. The player runs that document inside `<iframe sandbox="allow-scripts allow-forms">` (opaque origin, no
-`allow-same-origin`) so untrusted content never touches `lernapps.net` storage, stores the original ZIP locally in
-IndexedDB (`lernapps-practice-library`), and lets the user download that same HTML file for offline use.
+Creators without a development environment or GitHub account prepare a content archive from the static agent bundle
+(`bb-agent-bundle`) and open it in the local player (`bb-local-player`). The player enforces the same intake, drawing
+and explainer rules as a public submission (`bb-lib`, `if-explainer-browser`), then runs the resulting app isolated
+from the platform origin and without network access so untrusted content cannot reach `lernapps.net` data. Opened
+archives remain private on the user's device and can be exported as a self-contained offline copy.
 
 ```arc42
 :::concept
 id: concept-local-sandbox-player
-title: Local sandbox player and single-HTML export
+title: Local sandbox player and offline export
 category: security
 :::
 ```
