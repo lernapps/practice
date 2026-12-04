@@ -5,6 +5,7 @@
 // download for offline or tablet use.
 import { checkAndBundle, type Site } from "@lernapps/app-templates/explainer/browser";
 import { unpackZipMemory } from "../actions/lib/zip-core.ts";
+import { checkDidactics, formatDidacticPrompt, type DidacticHint } from "./didactics.ts";
 import { appSlug, deleteSavedApp, getSavedApp, listSavedApps, savePracticeApp, type SavedAppMeta } from "./store.ts";
 
 interface Strings {
@@ -19,6 +20,9 @@ interface Strings {
   copyFailed: string;
   copyPromptHeader: string;
   copyPromptFooter: string;
+  hintsSummary: (n: number) => string;
+  hintsIntro: string;
+  copyHints: string;
   pagesCount: (n: number) => string;
   downloadHtml: string;
   downloadZip: string;
@@ -53,6 +57,10 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     copyFailed: "Kopieren hat nicht geklappt. Markiere den Text im Feld unten selbst.",
     copyPromptHeader: "Die lokale Prüfung auf lernapps.net/practice/open/ hat folgende Fehler in meinem ZIP gemeldet. Bitte korrigiere sie in src/ und erzeuge eine neue ZIP-Datei:",
     copyPromptFooter: "Achte auf die Regeln aus explainer.v1.schema.json und lass alle vorhandenen Inhalte vollständig erhalten.",
+    hintsSummary: (n) =>
+      n === 1 ? "1 Didaktik-Hinweis für deinen Assistenten" : `${n} Didaktik-Hinweise für deinen Assistenten`,
+    hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
+    copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
     pagesCount: (n) => (n === 1 ? "1 Seite" : `${n} Seiten`),
     downloadHtml: "Als einzelne HTML-Datei speichern",
     downloadZip: "ZIP speichern",
@@ -85,6 +93,10 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     copyFailed: "Could not copy automatically. Please select the text below.",
     copyPromptHeader: "The local check on lernapps.net/practice/open/ found these problems in my ZIP. Please fix them in src/ and create a new ZIP file:",
     copyPromptFooter: "Follow explainer.v1.schema.json and keep all existing content intact.",
+    hintsSummary: (n) =>
+      n === 1 ? "1 didactic hint for your assistant" : `${n} didactic hints for your assistant`,
+    hintsIntro: "Your app works already — your assistant can use these points to make the explanations and exercises richer.",
+    copyHints: "Copy improvement prompt for your assistant",
     pagesCount: (n) => (n === 1 ? "1 page" : `${n} pages`),
     downloadHtml: "Save as single HTML file",
     downloadZip: "Save ZIP",
@@ -151,7 +163,7 @@ export async function processZip(
   zipBytes: Uint8Array,
   lang: "de" | "en" = "de",
 ): Promise<
-  | { ok: true; title: string; slug: string; pageCount: number; html: string; site: Site }
+  | { ok: true; title: string; slug: string; pageCount: number; html: string; site: Site; hints: DidacticHint[] }
   | { ok: false; problems: string[] }
 > {
   const unpacked = await unpackZipMemory(zipBytes);
@@ -163,6 +175,7 @@ export async function processZip(
     return { ok: false, problems: bundled.problems };
   }
   const title = titleOf(bundled.site, lang);
+  const hints = checkDidactics(bundled.site, lang);
   return {
     ok: true,
     title,
@@ -170,6 +183,7 @@ export async function processZip(
     pageCount: countPages(bundled.site),
     html: bundled.html,
     site: bundled.site,
+    hints,
   };
 }
 
@@ -192,6 +206,12 @@ function startPlayer(): void {
   const viewer = root.querySelector<HTMLElement>("[data-viewer]");
   const viewerTitle = root.querySelector<HTMLElement>("[data-viewer-title]");
   const viewerMeta = root.querySelector<HTMLElement>("[data-viewer-meta]");
+  const hintsBox = root.querySelector<HTMLDetailsElement>("[data-hints]");
+  const hintsSummaryEl = root.querySelector<HTMLElement>("[data-hints-summary]");
+  const hintsList = root.querySelector<HTMLElement>("[data-hints-list]");
+  const hintsCopyArea = root.querySelector<HTMLTextAreaElement>("[data-hints-copy-text]");
+  const copyHintsBtn = root.querySelector<HTMLButtonElement>("[data-copy-hints]");
+  const copyHintsStatus = root.querySelector<HTMLElement>("[data-copy-hints-status]");
   const downloadHtmlBtn = root.querySelector<HTMLButtonElement>("[data-download-html]");
   const downloadZipBtn = root.querySelector<HTMLButtonElement>("[data-download-zip]");
   const fullscreenBtn = root.querySelector<HTMLButtonElement>("[data-fullscreen]");
@@ -233,8 +253,40 @@ function startPlayer(): void {
     errorBox.focus();
   };
 
+  const renderHints = (hints: readonly DidacticHint[]) => {
+    if (!hintsBox || !hintsSummaryEl || !hintsList || !hintsCopyArea) return;
+    if (hints.length === 0) {
+      hintsBox.hidden = true;
+      hintsBox.open = false;
+      hintsList.replaceChildren();
+      hintsCopyArea.value = "";
+      return;
+    }
+    hintsSummaryEl.textContent = t.hintsSummary(hints.length);
+    hintsList.replaceChildren(
+      ...hints.map((hint) => {
+        const li = document.createElement("li");
+        const strong = document.createElement("strong");
+        strong.textContent = `${hint.where} (${hint.rule}): `;
+        li.append(strong, document.createTextNode(`${hint.found} — ${hint.fix}`));
+        return li;
+      }),
+    );
+    hintsCopyArea.value = formatDidacticPrompt(hints, lang);
+    if (copyHintsStatus) copyHintsStatus.textContent = "";
+    hintsBox.open = false;
+    hintsBox.hidden = false;
+  };
+
   const showViewer = (
-    item: { title: string; slug: string; pageCount: number; html: string; zipBytes: Uint8Array },
+    item: {
+      title: string;
+      slug: string;
+      pageCount: number;
+      html: string;
+      zipBytes: Uint8Array;
+      hints: readonly DidacticHint[];
+    },
     savedOk: boolean,
   ) => {
     active = item;
@@ -244,6 +296,7 @@ function startPlayer(): void {
     if (viewerMeta) {
       viewerMeta.textContent = `${t.pagesCount(item.pageCount)} · ${savedOk ? t.savedLocalOk : t.savedLocalOff}`;
     }
+    renderHints(item.hints);
     if (frameHost) {
       const iframe = document.createElement("iframe");
       iframe.className = "player-frame";
@@ -392,6 +445,17 @@ function startPlayer(): void {
     } catch {
       errorCopyArea.select();
       if (copyStatus) copyStatus.textContent = t.copyFailed;
+    }
+  });
+
+  copyHintsBtn?.addEventListener("click", async () => {
+    if (!hintsCopyArea) return;
+    try {
+      await navigator.clipboard.writeText(hintsCopyArea.value);
+      if (copyHintsStatus) copyHintsStatus.textContent = t.copied;
+    } catch {
+      hintsCopyArea.select();
+      if (copyHintsStatus) copyHintsStatus.textContent = t.copyFailed;
     }
   });
 

@@ -74,6 +74,8 @@ const PAGES = {
     errorHeading: "In der ZIP-Datei stimmt noch etwas nicht",
     errorIntro: "Kopiere diese Meldungen und schicke sie deinem KI-Assistenten. Er korrigiert die Dateien und erstellt ein neues ZIP.",
     copyErrors: "Fehlermeldung für den Assistenten kopieren",
+    hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
+    copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
     downloadHtml: "Als einzelne HTML-Datei speichern",
     downloadZip: "ZIP speichern",
     fullscreen: "Vollbild",
@@ -102,6 +104,8 @@ const PAGES = {
     errorHeading: "Something in the ZIP file needs fixing",
     errorIntro: "Copy these messages and send them to your AI assistant. It will fix the files and create a new ZIP.",
     copyErrors: "Copy error report for your assistant",
+    hintsIntro: "Your app works already — your assistant can use these points to make the explanations and exercises richer.",
+    copyHints: "Copy improvement prompt for your assistant",
     downloadHtml: "Save as single HTML file",
     downloadZip: "Save ZIP",
     fullscreen: "Fullscreen",
@@ -163,6 +167,16 @@ for (const [lang, p] of Object.entries(PAGES)) {
       </section>
 
       <section class="player-viewer" data-viewer hidden aria-labelledby="player-viewer-title">
+        <details class="player-hints" data-hints hidden>
+          <summary data-hints-summary></summary>
+          <p>${p.hintsIntro}</p>
+          <ul data-hints-list></ul>
+          <textarea class="player-error-copy" data-hints-copy-text rows="6" readonly aria-label="${p.copyHints}"></textarea>
+          <div class="player-copy-row">
+            <button type="button" class="btn-primary" data-copy-hints>${p.copyHints}</button>
+            <span data-copy-hints-status role="status" aria-live="polite"></span>
+          </div>
+        </details>
         <div class="player-toolbar">
           <div class="player-toolbar-info">
             <h2 id="player-viewer-title" data-viewer-title></h2>
