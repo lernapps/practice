@@ -41,13 +41,15 @@ Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source
 ## Unterschiede zum \`npx\`-Weg (gelten für alle verlinkten Skills)
 
 - **Format 1, keine eigenen Vue-Komponenten:** Schreibe \`src/app.yaml\` **ohne** \`format: 2\` und ohne \`strand\`/\`competencies\`. Lasse \`src/components/\`, \`src/main.ts\`, \`.js\`-, \`.html\`-, \`.json\`- und versteckte Dateien weg. Wo ein Skill eine \`vue-component\` vorschlägt, wähle stattdessen die reichhaltigen eingebauten Explainer-Blöcke (\`labelled-figure\`, \`matching\` mit \`distractors\`, \`ordering\`, \`timeline\`, \`number\`/\`generated\` mit \`mistakes\`, \`open-task\`).
+- **Vorrang & Ablauf:** Bei Widersprüchen gilt \`lernapps-practice-plan\` (**„Erst erklären, dann üben“**) vor \`lernapps-explainer-design\` (*„task before explanation“*). Eine geplante \`selfAssessment\` schreibst du direkt in Phase 3 (jede Übung darf laut Schema nur einmal darin vorkommen).
+- **YAML-Falle bei Inline-LaTeX:** Setze Texte mit \`$\\frac{...}$\` oder \`$\\text{...}$\` **nie** in doppelte Anführungszeichen (\`"..."\`, dort werden \`\\f\`/\`\\t\` zu Steuerzeichen), sondern in einfache Anführungszeichen (\`'...'\`) oder einen Block-Skalar (\`|\`).
 - **Lokal & privat öffnen statt GitHub-Issue:** Der Creator öffnet dein fertiges ZIP direkt unter **${OPEN_URL}** – dort bleibt alles privat auf seinem Gerät, wird gegen Schema, Sicherheit **und** didaktische Strukturregeln geprüft, lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.
 
 ---
 
 ## Phase 1: Explore (Umfang und Material klären – noch kein YAML)
 
-- [ ] Lies [${skillUrl("lernapps-practice-explore/SKILL.md")}](${skillUrl("lernapps-practice-explore/SKILL.md")}): Stelle alle offenen Fragen gebündelt in **einer** kurzen Nachricht (Anlass, Fach, Klassenstufe 1–13, Bundesland, Material). Weise darauf hin, dass beim lokalen Öffnen auf \`/practice/open/\` alles privat bleibt (erst freiwilliges Einreichen macht es öffentlich) und keine Namen oder Handschriften übernommen werden. Prüfe über \`https://lernapps.net/apps/llms.txt\`, ob eine fertige App im Katalog passt, und bleib strikt beim Umfang des Materials.
+- [ ] Lies [${skillUrl("lernapps-practice-explore/SKILL.md")}](${skillUrl("lernapps-practice-explore/SKILL.md")}): Stelle alle offenen Fragen gebündelt in **einer** kurzen Nachricht (Anlass, Fach, Klassenstufe 1–13, Bundesland, Material). Weise darauf hin, dass beim lokalen Öffnen auf \`/practice/open/\` alles privat bleibt (erst freiwilliges Einreichen macht es öffentlich) und keine Namen oder Handschriften übernommen werden. Prüfe über \`https://lernapps.net/apps/llms.txt\`, ob eine fertige App im Katalog passt (scheitert der Abruf, gib dem Creator kurz den Link), und bleib strikt beim Umfang des Materials.
 - [ ] Lies [${skillUrl("lernapps-practice-photos/SKILL.md")}](${skillUrl("lernapps-practice-photos/SKILL.md")}): Lies Fotos/Material vollständig, übernimm keine Handschrift und keine Originalfotos, plane Abbildungen als reine SVG-Zeichnungen.
 - [ ] Falls Fakten unsicher sind: Lies [${skillUrl("lernapps-content-research/SKILL.md")}](${skillUrl("lernapps-content-research/SKILL.md")}).
 
@@ -61,9 +63,9 @@ Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source
 
 ## Phase 3: Code (\`src/\` schreiben – Format 1, ohne Vue-Komponenten)
 
-- [ ] Lies [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [${skillUrl("lernapps-explainer/references/blocks.md")}](${skillUrl("lernapps-explainer/references/blocks.md")}), [${skillUrl("lernapps-explainer/references/exercises.md")}](${skillUrl("lernapps-explainer/references/exercises.md")}), [${skillUrl("lernapps-explainer/references/rules.md")}](${skillUrl("lernapps-explainer/references/rules.md")}) und [${skillUrl("lernapps-explainer/references/structure.md")}](${skillUrl("lernapps-explainer/references/structure.md")}), das exakte Schema [${BASE}/explainer.v1.schema.json](${BASE}/explainer.v1.schema.json) sowie [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}). Orientiere dich am funktionierenden Minimal-Beispiel [${BASE}/minimal/src/app.yaml](${BASE}/minimal/src/app.yaml).
+- [ ] Lies [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [${skillUrl("lernapps-explainer/references/blocks.md")}](${skillUrl("lernapps-explainer/references/blocks.md")}), [${skillUrl("lernapps-explainer/references/exercises.md")}](${skillUrl("lernapps-explainer/references/exercises.md")}), [${skillUrl("lernapps-explainer/references/rules.md")}](${skillUrl("lernapps-explainer/references/rules.md")}) und [${skillUrl("lernapps-explainer/references/structure.md")}](${skillUrl("lernapps-explainer/references/structure.md")}), die Schemas [${BASE}/explainer.v1.schema.json](${BASE}/explainer.v1.schema.json), [${BASE}/blocks.v1.schema.json](${BASE}/blocks.v1.schema.json), [${BASE}/question.v1.schema.json](${BASE}/question.v1.schema.json), [${BASE}/text.v1.schema.json](${BASE}/text.v1.schema.json) sowie [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) und [${skillUrl("lernapps-content-questions/references/question-types.md")}](${skillUrl("lernapps-content-questions/references/question-types.md")}). Orientiere dich am funktionierenden Format-1-Minimal-Beispiel ([${BASE}/minimal/src/app.yaml](${BASE}/minimal/src/app.yaml), [${BASE}/minimal/src/kapitel/chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [${BASE}/minimal/src/kapitel/seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml)).
 - [ ] Erzeuge \`src/app.yaml\`, \`src/<kapitel>/chapter.yaml\`, alle \`<seite>.yaml\` und \`src/images/<name>.svg\` nach deinem Konzept (Dateinamen nur \`a-z\`, \`0-9\`, \`-\`; reine SVGs mit \`viewBox\`, \`width\`/\`height\`, ohne \`<script>\`/\`on…=\`/\`<foreignObject>\`/externe Links, \`source: eigene Zeichnung\`, \`licence: CC-BY-4.0\`; optional \`src/data/<name>.yaml\`).
-- [ ] Falls eine Selbsteinschätzung geplant ist: Lies [${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}) und ergänze \`selfAssessment\` in jeder \`chapter.yaml\`.
+- [ ] Falls eine Selbsteinschätzung geplant ist: Lies [${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}) und ergänze \`selfAssessment\` in jeder \`chapter.yaml\` (jede Übung höchstens einmal).
 
 ## Phase 4: Selbstprüfung & ZIP übergeben
 
@@ -237,6 +239,7 @@ const starterSkillFiles = [
   "lernapps-exercise-patterns/references/figures.md",
   "lernapps-exercise-patterns/references/success.md",
   "lernapps-content-questions/SKILL.md",
+  "lernapps-content-questions/references/question-types.md",
   "lernapps-explainer/references/blocks.md",
   "lernapps-explainer/references/exercises.md",
   "lernapps-explainer-self-assessment/SKILL.md",
