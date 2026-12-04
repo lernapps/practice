@@ -35,8 +35,10 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       const schema = JSON.parse(readFileSync(join(agent, "explainer.v1.schema.json"), "utf8")) as { $id?: string };
       assert.equal(schema.$id, "urn:lernapps:schema:explainer.v1");
 
+      const prefix = process.env.SITE_PATH_PREFIX ?? "/practice/";
+      const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const guide = readFileSync(join(agent, "guide.md"), "utf8");
-      assert.match(guide, /https:\/\/lernapps\.net\/practice\/open\//);
+      assert.match(guide, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
       assert.match(guide, /explainer\.v1\.schema\.json/);
       assert.match(guide, /## Phase 1: Explore/);
       assert.match(guide, /## Phase 2: Plan/);
@@ -44,9 +46,9 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(guide, /## Phase 4:/);
 
       // Every linked agent URL in guide.md must resolve to an emitted file under _site/agent/
-      const links = [...guide.matchAll(/https:\/\/lernapps\.net\/practice\/agent\/([a-zA-Z0-9_./-]+)/g)].map(
-        (m) => m[1]!,
-      );
+      const links = [
+        ...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),
+      ].map((m) => m[1]!);
       assert.ok(links.length >= 12, `expected linked skills in guide.md, got ${links.length}`);
       for (const rel of links) {
         assert.ok(existsSync(join(agent, rel)), `guide.md links missing file: agent/${rel}`);
