@@ -40,11 +40,15 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       const guide = readFileSync(join(agent, "guide.md"), "utf8");
       assert.match(guide, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
       assert.match(guide, /explainer\.v1\.schema\.json/);
+      assert.match(guide, /## Pflichtregel:/);
+      assert.match(guide, /Material-Inventur/);
+      assert.match(guide, /Material-Abgleich/);
       assert.match(guide, /## Phase 1: Explore/);
       assert.match(guide, /## Phase 2: Plan/);
       assert.match(guide, /## Phase 3: Code/);
       assert.match(guide, /## Phase 4:/);
 
+      assert.ok(existsSync(join(agent, "minimal.md")));
       // Every linked agent URL in guide.md must resolve to an emitted file under _site/agent/
       const links = [
         ...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),
@@ -52,6 +56,11 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.ok(links.length >= 12, `expected linked skills in guide.md, got ${links.length}`);
       for (const rel of links) {
         assert.ok(existsSync(join(agent, rel)), `guide.md links missing file: agent/${rel}`);
+        assert.ok(!rel.endsWith(".yaml"), `avoid raw .yaml web URL in guide.md (use minimal.md): ${rel}`);
+      }
+      for (const line of guide.split("\n").filter((l) => l.startsWith("- [ ]"))) {
+        const urls = new Set([...line.matchAll(/https:\/\/[^\s)\]`>]+/g)].map((m) => m[0]));
+        assert.ok(urls.size <= 5, `too many URLs (${urls.size}) in one checklist bullet: ${line}`);
       }
 
       // Key didactic skills must be present verbatim
@@ -178,6 +187,22 @@ describe("local browser player (scripts/build-player.mjs)", () => {
       assert.equal(richResult.ok, true, richResult.ok ? "" : richResult.problems.join("\n"));
       if (!richResult.ok) return;
       assert.deepEqual(richResult.hints, []);
+
+      // 4. App without scope in app.yaml triggers explainer-scope hint
+      const appWithoutScope = readFileSync(join(minimalDir, "app.yaml"), "utf8").replace(/\nscope:[\s\S]*$/m, "\n");
+      const pageWithoutScope = readFileSync(join(minimalDir, "kapitel/seite.yaml"), "utf8").replace(/^scope:.*\n/m, "");
+      const noScopeZip = buildZip([
+        { name: "src/app.yaml", data: Buffer.from(appWithoutScope) },
+        { name: "src/kapitel/chapter.yaml", data: readFileSync(join(minimalDir, "kapitel/chapter.yaml")) },
+        { name: "src/kapitel/seite.yaml", data: Buffer.from(pageWithoutScope) },
+      ]);
+      const noScopeResult = await mod.processZip(noScopeZip, "de");
+      assert.equal(noScopeResult.ok, true, noScopeResult.ok ? "" : noScopeResult.problems.join("\n"));
+      if (!noScopeResult.ok) return;
+      assert.ok(
+        noScopeResult.hints.some((h) => h.rule === "explainer-scope"),
+        "app without scope should trigger explainer-scope hint",
+      );
     } finally {
       rmSync(out, { recursive: true, force: true });
     }

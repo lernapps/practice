@@ -309,6 +309,20 @@ export function checkDidactics(site: Site, lang: "de" | "en" = "de"): DidacticHi
     });
   }
 
+  // 6. Scope boundaries declared (helps keep content strictly within the creator's material)
+  if (!site.app.scope) {
+    hints.push({
+      rule: "explainer-scope",
+      where: "src/app.yaml",
+      found: de
+        ? "In src/app.yaml fehlt das Feld scope (was aus dem Material drin ist und was draußen bleibt)."
+        : "src/app.yaml has no scope field stating what belongs to the material and what stays out.",
+      fix: de
+        ? "Ergänze scope: { text, out } in src/app.yaml und scope: auf jeder Seite – und prüfe gegen das Material, ob nichts dazugedichtet und nichts Wichtiges weggelassen wurde."
+        : "Add scope: { text, out } in src/app.yaml and scope: on each page, and verify against the source material that nothing was invented or omitted.",
+    });
+  }
+
   return hints;
 }
 
