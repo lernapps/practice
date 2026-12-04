@@ -48,6 +48,7 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(guide, /## Phase 3: Code/);
       assert.match(guide, /## Phase 4:/);
 
+      assert.ok(existsSync(join(agent, "minimal.md")));
       // Every linked agent URL in guide.md must resolve to an emitted file under _site/agent/
       const links = [
         ...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),
@@ -55,6 +56,11 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.ok(links.length >= 12, `expected linked skills in guide.md, got ${links.length}`);
       for (const rel of links) {
         assert.ok(existsSync(join(agent, rel)), `guide.md links missing file: agent/${rel}`);
+        assert.ok(!rel.endsWith(".yaml"), `avoid raw .yaml web URL in guide.md (use minimal.md): ${rel}`);
+      }
+      for (const line of guide.split("\n").filter((l) => l.startsWith("- [ ]"))) {
+        const urls = new Set([...line.matchAll(/https:\/\/[^\s)\]`>]+/g)].map((m) => m[0]));
+        assert.ok(urls.size <= 5, `too many URLs (${urls.size}) in one checklist bullet: ${line}`);
       }
 
       // Key didactic skills must be present verbatim

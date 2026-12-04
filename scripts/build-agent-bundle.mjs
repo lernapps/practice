@@ -39,8 +39,8 @@ Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine sche
 
 Diese Seite ist **nur der Phasenplan**, nicht die eigentliche Anleitung. Alle Regeln zu Umfang, Material-Treue, Fotos/Abbildungen, Didaktik, Aufgabenformen und YAML-Syntax stehen in den einzelnen verlinkten Skills (Single Source of Truth).
 
-- **Vollständig lesen statt raten:** Rufe in jeder Phase die passenden verlinkten Dateien **einzeln und vollständig** ab, **bevor** du diesen Schritt ausführst. Überspringe keinen passenden Skill.
-- **Abbruch-Regel ohne Web-Abruf:** Kann dein Chat die verlinkten URLs nicht einzeln und vollständig abrufen (oder werden sie gekürzt), **baue nicht aus dem Gedächtnis weiter**. Bitte den Creator sofort, [${BASE}/lernapps-practice-kit.zip](${BASE}/lernapps-practice-kit.zip) herunterzuladen und dir hochzuladen (dort liegen exakt dieselben Dateien unter \`skills/...\`).
+- **Vollständig lesen statt raten:** Rufe in jeder Phase die passenden verlinkten Dateien **einzeln und vollständig** ab, **bevor** du diesen Schritt ausführst (bei Bedarf in kleinen Gruppen von 3–5 URLs nacheinander, falls dein Chat parallele Abrufe begrenzt). Überspringe keinen passenden Skill.
+- **Abbruch-Regel ohne Web-Abruf:** Kann dein Chat die verlinkten URLs auch nacheinander nicht vollständig abrufen (oder werden sie gekürzt), **baue nicht aus dem Gedächtnis weiter**. Bitte den Creator sofort, [${BASE}/lernapps-practice-kit.zip](${BASE}/lernapps-practice-kit.zip) herunterzuladen und dir hochzuladen (dort liegen exakt dieselben Dateien unter \`skills/...\`).
 
 ## Unterschiede zum \`npx\`-Weg (gelten für alle verlinkten Skills)
 
@@ -59,9 +59,9 @@ Diese Seite ist **nur der Phasenplan**, nicht die eigentliche Anleitung. Alle Re
 
 ## Phase 2: Plan (Didaktisches Konzept festlegen – noch kein YAML)
 
-- [ ] **Vollständig lesen:** [${skillUrl("lernapps-practice-plan/SKILL.md")}](${skillUrl("lernapps-practice-plan/SKILL.md")})
-- [ ] **Vollständig lesen:** [${skillUrl("lernapps-explainer-design/SKILL.md")}](${skillUrl("lernapps-explainer-design/SKILL.md")}) und [${skillUrl("lernapps-explainer-design/references/rules.md")}](${skillUrl("lernapps-explainer-design/references/rules.md")})
-- [ ] **Vollständig lesen:** [${skillUrl("lernapps-exercise-patterns/SKILL.md")}](${skillUrl("lernapps-exercise-patterns/SKILL.md")}), [${skillUrl("lernapps-exercise-patterns/references/page-structures.md")}](${skillUrl("lernapps-exercise-patterns/references/page-structures.md")}), [${skillUrl("lernapps-exercise-patterns/references/figures.md")}](${skillUrl("lernapps-exercise-patterns/references/figures.md")}), [${skillUrl("lernapps-exercise-patterns/references/success.md")}](${skillUrl("lernapps-exercise-patterns/references/success.md")}), [${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}) sowie **genau die passende** Fach-Referenz unter \`${BASE}/skills/lernapps-exercise-patterns/references/\` (\`mathematics.md\`, \`biology-geography.md\`, \`chemistry.md\`, \`physics.md\`, \`history.md\`, \`foreign-languages.md\` oder \`computer-science.md\`).
+- [ ] **Vollständig lesen:** [${skillUrl("lernapps-practice-plan/SKILL.md")}](${skillUrl("lernapps-practice-plan/SKILL.md")}), [${skillUrl("lernapps-explainer-design/SKILL.md")}](${skillUrl("lernapps-explainer-design/SKILL.md")}) und [${skillUrl("lernapps-explainer-design/references/rules.md")}](${skillUrl("lernapps-explainer-design/references/rules.md")}).
+- [ ] **Vollständig lesen:** [${skillUrl("lernapps-exercise-patterns/SKILL.md")}](${skillUrl("lernapps-exercise-patterns/SKILL.md")}), [${skillUrl("lernapps-exercise-patterns/references/page-structures.md")}](${skillUrl("lernapps-exercise-patterns/references/page-structures.md")}), [${skillUrl("lernapps-exercise-patterns/references/figures.md")}](${skillUrl("lernapps-exercise-patterns/references/figures.md")}) und [${skillUrl("lernapps-exercise-patterns/references/success.md")}](${skillUrl("lernapps-exercise-patterns/references/success.md")}).
+- [ ] **Vollständig lesen:** [${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}) sowie **genau die passende** Fach-Referenz unter \`${BASE}/skills/lernapps-exercise-patterns/references/\` (\`mathematics.md\`, \`biology-geography.md\`, \`chemistry.md\`, \`physics.md\`, \`history.md\`, \`foreign-languages.md\` oder \`computer-science.md\`).
 - [ ] Erarbeite intern dein Konzept (\`Content method\`) strikt innerhalb der Material-Inventur aus Phase 1 (Kapitel & Seiten, Abschnittsaufbau, abwechslungsreicher Aufgabenmix je Seite, Fehlerdiagnosen, inhaltsgleiche SVGs mit unveränderten Buchstaben, ggf. Selbsteinschätzung).
 - [ ] **Checkpoint Vorschlag:** Zeige dem Creator kurz und gegliedert:
   1. welche Skills du gelesen hast,
@@ -73,7 +73,8 @@ Diese Seite ist **nur der Phasenplan**, nicht die eigentliche Anleitung. Alle Re
 ## Phase 3: Code (\`src/\` schreiben – Format 1, ohne Vue-Komponenten)
 
 - [ ] **Vollständig lesen:** [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [${skillUrl("lernapps-explainer/references/blocks.md")}](${skillUrl("lernapps-explainer/references/blocks.md")}), [${skillUrl("lernapps-explainer/references/exercises.md")}](${skillUrl("lernapps-explainer/references/exercises.md")}), [${skillUrl("lernapps-explainer/references/rules.md")}](${skillUrl("lernapps-explainer/references/rules.md")}) und [${skillUrl("lernapps-explainer/references/structure.md")}](${skillUrl("lernapps-explainer/references/structure.md")}).
-- [ ] **Vollständig lesen:** [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) mit [${skillUrl("lernapps-content-questions/references/question-types.md")}](${skillUrl("lernapps-content-questions/references/question-types.md")}), die Schemas ([${BASE}/explainer.v1.schema.json](${BASE}/explainer.v1.schema.json), [${BASE}/blocks.v1.schema.json](${BASE}/blocks.v1.schema.json), [${BASE}/question.v1.schema.json](${BASE}/question.v1.schema.json), [${BASE}/text.v1.schema.json](${BASE}/text.v1.schema.json)) und das Format-1-Minimal-Beispiel ([${BASE}/minimal/src/app.yaml](${BASE}/minimal/src/app.yaml), [${BASE}/minimal/src/kapitel/chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [${BASE}/minimal/src/kapitel/seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml)).
+- [ ] **Vollständig lesen:** [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) und [${skillUrl("lernapps-content-questions/references/question-types.md")}](${skillUrl("lernapps-content-questions/references/question-types.md")}).
+- [ ] **Vollständig lesen:** die Schemas ([${BASE}/explainer.v1.schema.json](${BASE}/explainer.v1.schema.json), [${BASE}/blocks.v1.schema.json](${BASE}/blocks.v1.schema.json), [${BASE}/question.v1.schema.json](${BASE}/question.v1.schema.json), [${BASE}/text.v1.schema.json](${BASE}/text.v1.schema.json)) und das Format-1-Minimal-Beispiel [${BASE}/minimal.md](${BASE}/minimal.md).
 - [ ] Schreibe \`src/app.yaml\` (mit \`scope: { text, out }\` zu den Stoffgrenzen des Materials), \`src/<kapitel>/chapter.yaml\`, alle \`<seite>.yaml\` (je mit \`scope:\`) und alle \`src/images/<name>.svg\` streng nach Konzept und Material-Inventur (Dateinamen nur \`a-z\`, \`0-9\`, \`-\`).
 - [ ] **Vollständig lesen (falls eine Selbsteinschätzung geplant ist):** [${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}) – ergänze \`selfAssessment\` in jeder \`chapter.yaml\` (jede Übung höchstens einmal).
 
@@ -228,15 +229,17 @@ copySkill(
 copySkill(join(toolingDir, "skills/content/lernapps-content-questions"), "lernapps-content-questions");
 copySkill(join(toolingDir, "skills/archetypes/lernapps-explainer-self-assessment"), "lernapps-explainer-self-assessment");
 
-// 4. Minimal working example
+// 4. Minimal working example (both raw files for ZIP and combined minimal.md for web fetchers)
 const minimalSrc = join(ROOT, "test/fixtures/minimal/src");
 cpSync(minimalSrc, join(agentDir, "minimal/src"), { recursive: true });
 
-// 5. Combined single-file starter-kit.md (verbatim assembly for single-file upload chats without web access)
 const minimalFiles = collectFiles(join(agentDir, "minimal/src"), join(agentDir, "minimal"));
 const minimalSection = minimalFiles
   .map((f) => `### \`${f.name}\`\n\n\`\`\`yaml\n${f.data.toString("utf8").trimEnd()}\n\`\`\``)
   .join("\n\n");
+writeFileSync(join(agentDir, "minimal.md"), `# Minimal-Beispiel (Format 1)\n\n${minimalSection}\n`);
+
+// 5. Combined single-file starter-kit.md (verbatim assembly for single-file upload chats without web access)
 
 const starterSkillFiles = [
   "lernapps-practice-explore/SKILL.md",
