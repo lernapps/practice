@@ -1,23 +1,25 @@
 # lernapps practice
 
-> Eine App zum Üben nach Maß für einen Anlass (eine Arbeit, eine Vertretungsstunde, verpasster Stoff), aus dem Material des Creators, eingereicht über ein Formular und zwei Wochen lang erreichbar. Zum Lernen ohne Anlass gibt es den Katalog von lernapps.net.
+> Eine App zum Üben nach Maß für einen Anlass (eine Arbeit, eine Vertretungsstunde, verpasster Stoff), aus dem Material des Creators – direkt im Browser nutzbar oder optional zwei Wochen öffentlich. Zum Lernen ohne Anlass gibt es den Katalog von lernapps.net.
 
-## Zuerst: kannst Du Befehle ausführen?
+## Weg 1 (Standard): Browser-Chat ohne `npx` (ChatGPT, Claude.ai, Gemini)
 
-Du brauchst eine Shell mit Node 22.18 oder neuer, git und Zugang zu npmjs.com (`npm`, `npx`). Kannst Du keine Befehle
-ausführen, oder erreicht `npx` die npm-Registry nicht (ein Chat im Browser, etwa chatgpt.com, kann das meist nicht):
-**Höre hier auf und tue nichts weiter.** Sage dem Creator in zwei Sätzen, dass es in dieser Umgebung nicht geht und dass er
-mit derselben Bitte in einer Umgebung neu anfangen soll, die es kann, etwa in der Desktop-Anwendung seines KI-Assistenten.
-Baue die App nicht von Hand nach dieser Seite und rate keine Dateien: Ohne die Pakete passt das Ergebnis nicht zu lernapps.net.
+Nutze diesen Weg, wenn Du keinen Zugang zu einer Shell mit Node 22.18+ und `npx` hast. Du baust einen schemakompatiblen Explainer (Format 1, nur YAML + optional SVG/Bilder unter `src/`, keine Vue-Komponenten) und gibst dem Creator eine ZIP-Datei mit dem Ordner `src/`:
 
-## Anfangen
+1. Lies die Anleitung `https://lernapps.net/practice/agent/guide.md` und das exakte Schema `https://lernapps.net/practice/agent/explainer.v1.schema.json` (kannst Du keine Webseiten abrufen, bitte den Creator, `https://lernapps.net/practice/agent/lernapps-practice-kit.zip` herunterzuladen und Dir hochzuladen).
+2. Folge der Anleitung (Anlass/Material klären → kurzen Vorschlag abnicken → `src/` schreiben → als ZIP packen).
+3. Gib dem Creator die ZIP-Datei und den Link `https://lernapps.net/practice/open/`: Dort öffnet und prüft der Browser die App lokal, speichert sie auf dem Gerät und bietet einen Ein-Klick-Download als einzelne Offline-HTML-Datei.
 
-1. Lege einen neuen, leeren Ordner für die App an und wechsle hinein. In einem Codespace (ein Arbeitsplatz im Browser, aus der Vorlage lernapps/start) ist der Ordner, in dem Du bist, schon der Ordner der App: lege dort keinen Unterordner an und starte `init` in diesem Ordner.
+## Weg 2: Coding-Agent mit Shell, Node 22.18+, git und Zugang zur npm-Registry
+
+Wenn Du ein Coding-Agent bist und `npx` in einer Shell mit Node 22.18+, `git` und Zugang zur npm-Registry ausführen kannst, nimm diesen zweiten Weg:
+
+1. Lege einen neuen, leeren Ordner für die App an und wechsle hinein (in einem Codespace aus `lernapps/start` bist Du schon in diesem Ordner).
 2. Starte die App dort mit einem Befehl:
 
    ```sh
    npx --yes @lernapps/practice init <anlass>
    ```
 
-   Für `<anlass>` nimm einen kurzen Namen aus Kleinbuchstaben, Ziffern und Bindestrichen, zum Beispiel `mathe-arbeit-bruchrechnen`. Er schreibt die Plan-Vorlage vollständig und unverändert als `.vibe/plans/01-<anlass>.md` (nichts wird heruntergeladen, das ein Werkzeug zusammenfassen könnte) und legt die Skills ins Projekt, für jeden Agenten, den er findet.
-3. Lies die Plan-Vorlage vollständig. Folge ihr Aufgabe für Aufgabe: Sie nennt die Skills jeder Phase und sagt, wann Du auf den Creator wartest.
+   Für `<anlass>` nimm einen kurzen Namen aus Kleinbuchstaben, Ziffern und Bindestrichen, zum Beispiel `mathe-arbeit-bruchrechnen`. Er schreibt die Plan-Vorlage vollständig als `.vibe/plans/01-<anlass>.md` und legt alle Skills ins Projekt.
+3. Lies die Plan-Vorlage vollständig und folge ihr Aufgabe für Aufgabe.
