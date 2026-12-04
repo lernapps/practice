@@ -1,65 +1,39 @@
-# lernapps practice – Anleitung ohne npx (Browser-Chat)
+# lernapps practice – Phasenplan ohne npx (Browser-Chat)
 
-Mit dieser Anleitung baust du aus Arbeitsblättern, Buchseiten oder Notizen eine schemakompatible Lern-App vom Archetyp **`explainer` (Format 1)** als ZIP-Datei (`src/`), ganz ohne Node, `npx` oder GitHub-Konto.
+Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine schemakompatible Lern-App vom Archetyp **`explainer` (Format 1)** als ZIP-Datei (`src/`) – ganz ohne Node, `npx` oder GitHub-Konto.
 
-Der Nutzer öffnet das fertige ZIP danach direkt im Browser auf **https://lernapps.net/practice/open/** – dort wird es sofort geprüft, lokal auf dem Gerät gespeichert und kann mit einem Klick als einzelne Offline-HTML-Datei heruntergeladen werden.
+Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source of Truth). Arbeite die Checkliste **Phase für Phase** ab und lade die jeweiligen Skills genau dann, wenn der Schritt sie nennt.
+*(Hast du keinen Web-Zugriff, findest du exakt dieselben Dateien im hochgeladenen `lernapps-practice-kit.zip` unter `skills/...` oder gebündelt in `starter-kit.md`.)*
 
-## Schritt 1: Anlass, Eckdaten und Material klären
+## Unterschiede zum `npx`-Weg (gelten für alle verlinkten Skills)
 
-Stelle alle offenen Fragen gebündelt in **einer** kurzen Nachricht:
-- **Anlass** (z. B. Klassenarbeit, Vertretungsstunde, verpasster Stoff),
-- **Fach, Klassenstufe (1 bis 13), Bundesland** (bei Religion auch die Konfession),
-- **Material** (Fotos von Arbeitsblättern, Buchseiten, Selbsttests oder Stichpunkte).
+- **Format 1, keine eigenen Vue-Komponenten:** Schreibe `src/app.yaml` **ohne** `format: 2` und ohne `strand`/`competencies`. Lasse `src/components/`, `src/main.ts`, `.js`-, `.html`-, `.json`- und versteckte Dateien weg. Wo ein Skill eine `vue-component` vorschlägt, wähle stattdessen die reichhaltigen eingebauten Explainer-Blöcke (`labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `number`/`generated` mit `mistakes`, `open-task`).
+- **Lokal & privat öffnen statt GitHub-Issue:** Der Creator öffnet dein fertiges ZIP direkt unter **https://lernapps.net/practice/pr-preview/pr-121/open/** – dort bleibt alles privat auf seinem Gerät, wird gegen Schema, Sicherheit **und** didaktische Strukturregeln geprüft, lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.
 
-Wichtige Regeln für das Material:
-- Lies zuerst alle Fotos in richtiger Reihenfolge und ignoriere abgeschnittene Nachbarseiten.
-- Übernimm **keine Handschrift** des Kindes (Kreuze, Ausgefülltes, Namen, Datum) und **keine Fotos** des Materials in die App.
-- Schreibe Texte und Aufgaben **neu in eigenen Worten** auf Deutsch in einfacher Sprache (ISO 24495). Verwende nur erfundene Namen, nie echte Namen, Schule oder Lehrkraft.
-- Wenn du Internetzugriff hast, schau kurz in https://lernapps.net/apps/llms.txt, ob es schon eine passende fertige App im Katalog gibt.
+---
 
-## Schritt 2: Kurzen Konzept-Vorschlag abnicken lassen
+## Phase 1: Explore (Umfang und Material klären – noch kein YAML)
 
-Schlage kurz und übersichtlich (nicht Seite für Seite) vor:
-- welche Kapitel und Seiten die App hat (immer erst erklären, dann üben),
-- welche interaktiven Aufgabenformen du nutzt (`single-choice`, `multiple-choice`, `true-false`, `matching`, `ordering`, `number`, `generated`, `open-task`, `timeline`, `labelled-figure`, `selfAssessment`),
-- welche Abbildungen du als reine SVG-Zeichnung neu baust,
-- welche Fakten der Nutzer kurz prüfen sollte.
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-explore/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-explore/SKILL.md): Stelle alle offenen Fragen gebündelt in **einer** kurzen Nachricht (Anlass, Fach, Klassenstufe 1–13, Bundesland, Material). Weise darauf hin, dass beim lokalen Öffnen auf `/practice/open/` alles privat bleibt (erst freiwilliges Einreichen macht es öffentlich) und keine Namen oder Handschriften übernommen werden. Prüfe über `https://lernapps.net/apps/llms.txt`, ob eine fertige App im Katalog passt, und bleib strikt beim Umfang des Materials.
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-photos/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-photos/SKILL.md): Lies Fotos/Material vollständig, übernimm keine Handschrift und keine Originalfotos, plane Abbildungen als reine SVG-Zeichnungen.
+- [ ] Falls Fakten unsicher sind: Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-research/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-research/SKILL.md).
 
-Warte auf ein kurzes „Ja“ oder Änderungswünsche, dann baue die Dateien.
+## Phase 2: Plan (Didaktisches Konzept festlegen – noch kein YAML)
 
-## Schritt 3: Inhalte unter `src/` schreiben (Format 1, ohne Vue-Komponenten)
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-plan/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-plan/SKILL.md): Wende **„Erst erklären, dann üben“**, die Anlass-Tabelle (bei einer Arbeit: Selbsteinschätzung vorn, Schwerpunkte nach Material/Fehlern) und **„Reichere Formen vorschlagen“** an (`open-task` nur dort, wo echte Begründungen oder eigene Texte gefragt sind – nie als Ersatz für Auswahl-, Zuordnungs-, Ordnungs- oder Rechenaufgaben).
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-design/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-design/SKILL.md) und die Planungsregeln [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-design/references/rules.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-design/references/rules.md) – insbesondere `explainer-interaction`, `explainer-page-variety`, `explainer-text-load`, `explainer-visual`, `explainer-exercise-progression`, `explainer-figure-hides-answer`, `explainer-mistakes-diagnosed`.
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/SKILL.md) samt [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/references/page-structures.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/references/page-structures.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/references/figures.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/references/figures.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/references/success.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-exercise-patterns/references/success.md), der passenden Fach-Referenz unter `skills/lernapps-exercise-patterns/references/` (`mathematics.md`, `biology-geography.md`, `chemistry.md`, `physics.md`, `history.md`, `foreign-languages.md`, `computer-science.md`) und [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-photos/references/aufgabentypen.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-photos/references/aufgabentypen.md).
+- [ ] Halte dein Konzept (`Content method`) fest: Kapitel & Seiten, Abschnittsaufbau je Seite (Ziel/Anschauung → Regel/Merke → Beispiel → Übung), konkreter Aufgabenmix (≥ 4 abwechslungsreiche Übungen je Seite), typische Schülerfehler fürs Feedback, SVGs und ggf. Selbsteinschätzung.
+- [ ] **Checkpoint Vorschlag:** Zeige dem Creator einen kurzen, gegliederten Vorschlag (Annahmen mit `(Vorschlag)` markiert, unsichere Fakten zum Prüfen) und warte auf sein „Ja“, bevor du YAML schreibst.
 
-Erzeuge diese Dateistruktur (alle Dateinamen nur Kleinbuchstaben `a-z`, Ziffern `0-9` und Bindestriche `-`, keine Umlaute in Dateinamen):
+## Phase 3: Code (`src/` schreiben – Format 1, ohne Vue-Komponenten)
 
-- `src/app.yaml` (Format 1: **kein** `format: 2`, **kein** `strand`/`competencies` nötig)
-- `src/<kapitel>/chapter.yaml`
-- `src/<kapitel>/<seite>.yaml`
-- optional `src/data/<name>.yaml` (muss von mindestens einer Seite genutzt werden)
-- optional `src/images/<name>.svg` (oder `.png`, `.jpg`, `.webp`)
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/SKILL.md) mit [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/blocks.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/blocks.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/exercises.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/exercises.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/rules.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/rules.md) und [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/structure.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/structure.md), das exakte Schema [https://lernapps.net/practice/pr-preview/pr-121/agent/explainer.v1.schema.json](https://lernapps.net/practice/pr-preview/pr-121/agent/explainer.v1.schema.json) sowie [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/SKILL.md). Orientiere dich am funktionierenden Minimal-Beispiel [https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/app.yaml](https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/app.yaml).
+- [ ] Erzeuge `src/app.yaml`, `src/<kapitel>/chapter.yaml`, alle `<seite>.yaml` und `src/images/<name>.svg` nach deinem Konzept (Dateinamen nur `a-z`, `0-9`, `-`; reine SVGs mit `viewBox`, `width`/`height`, ohne `<script>`/`on…=`/`<foreignObject>`/externe Links, `source: eigene Zeichnung`, `licence: CC-BY-4.0`; optional `src/data/<name>.yaml`).
+- [ ] Falls eine Selbsteinschätzung geplant ist: Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-self-assessment/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-self-assessment/SKILL.md) und ergänze `selfAssessment` in jeder `chapter.yaml`.
 
-**Wichtig im Modus ohne `npx`:**
-- **Keine eigenen Vue-Komponenten** (`src/components/` weglassen) – nutze ausschließlich die eingebauten Explainer-Blöcke und reine SVG-Zeichnungen.
-- **Kein `src/main.ts`**, keine `.js`-, `.html`- oder `.json`-Dateien, keine versteckten Dateien (`.DS_Store`).
+## Phase 4: Selbstprüfung & ZIP übergeben
 
-### Die häufigsten Fehler, die du vermeiden musst
-
-1. **YAML-Anführungszeichen:** Enthält ein Text `: ` (Doppelpunkt + Leerzeichen) oder beginnt mit Ziffern/Sonderzeichen, setze ihn in doppelte Anführungszeichen `"..."`. Formeln in einfache Anführungszeichen `'...'`.
-2. **Pflichtfelder bei Fragen:** Jede Option braucht `text`, `correct` und `info`; jede Frage braucht `explanation`. Jede Inhaltsseite braucht mindestens eine Übung.
-3. **Überschriften:** Immer als `section`-Block mit `id` und `title` – nie Markdown-`#` in einem `text`-Block.
-4. **Textlast:** Höchstens 350 Wörter pro Seite, höchstens 4 Textblöcke in Folge; innerhalb der ersten 4 Blöcke etwas zum Anschauen oder Tun.
-5. **Formeln:** Nur die erlaubten LaTeX-Befehle aus `references/explainer-blocks.md` (z. B. `\frac`, `\cdot`, `\times`, `\div`, `\%`, `\sqrt`, `\approx`, `\le`, `\ge`, `\neq`, `\ce`, `\pu`).
-6. **`generated`-Übungen:** Platzhalter mit doppelten Klammern `{{G}}`. Kein `mistake` darf für irgendeine gültige Belegung dasselbe Ergebnis liefern wie `answer`.
-7. **SVG-Zeichnungen (`src/images/<name>.svg`):** Nur reines Zeichnen (`<svg>`, Formen, Pfade, `<text>`) mit `viewBox` und explizitem `width`/`height`. **Verboten:** `<script>`, `on...=`, `<foreignObject>`, `<iframe>`, `javascript:`, externe `href`/`url(...)` (nur `#id` in derselben Datei). Jede `figure` braucht `alt`, `caption`, `source: eigene Zeichnung` und `licence: CC-BY-4.0`.
-8. **Vollständige Referenz:** Lies das exakte Schema in `explainer.v1.schema.json`, das funktionierende Beispiel in `minimal/src/` und bei Bedarf die Detail-Referenzen in `references/`.
-
-## Schritt 4: Als ZIP packen und an den Nutzer geben
-
-- Packe den Ordner `src/` in eine ZIP-Datei (z. B. `<anlass>.zip`), sodass oben in der ZIP-Datei `src/app.yaml` steht.
-- Gib dem Nutzer die ZIP-Datei zum Herunterladen und diesen Link:
-
-  **https://lernapps.net/practice/open/**
-
-- Sag ihm kurz:
-  1. ZIP dort hineinziehen – die App startet sofort privat im Browser und wird lokal gespeichert.
-  2. Mit **„Als einzelne HTML-Datei speichern“** lässt sie sich offline auf Handy oder Tablet weitergeben.
-  3. Meldet die Prüfung Fehler, einfach auf **„Fehlermeldung für den Assistenten kopieren“** klicken und hier einfügen – dann korrigierst du `src/` und gibst ein neues ZIP aus.
+- [ ] Prüfe alle Dateien unter `src/` gegen `explainer.v1.schema.json` und die Regeln aus `lernapps-explainer-design/references/rules.md` (u. a. erst erklären dann üben, ≥ 4 abwechslungsreiche Übungen je Seite, Wortbudget ≤ 350, visuelles Element in den ersten 4 Blöcken, Aufgabenbild verrät Lösung nicht, jeder Fehler gibt hilfreiches Feedback ohne Spoiler).
+- [ ] Packe `src/` in eine ZIP-Datei (z. B. `<anlass>.zip`, oben in der ZIP-Datei steht `src/app.yaml`) und gib sie dem Creator zusammen mit **https://lernapps.net/practice/pr-preview/pr-121/open/**.
+- [ ] Meldet `/practice/open/` technische Fehler oder didaktische Hinweise (über den Kopier-Button), korrigiere sie in `src/` und erzeuge ein neues ZIP.

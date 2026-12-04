@@ -92,6 +92,28 @@
   align-items: center;
 }
 
+.player-hints {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid #d97706;
+  border-left: 4px solid #d97706;
+  border-radius: var(--la-radius);
+  background: var(--la-surface);
+}
+
+.player-hints summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.player-hints ul {
+  padding-left: 1.25rem;
+}
+
+.player-viewer.is-fullscreen .player-hints {
+  display: none;
+}
+
 .player-viewer {
   margin: 1.5rem 0;
 }

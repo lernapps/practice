@@ -76,6 +76,16 @@
       </section>
 
       <section class="player-viewer" data-viewer hidden aria-labelledby="player-viewer-title">
+        <details class="player-hints" data-hints hidden>
+          <summary data-hints-summary></summary>
+          <p>Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.</p>
+          <ul data-hints-list></ul>
+          <textarea class="player-error-copy" data-hints-copy-text rows="6" readonly aria-label="Verbesserungs-Prompt für den Assistenten kopieren"></textarea>
+          <div class="player-copy-row">
+            <button type="button" class="btn-primary" data-copy-hints>Verbesserungs-Prompt für den Assistenten kopieren</button>
+            <span data-copy-hints-status role="status" aria-live="polite"></span>
+          </div>
+        </details>
         <div class="player-toolbar">
           <div class="player-toolbar-info">
             <h2 id="player-viewer-title" data-viewer-title></h2>

@@ -318,12 +318,12 @@ function S(e, t) {
 	let n = e.trim();
 	if (t !== void 0 && n.endsWith(t) && (n = n.slice(0, -t.length)), n = n.replace(/[\s ]/g, "").replace(",", "."), /^[+\-−]?(\d+\.?\d*|\.\d+)$/.test(n)) return Number(n.replace("−", "-"));
 }
-var C = (e) => Array.isArray(e), w = (e, t, n) => Math.abs(e - t) <= n + 1e-9;
-function ie(e, t) {
+var ie = (e) => Array.isArray(e), C = (e, t, n) => Math.abs(e - t) <= n + 1e-9;
+function w(e, t) {
 	switch (e.type) {
 		case "single-choice": return typeof t == "number" && e.options[t]?.correct === !0;
 		case "multiple-choice": {
-			if (!C(t)) return !1;
+			if (!ie(t)) return !1;
 			let n = new Set(t);
 			return e.options.every((e, t) => e.correct === n.has(t));
 		}
@@ -331,21 +331,21 @@ function ie(e, t) {
 		case "number": {
 			if (typeof t != "string") return !1;
 			let n = S(t, e.unit);
-			return n !== void 0 && w(n, e.answer, e.tolerance);
+			return n !== void 0 && C(n, e.answer, e.tolerance);
 		}
-		case "ordering": return C(t) && t.length === e.items.length && t.every((e, t) => e === t);
-		case "matching": return C(t) && t.length === e.pairs.length && t.every((e, t) => e === t);
+		case "ordering": return ie(t) && t.length === e.items.length && t.every((e, t) => e === t);
+		case "matching": return ie(t) && t.length === e.pairs.length && t.every((e, t) => e === t);
 	}
 }
 function T(e, t) {
 	if (t === void 0) return !1;
 	switch (e.type) {
 		case "single-choice": return typeof t == "number";
-		case "multiple-choice": return C(t) && t.length > 0;
+		case "multiple-choice": return ie(t) && t.length > 0;
 		case "true-false": return typeof t == "boolean";
 		case "number": return typeof t == "string" && S(t, e.unit) !== void 0;
-		case "ordering": return C(t) && ae(t) && new Set(t).size === t.length;
-		case "matching": return C(t) && ae(t);
+		case "ordering": return ie(t) && ae(t) && new Set(t).size === t.length;
+		case "matching": return ie(t) && ae(t);
 	}
 }
 var ae = (e) => e.every((e) => Number.isInteger(e) && e >= 0);
@@ -15397,8 +15397,8 @@ function lt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			o === null ? o = [e] : o.push(e), s++;
 		}
 	}
-	var C = S === s;
-	if (s = ne, o !== null && (ne ? o.length = ne : o = null), C) {
+	var ie = S === s;
+	if (s = ne, o !== null && (ne ? o.length = ne : o = null), ie) {
 		let c = s;
 		at(e, {
 			instancePath: t,
@@ -15407,10 +15407,10 @@ function lt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			rootData: i,
 			dynamicAnchors: a
 		}) || (o = o === null ? at.errors : o.concat(at.errors), s = o.length);
-		var C = c === s;
-		if (re = C, re) {
-			var w = {};
-			w.image = !0, w.alt = !0, w.caption = !0, w.legend = !0, w.labels = !0, w.source = !0, w.licence = !0, w.type = !0;
+		var ie = c === s;
+		if (re = ie, re) {
+			var C = {};
+			C.image = !0, C.alt = !0, C.caption = !0, C.legend = !0, C.labels = !0, C.source = !0, C.licence = !0, C.type = !0;
 		}
 	}
 	if (!re) {
@@ -15423,8 +15423,8 @@ function lt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		};
 		o === null ? o = [e] : o.push(e), s++;
 	}
-	p !== !0 && w !== void 0 && (w === !0 ? p = !0 : (p ||= {}, Object.assign(p, w)));
-	let ie = s, T = !0, ae = s;
+	p !== !0 && C !== void 0 && (C === !0 ? p = !0 : (p ||= {}, Object.assign(p, C)));
+	let w = s, T = !0, ae = s;
 	if (s === ae) {
 		if (e && typeof e == "object" && !Array.isArray(e)) {
 			if (e.type === void 0) {
@@ -15440,7 +15440,7 @@ function lt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		}
 	}
 	var oe = ae === s;
-	if (s = ie, o !== null && (ie ? o.length = ie : o = null), oe) {
+	if (s = w, o !== null && (w ? o.length = w : o = null), oe) {
 		let c = s;
 		ot(e, {
 			instancePath: t,
@@ -15857,8 +15857,8 @@ function dt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			o === null ? o = [e] : o.push(e), s++;
 		}
 	}
-	var C = S === s;
-	if (s = ne, o !== null && (ne ? o.length = ne : o = null), C) {
+	var ie = S === s;
+	if (s = ne, o !== null && (ne ? o.length = ne : o = null), ie) {
 		let c = s;
 		Qe(e, {
 			instancePath: t,
@@ -15867,10 +15867,10 @@ function dt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			rootData: i,
 			dynamicAnchors: a
 		}) || (o = o === null ? Qe.errors : o.concat(Qe.errors), s = o.length);
-		var C = c === s;
-		if (re = C, re) {
-			var w = {};
-			w.answer = !0, w.tolerance = !0, w.unit = !0, w.mistakes = !0, w.type = !0;
+		var ie = c === s;
+		if (re = ie, re) {
+			var C = {};
+			C.answer = !0, C.tolerance = !0, C.unit = !0, C.mistakes = !0, C.type = !0;
 		}
 	}
 	if (!re) {
@@ -15883,8 +15883,8 @@ function dt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		};
 		o === null ? o = [e] : o.push(e), s++;
 	}
-	p !== !0 && w !== void 0 && (w === !0 ? p = !0 : (p ||= {}, Object.assign(p, w)));
-	let ie = s, T = !0, ae = s;
+	p !== !0 && C !== void 0 && (C === !0 ? p = !0 : (p ||= {}, Object.assign(p, C)));
+	let w = s, T = !0, ae = s;
 	if (s === ae) {
 		if (e && typeof e == "object" && !Array.isArray(e)) {
 			if (e.type === void 0) {
@@ -15900,7 +15900,7 @@ function dt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		}
 	}
 	var oe = ae === s;
-	if (s = ie, o !== null && (ie ? o.length = ie : o = null), oe) {
+	if (s = w, o !== null && (w ? o.length = w : o = null), oe) {
 		let c = s;
 		$e(e, {
 			instancePath: t,
@@ -18913,8 +18913,8 @@ function wt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			o === null ? o = [e] : o.push(e), s++;
 		}
 	}
-	var C = S === s;
-	if (s = ne, o !== null && (ne ? o.length = ne : o = null), C) {
+	var ie = S === s;
+	if (s = ne, o !== null && (ne ? o.length = ne : o = null), ie) {
 		let c = s;
 		at(e, {
 			instancePath: t,
@@ -18923,10 +18923,10 @@ function wt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			rootData: i,
 			dynamicAnchors: a
 		}) || (o = o === null ? at.errors : o.concat(at.errors), s = o.length);
-		var C = c === s;
-		if (re = C, re) {
-			var w = {};
-			w.image = !0, w.alt = !0, w.caption = !0, w.legend = !0, w.labels = !0, w.source = !0, w.licence = !0, w.type = !0;
+		var ie = c === s;
+		if (re = ie, re) {
+			var C = {};
+			C.image = !0, C.alt = !0, C.caption = !0, C.legend = !0, C.labels = !0, C.source = !0, C.licence = !0, C.type = !0;
 		}
 	}
 	if (!re) {
@@ -18939,8 +18939,8 @@ function wt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		};
 		o === null ? o = [e] : o.push(e), s++;
 	}
-	p !== !0 && w !== void 0 && (w === !0 ? p = !0 : (p ||= {}, Object.assign(p, w)));
-	let ie = s, T = !0, ae = s;
+	p !== !0 && C !== void 0 && (C === !0 ? p = !0 : (p ||= {}, Object.assign(p, C)));
+	let w = s, T = !0, ae = s;
 	if (s === ae) {
 		if (e && typeof e == "object" && !Array.isArray(e)) {
 			if (e.type === void 0) {
@@ -18956,7 +18956,7 @@ function wt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		}
 	}
 	var oe = ae === s;
-	if (s = ie, o !== null && (ie ? o.length = ie : o = null), oe) {
+	if (s = w, o !== null && (w ? o.length = w : o = null), oe) {
 		let c = s;
 		ot(e, {
 			instancePath: t,
@@ -23005,8 +23005,8 @@ function Rt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			o === null ? o = [e] : o.push(e), s++;
 		}
 	}
-	var C = S === s;
-	if (s = ne, o !== null && (ne ? o.length = ne : o = null), C) {
+	var ie = S === s;
+	if (s = ne, o !== null && (ne ? o.length = ne : o = null), ie) {
 		let c = s;
 		Ae(e, {
 			instancePath: t,
@@ -23015,10 +23015,10 @@ function Rt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			rootData: i,
 			dynamicAnchors: a
 		}) || (o = o === null ? Ae.errors : o.concat(Ae.errors), s = o.length);
-		var C = c === s;
-		if (re = C, re) {
-			var w = {};
-			w.image = !0, w.alt = !0, w.caption = !0, w.legend = !0, w.labels = !0, w.source = !0, w.licence = !0, w.type = !0;
+		var ie = c === s;
+		if (re = ie, re) {
+			var C = {};
+			C.image = !0, C.alt = !0, C.caption = !0, C.legend = !0, C.labels = !0, C.source = !0, C.licence = !0, C.type = !0;
 		}
 	}
 	if (!re) {
@@ -23031,8 +23031,8 @@ function Rt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		};
 		o === null ? o = [e] : o.push(e), s++;
 	}
-	p !== !0 && w !== void 0 && (w === !0 ? p = !0 : (p ||= {}, Object.assign(p, w)));
-	let ie = s, T = !0, ae = s;
+	p !== !0 && C !== void 0 && (C === !0 ? p = !0 : (p ||= {}, Object.assign(p, C)));
+	let w = s, T = !0, ae = s;
 	if (s === ae) {
 		if (e && typeof e == "object" && !Array.isArray(e)) {
 			if (e.type === void 0) {
@@ -23048,7 +23048,7 @@ function Rt(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		}
 	}
 	var oe = ae === s;
-	if (s = ie, o !== null && (ie ? o.length = ie : o = null), oe) {
+	if (s = w, o !== null && (w ? o.length = w : o = null), oe) {
 		let c = s;
 		je(e, {
 			instancePath: t,
@@ -27686,8 +27686,8 @@ function ln(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			o === null ? o = [e] : o.push(e), s++;
 		}
 	}
-	var C = S === s;
-	if (s = ne, o !== null && (ne ? o.length = ne : o = null), C) {
+	var ie = S === s;
+	if (s = ne, o !== null && (ne ? o.length = ne : o = null), ie) {
 		let c = s;
 		Qe(e, {
 			instancePath: t,
@@ -27696,10 +27696,10 @@ function ln(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 			rootData: i,
 			dynamicAnchors: a
 		}) || (o = o === null ? Qe.errors : o.concat(Qe.errors), s = o.length);
-		var C = c === s;
-		if (re = C, re) {
-			var w = {};
-			w.answer = !0, w.tolerance = !0, w.unit = !0, w.mistakes = !0, w.type = !0;
+		var ie = c === s;
+		if (re = ie, re) {
+			var C = {};
+			C.answer = !0, C.tolerance = !0, C.unit = !0, C.mistakes = !0, C.type = !0;
 		}
 	}
 	if (!re) {
@@ -27712,8 +27712,8 @@ function ln(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		};
 		o === null ? o = [e] : o.push(e), s++;
 	}
-	p !== !0 && w !== void 0 && (w === !0 ? p = !0 : (p ||= {}, Object.assign(p, w)));
-	let ie = s, T = !0, ae = s;
+	p !== !0 && C !== void 0 && (C === !0 ? p = !0 : (p ||= {}, Object.assign(p, C)));
+	let w = s, T = !0, ae = s;
 	if (s === ae) {
 		if (e && typeof e == "object" && !Array.isArray(e)) {
 			if (e.type === void 0) {
@@ -27729,7 +27729,7 @@ function ln(e, { instancePath: t = "", parentData: n, parentDataProperty: r, roo
 		}
 	}
 	var oe = ae === s;
-	if (s = ie, o !== null && (ie ? o.length = ie : o = null), oe) {
+	if (s = w, o !== null && (w ? o.length = w : o = null), oe) {
 		let c = s;
 		$e(e, {
 			instancePath: t,
@@ -40945,7 +40945,7 @@ function lu(e, t) {
 			});
 			return;
 		}
-		let s = ie(e, o.answer);
+		let s = w(e, o.answer);
 		s !== (r === "accepted") && n.push({
 			path: a,
 			message: un(JSON.stringify(t), s, "the check", "change the question (e.g. another type, a tolerance) so that its check")
@@ -41165,7 +41165,7 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 			return i;
 		}).map((e) => `(${e})`).join(t);
 	}
-	var ne = /\b\B/, re = "[a-zA-Z]\\w*", S = "[a-zA-Z_]\\w*", C = "\\b\\d+(\\.\\d+)?", w = "(-?)(\\b0[xX][a-fA-F0-9]+|(\\b\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)", ie = "\\b(0b[01]+)", T = "!|!=|!==|%|%=|&|&&|&=|\\*|\\*=|\\+|\\+=|,|-|-=|/=|/|:|;|<<|<<=|<=|<|===|==|=|>>>=|>>=|>=|>>>|>>|>|\\?|\\[|\\{|\\(|\\^|\\^=|\\||\\|=|\\|\\||~", ae = (e = {}) => {
+	var ne = /\b\B/, re = "[a-zA-Z]\\w*", S = "[a-zA-Z_]\\w*", ie = "\\b\\d+(\\.\\d+)?", C = "(-?)(\\b0[xX][a-fA-F0-9]+|(\\b\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)", w = "\\b(0b[01]+)", T = "!|!=|!==|%|%=|&|&&|&=|\\*|\\*=|\\+|\\+=|,|-|-=|/=|/|:|;|<<|<<=|<=|<|===|==|=|>>>=|>>=|>=|>>>|>>|>|\\?|\\[|\\{|\\(|\\^|\\^=|\\||\\|=|\\|\\||~", ae = (e = {}) => {
 		let t = /^#![ ]*\//;
 		return e.binary && (e.begin = _(t, /.*\b/, e.binary, /\b.*/)), a({
 			scope: "meta",
@@ -41213,19 +41213,19 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 		BACKSLASH_ESCAPE: oe,
 		BINARY_NUMBER_MODE: {
 			scope: "number",
-			begin: ie,
+			begin: w,
 			relevance: 0
 		},
-		BINARY_NUMBER_RE: ie,
+		BINARY_NUMBER_RE: w,
 		COMMENT: ce,
 		C_BLOCK_COMMENT_MODE: O,
 		C_LINE_COMMENT_MODE: le,
 		C_NUMBER_MODE: {
 			scope: "number",
-			begin: w,
+			begin: C,
 			relevance: 0
 		},
-		C_NUMBER_RE: w,
+		C_NUMBER_RE: C,
 		END_SAME_AS_BEGIN: function(e) {
 			return Object.assign(e, {
 				"on:begin": (e, t) => {
@@ -41245,10 +41245,10 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 		},
 		NUMBER_MODE: {
 			scope: "number",
-			begin: C,
+			begin: ie,
 			relevance: 0
 		},
-		NUMBER_RE: C,
+		NUMBER_RE: ie,
 		PHRASAL_WORDS_MODE: se,
 		QUOTE_STRING_MODE: D,
 		REGEXP_MODE: {
@@ -41519,12 +41519,12 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 				let t = T.keywordPatternRe.exec(D), n = "";
 				for (; t;) {
 					n += D.substring(e, t.index);
-					let r = C.case_insensitive ? t[0].toLowerCase() : t[0], i = u(T, r);
+					let r = ie.case_insensitive ? t[0].toLowerCase() : t[0], i = u(T, r);
 					if (i) {
 						let [e, a] = i;
 						if (oe.addText(n), n = "", c[r] = (c[r] || 0) + 1, c[r] <= ze && (se += a), e.startsWith("_")) n += t[0];
 						else {
-							let n = C.classNameAliases[e] || e;
+							let n = ie.classNameAliases[e] || e;
 							m(t[0], n);
 						}
 					} else n += t[0];
@@ -41557,12 +41557,12 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 						n++;
 						continue;
 					}
-					let r = C.classNameAliases[e[n]] || e[n], i = t[n];
+					let r = ie.classNameAliases[e[n]] || e[n], i = t[n];
 					r ? m(i, r) : (D = i, d(), D = ""), n++;
 				}
 			}
 			function g(e, t) {
-				return e.scope && typeof e.scope == "string" && oe.openNode(C.classNameAliases[e.scope] || e.scope), e.beginScope && (e.beginScope._wrap ? (m(D, C.classNameAliases[e.beginScope._wrap] || e.beginScope._wrap), D = "") : e.beginScope._multi && (h(e.beginScope, t), D = "")), T = Object.create(e, { parent: { value: T } }), T;
+				return e.scope && typeof e.scope == "string" && oe.openNode(ie.classNameAliases[e.scope] || e.scope), e.beginScope && (e.beginScope._wrap ? (m(D, ie.classNameAliases[e.beginScope._wrap] || e.beginScope._wrap), D = "") : e.beginScope._multi && (h(e.beginScope, t), D = "")), T = Object.create(e, { parent: { value: T } }), T;
 			}
 			function _(e, t, n) {
 				let i = ee(e.endRe, n);
@@ -41598,7 +41598,7 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 			}
 			function ne() {
 				let e = [];
-				for (let t = T; t !== C; t = t.parent) t.scope && e.unshift(t.scope);
+				for (let t = T; t !== ie; t = t.parent) t.scope && e.unshift(t.scope);
 				e.forEach((e) => oe.openNode(e));
 			}
 			let re = {};
@@ -41625,13 +41625,13 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 				if (le > 1e5 && le > r.index * 3) throw /* @__PURE__ */ Error("potential infinite loop, way more iterations than matches");
 				return D += a, a.length;
 			}
-			let C = E(e);
-			if (!C) throw Se(s.replace("{}", e)), Error("Unknown language: \"" + e + "\"");
-			let w = je(C), ie = "", T = a || w, ae = {}, oe = new l.__emitter(l);
+			let ie = E(e);
+			if (!ie) throw Se(s.replace("{}", e)), Error("Unknown language: \"" + e + "\"");
+			let C = je(ie), w = "", T = a || C, ae = {}, oe = new l.__emitter(l);
 			ne();
 			let D = "", se = 0, ce = 0, le = 0, O = !1;
 			try {
-				if (C.__emitTokens) C.__emitTokens(n, oe);
+				if (ie.__emitTokens) ie.__emitTokens(n, oe);
 				else {
 					for (T.matcher.considerAll();;) {
 						le++, O ? O = !1 : T.matcher.considerAll(), T.matcher.lastIndex = ce;
@@ -41642,9 +41642,9 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 					}
 					S(n.substring(ce));
 				}
-				return oe.finalize(), ie = oe.toHTML(), {
+				return oe.finalize(), w = oe.toHTML(), {
 					language: e,
-					value: ie,
+					value: w,
 					relevance: se,
 					illegal: !1,
 					_emitter: oe,
@@ -41661,7 +41661,7 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 						index: ce,
 						context: n.slice(ce - 100, ce + 100),
 						mode: t.mode,
-						resultSoFar: ie
+						resultSoFar: w
 					},
 					_emitter: oe
 				};
@@ -41738,17 +41738,17 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 			l = Le(l, e);
 		}
 		let S = () => {
-			ie(), we("10.6.0", "initHighlighting() deprecated.  Use highlightAll() now.");
+			w(), we("10.6.0", "initHighlighting() deprecated.  Use highlightAll() now.");
 		};
-		function C() {
-			ie(), we("10.6.0", "initHighlightingOnLoad() deprecated.  Use highlightAll() now.");
-		}
-		let w = !1;
 		function ie() {
+			w(), we("10.6.0", "initHighlightingOnLoad() deprecated.  Use highlightAll() now.");
+		}
+		let C = !1;
+		function w() {
 			function e() {
-				ie();
+				w();
 			}
-			document.readyState === "loading" ? (w || window.addEventListener("DOMContentLoaded", e, !1), w = !0) : document.querySelectorAll(l.cssSelector).forEach(ne);
+			document.readyState === "loading" ? (C || window.addEventListener("DOMContentLoaded", e, !1), C = !0) : document.querySelectorAll(l.cssSelector).forEach(ne);
 		}
 		function T(n, r) {
 			let i = null;
@@ -41806,12 +41806,12 @@ var du = (/* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 		Object.assign(e, {
 			highlight: p,
 			highlightAuto: te,
-			highlightAll: ie,
+			highlightAll: w,
 			highlightElement: ne,
 			highlightBlock: fe,
 			configure: re,
 			initHighlighting: S,
-			initHighlightingOnLoad: C,
+			initHighlightingOnLoad: ie,
 			registerLanguage: T,
 			unregisterLanguage: ae,
 			listLanguages: oe,
@@ -42734,11 +42734,11 @@ function Lu(e) {
 		match: /\b[A-Z][A-Z_0-9]+\b/,
 		className: "variable.constant"
 	};
-	function C(e) {
+	function ie(e) {
 		return t.concat("(?!", e.join("|"), ")");
 	}
-	let w = {
-		match: t.concat(/\b/, C([
+	let C = {
+		match: t.concat(/\b/, ie([
 			...Pu,
 			"super",
 			"import",
@@ -42746,7 +42746,7 @@ function Lu(e) {
 		].map((e) => `${e}\\s*\\(`)), r, t.lookahead(/\s*\(/)),
 		className: "title.function",
 		relevance: 0
-	}, ie = {
+	}, w = {
 		begin: t.concat(/\./, t.lookahead(t.concat(r, /(?![0-9A-Za-z$_(])/))),
 		end: r,
 		excludeBegin: !0,
@@ -42900,7 +42900,7 @@ function Lu(e) {
 				match: /\.\.\./,
 				relevance: 0
 			},
-			ie,
+			w,
 			{
 				match: "\\$" + r,
 				relevance: 0
@@ -42910,7 +42910,7 @@ function Lu(e) {
 				className: { 1: "title.function" },
 				contains: [ee]
 			},
-			w,
+			C,
 			S,
 			te,
 			T,
@@ -43551,11 +43551,11 @@ function Xu(e) {
 		match: /\b[A-Z][A-Z_0-9]+\b/,
 		className: "variable.constant"
 	};
-	function C(e) {
+	function ie(e) {
 		return t.concat("(?!", e.join("|"), ")");
 	}
-	let w = {
-		match: t.concat(/\b/, C([
+	let C = {
+		match: t.concat(/\b/, ie([
 			...qu,
 			"super",
 			"import",
@@ -43563,7 +43563,7 @@ function Xu(e) {
 		].map((e) => `${e}\\s*\\(`)), r, t.lookahead(/\s*\(/)),
 		className: "title.function",
 		relevance: 0
-	}, ie = {
+	}, w = {
 		begin: t.concat(/\./, t.lookahead(t.concat(r, /(?![0-9A-Za-z$_(])/))),
 		end: r,
 		excludeBegin: !0,
@@ -43717,7 +43717,7 @@ function Xu(e) {
 				match: /\.\.\./,
 				relevance: 0
 			},
-			ie,
+			w,
 			{
 				match: "\\$" + r,
 				relevance: 0
@@ -43727,7 +43727,7 @@ function Xu(e) {
 				className: { 1: "title.function" },
 				contains: [ee]
 			},
-			w,
+			C,
 			S,
 			te,
 			T,
@@ -47393,7 +47393,7 @@ function ah(e, t, n, r, i) {
 			message: `for seed ${t} ${rh(e)}`
 		}];
 	}
-	if (!ie(u, oe(u))) return [{
+	if (!w(u, oe(u))) return [{
 		path: ["answer", "compare"],
 		message: `for seed ${t} the answer does not pass its own comparator`
 	}];
@@ -47412,7 +47412,7 @@ function ah(e, t, n, r, i) {
 			});
 			return;
 		}
-		(o.kind === "number" && n instanceof X && s.answer instanceof X ? n.sub(s.answer).abs().compare(o.tolerance) <= 0 : ie(u, l)) && a.push({
+		(o.kind === "number" && n instanceof X && s.answer instanceof X ? n.sub(s.answer).abs().compare(o.tolerance) <= 0 : w(u, l)) && a.push({
 			path: i,
 			message: `for seed ${t} the mistake equals the answer (${Mp(e, s, c)}); a mistake is a wrong answer, so change its value or remove it`
 		});
@@ -47523,7 +47523,7 @@ function sh(e, t, n, r, i = 200) {
 				});
 				continue;
 			}
-			let m = ie(c, f);
+			let m = w(c, f);
 			m !== (t === "accepted") && s.set(a, {
 				path: d,
 				message: `for seed ${r} (answer ${Mp(e, i, o)}) ${un(`"${p}"`, m, "the check", "change the exercise (e.g. another comparator, a tolerance) so that its check")}`
@@ -52605,7 +52605,7 @@ function xv(e, t = {}) {
 	}, i), y = /* @__PURE__ */ new Map(), b = /* @__PURE__ */ new Map(), ee = /* @__PURE__ */ new Map(), te = [], x = /* @__PURE__ */ new Set(), ne = (t) => {
 		let n = `src/${t}`;
 		return e.exists(n) && !e.isDirectory(n) ? r(t) : void 0;
-	}, re = !0, S = [], C = /* @__PURE__ */ new Map();
+	}, re = !0, S = [], ie = /* @__PURE__ */ new Map();
 	for (let t of v ? p.chapters : a) {
 		let r = `src/${t}`, a = [];
 		for (let t of e.entries(r)) {
@@ -52631,7 +52631,7 @@ function xv(e, t = {}) {
 			continue;
 		}
 		let u = l.value;
-		C.set(t, l), h.check(l, ["title"], "plain"), h.check(l, ["summary"], "markdown");
+		ie.set(t, l), h.check(l, ["title"], "plain"), h.check(l, ["summary"], "markdown");
 		let d = _v(l, "pages", u.pages, a, {
 			one: "page",
 			folder: `${r}/`,
@@ -52650,7 +52650,7 @@ function xv(e, t = {}) {
 			p.strand === "none" && S.competencies !== void 0 ? i.at(u, ["competencies"], "competencies is not allowed: src/app.yaml has strand: none, so the app is on no strand; remove it, or name the app's strand in src/app.yaml") : (p.strand !== void 0 && p.strand !== "none" || p.subject !== void 0) && S.competencies === void 0 && S.recap === void 0 && i.at(u, [], `competencies is missing; src/app.yaml names the ${p.strand === void 0 ? `subject ${p.subject}` : `strand ${p.strand}`}, so each page names the competencies of its subject that it practises, e.g. competencies: [laplace]; a page that only repeats competencies the app does not practise says recap: <subject>/<competency>, or recap: [<subject>/<competency>, …] for several, instead`), h.check(u, ["title"], "plain"), h.check(u, ["description"], "plain");
 			for (let e of Object.keys(S.recapTitles ?? {})) S.recap?.includes(e) === !0 ? h.check(u, ["recapTitles", e], "plain") : i.at(u, ["recapTitles", e], S.recap === void 0 ? "recapTitles needs recap: it names the competencies the page repeats" : `${e} is not in recap (${S.recap.join(", ")}); give a title only to a competency the page repeats`);
 			S.blocks = H0(S.blocks, c?.names.has("Kurztest") ?? !1);
-			let C = /* @__PURE__ */ new Set(), w = /* @__PURE__ */ new Map();
+			let ie = /* @__PURE__ */ new Set(), C = /* @__PURE__ */ new Map();
 			if (D0({
 				yaml: u,
 				texts: h,
@@ -52660,8 +52660,8 @@ function xv(e, t = {}) {
 				terms: y,
 				images: b,
 				audio: s,
-				anchors: C,
-				exercises: w,
+				anchors: ie,
+				exercises: C,
 				seeds: n,
 				components: c,
 				uses: te,
@@ -52673,8 +52673,8 @@ function xv(e, t = {}) {
 					i.at(u, n, `${e === void 0 ? `the exercise ${t.type}` : `the exercise component ${e.component.name}`} is one too many on a recap page: it repeats ${S.recap.join(", ")} and has at most 2 exercises, to check what it repeats, and the apps of ${S.recap.length === 1 ? "that competency's strand practise it" : "those competencies' strands practise them"}; remove the exercise, or make it a page of the app's own competencies`);
 				}
 			} else [...pd(S.blocks)].some(gd) || i.at(u, ["blocks"], "the page has no exercise; give it a section with an exercise: one of the question types, generated, or a language task");
-			for (let [e, t] of w) C.has(e) && i.at(u, [...t, "id"], `${e} is also the anchor of a section of this page; give the exercise its own id`), C.add(e);
-			ee.set(`/${t}/${l}/`, C), m.push({
+			for (let [e, t] of C) ie.has(e) && i.at(u, [...t, "id"], `${e} is also the anchor of a section of this page; give the exercise its own id`), ie.add(e);
+			ee.set(`/${t}/${l}/`, ie), m.push({
 				...S,
 				id: l,
 				chapter: t,
@@ -52691,13 +52691,13 @@ function xv(e, t = {}) {
 		});
 	}
 	if (re) for (let e of S) {
-		let t = C.get(e.id);
+		let t = ie.get(e.id);
 		e.selfAssessment !== void 0 && t !== void 0 && vv(t, e.selfAssessment, S, e.id, te, i);
 	}
 	if (re) for (let e of o.keys()) x.has(e) || i.file(`src/data/${e}.yaml`, `never used; no timeline, generated exercise or component prop names { data: ${e} }. Use it, or remove it (explainer-unused-data)`);
-	let w = p.chapters.length === 1;
+	let C = p.chapters.length === 1;
 	for (let e of h.links) {
-		let [t = "", n] = e.href.split("#"), r = ee.get(t), a = t === "/" || t === "/glossar/" && y.size > 0 || !w && p.chapters.some((e) => t === `/${e}/`);
+		let [t = "", n] = e.href.split("#"), r = ee.get(t), a = t === "/" || t === "/glossar/" && y.size > 0 || !C && p.chapters.some((e) => t === `/${e}/`);
 		r === void 0 && !a ? i.at(e.yaml, e.path, `the link ${e.href} leads to no page of the app; write /<chapter>/<page>/, or /<chapter>/<page>/#<section>`, e.lang) : n === void 0 || n === "" || r !== void 0 && r.has(n) || i.at(e.yaml, e.path, `the link ${e.href} leads to no section of its page`, e.lang);
 	}
 	for (let e of S) for (let t of e.pages) p.scope !== void 0 && t.scope === void 0 ? i.file(t.file, "has no scope; src/app.yaml has one, so each page says in scope: what it teaches, in your own words from the material") : p.scope === void 0 && t.scope !== void 0 && i.file(t.file, "has a scope, but src/app.yaml has none; add scope: { out: [...] } to src/app.yaml, what does not belong to the scope");
@@ -52705,13 +52705,13 @@ function xv(e, t = {}) {
 		problems: i.lines,
 		format: f
 	};
-	let ie = {};
-	for (let [e, t] of o) ie[e] = t.value;
+	let w = {};
+	for (let [e, t] of o) w[e] = t.value;
 	return {
 		site: {
 			app: p,
 			chapters: S,
-			data: ie,
+			data: w,
 			images: b,
 			audio: s,
 			components: te,
@@ -54747,22 +54747,181 @@ async function V4(e) {
 		problems: a
 	};
 }
+// player/didactics.ts
+var H4 = /* @__PURE__ */ new Set([
+	"text",
+	"definition",
+	"quote"
+]), U4 = /* @__PURE__ */ new Set([
+	"section",
+	"example",
+	"note"
+]), W4 = /* @__PURE__ */ new Set([
+	"figure",
+	"labelled-figure",
+	"timeline",
+	"video",
+	"vue-component",
+	"formula",
+	"code",
+	"quote"
+]), G4 = /* @__PURE__ */ new Set([
+	"figure",
+	"labelled-figure",
+	"table",
+	"timeline",
+	"video",
+	"formula",
+	"code"
+]), K4 = /* @__PURE__ */ new Set([
+	"single-choice",
+	"true-false",
+	"multiple-choice"
+]), q4 = /* @__PURE__ */ new Set([
+	"single-choice",
+	"multiple-choice",
+	"true-false",
+	"number",
+	"ordering",
+	"matching",
+	"generated",
+	"language-task",
+	"speaking-task",
+	"open-task"
+]), J4 = 350, Y4 = 350, X4 = 4, Z4 = 4, Q4 = 4, $4 = .75, e3 = 4, t3 = .5, n3 = .5, r3 = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu, i3 = (e) => typeof e == "object" && !!e && !Array.isArray(e), a3 = (e) => Array.isArray(e) ? e : [];
+function o3(e) {
+	return (e.replace(/\$[^$]*\$/g, " ").match(r3) ?? []).length;
+}
+function s3(e, t) {
+	if (typeof e == "string") return e;
+	if (!i3(e)) return "";
+	let n = e[t] ?? e.de ?? e.en;
+	if (typeof n == "string") return n;
+	let r = Object.values(e).find((e) => typeof e == "string");
+	return typeof r == "string" ? r : "";
+}
+function c3(e, t) {
+	let n = [s3(e.explanation, t), s3(e.hint, t)];
+	for (let r of a3(e.options)) i3(r) && n.push(s3(r.info, t));
+	for (let r of a3(e.mistakes)) i3(r) && n.push(s3(r.message, t));
+	for (let r of a3(e.steps)) n.push(s3(r, t));
+	for (let r of a3(e.items)) if (i3(r)) for (let e of a3(r.mistakes)) i3(e) && n.push(s3(e.message, t));
+	return n.filter((e) => e !== "");
+}
+function l3(e, t) {
+	return e.type === "language-task" ? `language-task:${s3(e.mode, t) || "write"}` : String(e.type);
+}
+function u3(e, t = "de") {
+	let n = [], r = (e) => {
+		for (let t of e ?? []) {
+			let e = t, i = String(e.type);
+			U4.has(i) ? (i !== "section" && n.push(e), r(e.blocks)) : n.push(e);
+		}
+	};
+	r(e.blocks);
+	let i = 0, a = 0, o = 0, s = 0, c = 0, l = 0, u = 0, d = 0, f = 0, p = [], m = 0;
+	for (let e of n) {
+		let n = String(e.type);
+		if (n !== "example" && n !== "note") {
+			if (m++, (q4.has(n) || G4.has(n) || n === "vue-component") && c === 0 && (c = m), q4.has(n) && l === 0 && (l = m), H4.has(n)) i += o3(s3(e.text, t)) + o3(s3(e.explanation, t)), o++, s = Math.max(s, o);
+			else if (o = 0, W4.has(n) && d++, n === "vue-component" && u++, q4.has(n)) {
+				p.push(l3(e, t)), K4.has(n) && f++, a += o3(s3(e.text, t)) + o3(s3(e.task, t));
+				for (let n of c3(e, t)) a += o3(n);
+			}
+		}
+	}
+	return {
+		proseWords: i,
+		feedbackWords: a,
+		longestProseRun: s,
+		firstActivity: c,
+		firstExercise: l,
+		exercises: p,
+		choiceExercises: f,
+		components: u,
+		pictures: d
+	};
+}
+function d3(e, t = "de") {
+	let n = t === "de", r = [], i = e.chapters.flatMap((e) => e.pages).map((e) => ({
+		page: e,
+		m: u3(e, t)
+	}));
+	for (let { page: e, m: t } of i) {
+		let i = (e.recap?.length ?? 0) > 0, a = e.file;
+		if (!i && t.firstExercise === 1 && r.push({
+			rule: "explainer-explain-first",
+			where: a,
+			found: n ? "Die Seite beginnt direkt mit einer Aufgabe, ohne den Stoff vorher zu erklären." : "The page starts directly with an exercise without explaining the topic first.",
+			fix: n ? "Stelle zuerst Ziel, kurze Erklärung, Beispiel und ggf. Abbildung/Merke-Kasten voran, bevor die Aufgaben beginnen (lernapps-practice-plan)." : "Put the goal, short explanation, worked example and a figure or note before the exercises (lernapps-practice-plan)."
+		}), !i) {
+			let e = [], i = t.exercises.length + t.components;
+			i < Q4 && e.push(n ? `nur ${i} ${i === 1 ? "Übung" : "Übungen"} (empfohlen: mindestens ${Q4})` : `only ${i} ${i === 1 ? "exercise" : "exercises"} (recommended: at least ${Q4})`), t.exercises.length >= 2 && new Set(t.exercises).size === 1 && e.push(n ? `alle ${t.exercises.length} Übungen sind vom gleichen Typ (${t.exercises[0]})` : `all ${t.exercises.length} exercises are of the same kind (${t.exercises[0]})`), t.exercises.length >= 3 && t.choiceExercises / t.exercises.length >= $4 && t.components === 0 && e.push(n ? `${t.choiceExercises} von ${t.exercises.length} Übungen sind reine Auswahl-/Wahr-Falsch-Fragen` : `${t.choiceExercises} of ${t.exercises.length} exercises are guessable choice questions`), e.length > 0 && r.push({
+				rule: "explainer-interaction",
+				where: a,
+				found: e.join("; "),
+				fix: n ? "Mische mindestens 4 abwechslungsreiche Übungen pro Seite (z. B. matching mit distractors, ordering, number/generated mit mistakes, labelled-figure, single/multiple-choice; open-task nur für echte Begründungen)." : "Mix at least 4 varied exercises per page (e.g. matching with distractors, ordering, number/generated with mistakes, labelled-figure, single/multiple-choice; use open-task only for genuine explanations)."
+			});
+		}
+		let o = [];
+		t.proseWords > J4 && o.push(n ? `${t.proseWords} Lesewörter (mehr als ${J4})` : `${t.proseWords} prose words (more than ${J4})`), t.feedbackWords > Y4 && o.push(n ? `${t.feedbackWords} Wörter in Aufgaben und Feedback (mehr als ${Y4})` : `${t.feedbackWords} words in tasks and feedback (more than ${Y4})`), t.longestProseRun > X4 && o.push(n ? `${t.longestProseRun} Textblöcke direkt hintereinander ohne Abbildung, Tabelle oder Übung` : `${t.longestProseRun} text blocks in a row with no figure, table or exercise in between`), t.firstActivity > Z4 && o.push(n ? `erstes Bild, Tabelle oder Übung steht erst ab Block ${t.firstActivity}` : `first figure, table or exercise appears only at block ${t.firstActivity}`), o.length > 0 && r.push({
+			rule: "explainer-text-load",
+			where: a,
+			found: o.join("; "),
+			fix: n ? "Kürze lange Textblöcke, ziehe eine Abbildung, Tabelle oder erste Übung unter die ersten 4 Blöcke und fasse Erklärungen pro Option kurz." : "Trim long prose, move a figure, table or exercise into the first 4 blocks, and keep option feedback concise."
+		});
+	}
+	let a = i.map(({ m: e }) => [...new Set(e.exercises)].sort().join(", ")).filter((e) => e !== "");
+	if (a.length >= e3) {
+		let e = /* @__PURE__ */ new Map();
+		for (let t of a) e.set(t, (e.get(t) ?? 0) + 1);
+		let [t, i] = [...e].sort((e, t) => t[1] - e[1])[0] ?? ["", 0];
+		i / a.length >= t3 && i >= 3 && r.push({
+			rule: "explainer-page-variety",
+			where: "src/app.yaml",
+			found: n ? `${i} von ${a.length} Seiten nutzen genau dasselbe Set aus Aufgabentypen (${t}).` : `${i} of ${a.length} pages use the exact same set of exercise kinds (${t}).`,
+			fix: n ? "Variiere die Kombination der Aufgabentypen von Seite zu Seite passend zum Thema (matching, ordering, generated, number, labelled-figure, timeline, open-task)." : "Vary the combination of exercise kinds from page to page to fit each topic (matching, ordering, generated, number, labelled-figure, timeline, open-task)."
+		});
+	}
+	let o = i.filter(({ m: e }) => e.pictures > 0).length;
+	return (i.length >= e3 && o / i.length < n3 || i.length >= 2 && o === 0) && r.push({
+		rule: "explainer-visual",
+		where: "src/app.yaml",
+		found: n ? `${o} von ${i.length} Seiten enthalten etwas Visuelles (Abbildung, Formel, Zeitleiste, Code oder Zitat).` : `${o} of ${i.length} pages include a visual element (figure, formula, timeline, code or quote).`,
+		fix: n ? "Ergänze auf mindestens der Hälfte der Seiten klare SVG-Abbildungen (figure/labelled-figure), Formeln, Zeitleisten oder Zitate." : "Add clear SVG figures (figure/labelled-figure), formulas, timelines or quotes to at least half of the pages."
+	}), r;
+}
+function f3(e, t = "de") {
+	return t === "en" ? [
+		"The local check on lernapps.net/practice/open/ opened the app, but found these didactic improvements:",
+		"",
+		...e.map((e) => `- [${e.rule}] ${e.where}: ${e.found} -> ${e.fix}`),
+		"",
+		"Please improve src/ following https://lernapps.net/practice/agent/guide.md (especially lernapps-practice-plan and lernapps-explainer-design/references/rules.md), keep all existing facts and create an updated ZIP file."
+	].join("\n") : [
+		"Die lokale Prüfung auf lernapps.net/practice/open/ hat die App geöffnet, aber folgende didaktische Verbesserungen gemeldet:",
+		"",
+		...e.map((e) => `- [${e.rule}] ${e.where}: ${e.found} → ${e.fix}`),
+		"",
+		"Bitte überarbeite src/ anhand von https://lernapps.net/practice/agent/guide.md (insbesondere lernapps-practice-plan und lernapps-explainer-design/references/rules.md), behalte alle vorhandenen Themen bei und erzeuge eine neue ZIP-Datei."
+	].join("\n");
+}
 // player/store.ts
-var H4 = "lernapps-practice-library", U4 = 1, W4 = "apps";
-function G4() {
+var p3 = "lernapps-practice-library", m3 = 1, h3 = "apps";
+function g3() {
 	return typeof indexedDB > "u" ? Promise.resolve(void 0) : new Promise((e) => {
 		try {
-			let t = indexedDB.open(H4, U4);
+			let t = indexedDB.open(p3, m3);
 			t.onupgradeneeded = () => {
 				let e = t.result;
-				e.objectStoreNames.contains(W4) || e.createObjectStore(W4, { keyPath: "id" });
+				e.objectStoreNames.contains(h3) || e.createObjectStore(h3, { keyPath: "id" });
 			}, t.onsuccess = () => e(t.result), t.onerror = () => e(void 0);
 		} catch {
 			e(void 0);
 		}
 	});
 }
-function K4(e, t) {
+function _3(e, t) {
 	return new Promise((n) => {
 		let r;
 		t.onsuccess = () => {
@@ -54770,14 +54929,14 @@ function K4(e, t) {
 		}, t.onerror = () => n(void 0), e.oncomplete = () => n(r), e.onerror = () => n(void 0), e.onabort = () => n(void 0);
 	});
 }
-function q4(e) {
+function v3(e) {
 	return e.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "lernapp";
 }
-async function J4() {
-	let e = await G4();
+async function y3() {
+	let e = await g3();
 	if (!e) return [];
 	try {
-		let t = e.transaction(W4, "readonly"), n = await K4(t, t.objectStore(W4).getAll());
+		let t = e.transaction(h3, "readonly"), n = await _3(t, t.objectStore(h3).getAll());
 		return n ? n.map(({ zipBytes: e, ...t }) => t).sort((e, t) => e.savedAt < t.savedAt ? 1 : e.savedAt > t.savedAt ? -1 : 0) : [];
 	} catch {
 		return [];
@@ -54785,35 +54944,35 @@ async function J4() {
 		e.close();
 	}
 }
-async function Y4(e) {
-	let t = await G4();
+async function b3(e) {
+	let t = await g3();
 	if (!t) return !1;
 	try {
-		let n = t.transaction(W4, "readwrite");
-		return await K4(n, n.objectStore(W4).put(e)) !== void 0;
+		let n = t.transaction(h3, "readwrite");
+		return await _3(n, n.objectStore(h3).put(e)) !== void 0;
 	} catch {
 		return !1;
 	} finally {
 		t.close();
 	}
 }
-async function X4(e) {
-	let t = await G4();
+async function x3(e) {
+	let t = await g3();
 	if (t) try {
-		let n = t.transaction(W4, "readonly");
-		return await K4(n, n.objectStore(W4).get(e));
+		let n = t.transaction(h3, "readonly");
+		return await _3(n, n.objectStore(h3).get(e));
 	} catch {
 		return;
 	} finally {
 		t.close();
 	}
 }
-async function Z4(e) {
-	let t = await G4();
+async function S3(e) {
+	let t = await g3();
 	if (!t) return !1;
 	try {
-		let n = t.transaction(W4, "readwrite");
-		return await K4(n, n.objectStore(W4).delete(e)), !0;
+		let n = t.transaction(h3, "readwrite");
+		return await _3(n, n.objectStore(h3).delete(e)), !0;
 	} catch {
 		return !1;
 	} finally {
@@ -54821,7 +54980,7 @@ async function Z4(e) {
 	}
 }
 // player/player.ts
-var Q4 = {
+var C3 = {
 	de: {
 		dropTitle: "ZIP-Datei hierher ziehen oder auswählen",
 		dropHint: "Deine App wird direkt in deinem Browser geprüft und geöffnet. Nichts wird hochgeladen.",
@@ -54834,6 +54993,9 @@ var Q4 = {
 		copyFailed: "Kopieren hat nicht geklappt. Markiere den Text im Feld unten selbst.",
 		copyPromptHeader: "Die lokale Prüfung auf lernapps.net/practice/open/ hat folgende Fehler in meinem ZIP gemeldet. Bitte korrigiere sie in src/ und erzeuge eine neue ZIP-Datei:",
 		copyPromptFooter: "Achte auf die Regeln aus explainer.v1.schema.json und lass alle vorhandenen Inhalte vollständig erhalten.",
+		hintsSummary: (e) => e === 1 ? "1 Didaktik-Hinweis für deinen Assistenten" : `${e} Didaktik-Hinweise für deinen Assistenten`,
+		hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
+		copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
 		pagesCount: (e) => e === 1 ? "1 Seite" : `${e} Seiten`,
 		downloadHtml: "Als einzelne HTML-Datei speichern",
 		downloadZip: "ZIP speichern",
@@ -54866,6 +55028,9 @@ var Q4 = {
 		copyFailed: "Could not copy automatically. Please select the text below.",
 		copyPromptHeader: "The local check on lernapps.net/practice/open/ found these problems in my ZIP. Please fix them in src/ and create a new ZIP file:",
 		copyPromptFooter: "Follow explainer.v1.schema.json and keep all existing content intact.",
+		hintsSummary: (e) => e === 1 ? "1 didactic hint for your assistant" : `${e} didactic hints for your assistant`,
+		hintsIntro: "Your app works already — your assistant can use these points to make the explanations and exercises richer.",
+		copyHints: "Copy improvement prompt for your assistant",
 		pagesCount: (e) => e === 1 ? "1 page" : `${e} pages`,
 		downloadHtml: "Save as single HTML file",
 		downloadZip: "Save ZIP",
@@ -54887,17 +55052,17 @@ var Q4 = {
 		iframeTitle: (e) => `Learning app: ${e}`
 	}
 };
-function $4(e, t) {
+function w3(e, t) {
 	let { title: n } = e.app;
 	return typeof n == "string" ? n : n[t] ?? n.de ?? n.en ?? Object.values(n)[0] ?? "Lern-App";
 }
-function e3(e) {
+function T3(e) {
 	return e.chapters.reduce((e, t) => e + t.pages.length, 0);
 }
-function t3(e) {
+function E3(e) {
 	return e < 1024 ? `${e} B` : e < 1048576 ? `${(e / 1024).toFixed(1)} KB` : `${(e / 1024 / 1024).toFixed(1)} MB`;
 }
-function n3(e, t) {
+function D3(e, t) {
 	try {
 		return new Intl.DateTimeFormat(t === "en" ? "en-GB" : "de-DE", {
 			dateStyle: "medium",
@@ -54907,11 +55072,11 @@ function n3(e, t) {
 		return e.slice(0, 10);
 	}
 }
-function r3(e, t, n) {
+function O3(e, t, n) {
 	let r = new Blob([t], { type: n }), i = URL.createObjectURL(r), a = document.createElement("a");
 	a.href = i, a.download = e, document.body.append(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(i), 1e3);
 }
-async function i3(e, t = "de") {
+async function k3(e, t = "de") {
 	let n = await V4(e);
 	if (n.problems.length > 0) return {
 		ok: !1,
@@ -54925,24 +55090,25 @@ async function i3(e, t = "de") {
 		ok: !1,
 		problems: r.problems
 	};
-	let i = $4(r.site, t);
+	let i = w3(r.site, t), a = d3(r.site, t);
 	return {
 		ok: !0,
 		title: i,
-		slug: q4(i),
-		pageCount: e3(r.site),
+		slug: v3(i),
+		pageCount: T3(r.site),
 		html: r.html,
-		site: r.site
+		site: r.site,
+		hints: a
 	};
 }
-function a3() {
+function A3() {
 	let e = document.getElementById("practice-player");
 	if (!e) return;
-	let t = document.documentElement.lang.startsWith("en") ? "en" : "de", n = Q4[t], r = e.dataset.submitHref ?? "../submit/", i = e.querySelector("[data-status]"), a = e.querySelector("[data-dropzone]"), o = e.querySelector("[data-file-input]"), s = e.querySelector("[data-errors]"), c = e.querySelector("[data-error-list]"), l = e.querySelector("[data-error-copy-text]"), u = e.querySelector("[data-copy-errors]"), d = e.querySelector("[data-copy-status]"), f = e.querySelector("[data-viewer]"), p = e.querySelector("[data-viewer-title]"), m = e.querySelector("[data-viewer-meta]"), h = e.querySelector("[data-download-html]"), g = e.querySelector("[data-download-zip]"), _ = e.querySelector("[data-fullscreen]"), v = e.querySelector("[data-close]"), y = e.querySelector("[data-frame-host]"), b = e.querySelector("[data-share-link]"), ee = e.querySelector("[data-library-list]"), te = e.querySelector("[data-library-empty]");
-	b && (b.href = r);
-	let x, ne = (e) => {
+	let t = document.documentElement.lang.startsWith("en") ? "en" : "de", n = C3[t], r = e.dataset.submitHref ?? "../submit/", i = e.querySelector("[data-status]"), a = e.querySelector("[data-dropzone]"), o = e.querySelector("[data-file-input]"), s = e.querySelector("[data-errors]"), c = e.querySelector("[data-error-list]"), l = e.querySelector("[data-error-copy-text]"), u = e.querySelector("[data-copy-errors]"), d = e.querySelector("[data-copy-status]"), f = e.querySelector("[data-viewer]"), p = e.querySelector("[data-viewer-title]"), m = e.querySelector("[data-viewer-meta]"), h = e.querySelector("[data-hints]"), g = e.querySelector("[data-hints-summary]"), _ = e.querySelector("[data-hints-list]"), v = e.querySelector("[data-hints-copy-text]"), y = e.querySelector("[data-copy-hints]"), b = e.querySelector("[data-copy-hints-status]"), ee = e.querySelector("[data-download-html]"), te = e.querySelector("[data-download-zip]"), x = e.querySelector("[data-fullscreen]"), ne = e.querySelector("[data-close]"), re = e.querySelector("[data-frame-host]"), S = e.querySelector("[data-share-link]"), ie = e.querySelector("[data-library-list]"), C = e.querySelector("[data-library-empty]");
+	S && (S.href = r);
+	let w, T = (e) => {
 		i && (i.textContent = e);
-	}, re = (e) => {
+	}, ae = (e) => {
 		f && (f.hidden = !0), a && (a.hidden = !1), s && c && l && (c.replaceChildren(...e.map((e) => {
 			let t = document.createElement("li");
 			return t.textContent = e, t;
@@ -54953,16 +55119,21 @@ function a3() {
 			"",
 			n.copyPromptFooter
 		].join("\n"), d && (d.textContent = ""), s.hidden = !1, s.focus());
-	}, S = (e, t) => {
-		if (x = e, s && (s.hidden = !0), a && (a.hidden = !0), p && (p.textContent = e.title), m && (m.textContent = `${n.pagesCount(e.pageCount)} · ${t ? n.savedLocalOk : n.savedLocalOff}`), y) {
+	}, oe = (e) => {
+		h && g && _ && v && (e.length === 0 ? (h.hidden = !0, h.open = !1, _.replaceChildren(), v.value = "") : (g.textContent = n.hintsSummary(e.length), _.replaceChildren(...e.map((e) => {
+			let t = document.createElement("li"), n = document.createElement("strong");
+			return n.textContent = `${e.where} (${e.rule}): `, t.append(n, document.createTextNode(`${e.found} — ${e.fix}`)), t;
+		})), v.value = f3(e, t), b && (b.textContent = ""), h.open = !1, h.hidden = !1));
+	}, E = (e, t) => {
+		if (w = e, s && (s.hidden = !0), a && (a.hidden = !0), p && (p.textContent = e.title), m && (m.textContent = `${n.pagesCount(e.pageCount)} · ${t ? n.savedLocalOk : n.savedLocalOff}`), oe(e.hints), re) {
 			let t = document.createElement("iframe");
-			t.className = "player-frame", t.title = n.iframeTitle(e.title), t.setAttribute("sandbox", "allow-scripts allow-forms"), t.setAttribute("referrerpolicy", "no-referrer"), t.srcdoc = e.html, y.replaceChildren(t);
+			t.className = "player-frame", t.title = n.iframeTitle(e.title), t.setAttribute("sandbox", "allow-scripts allow-forms"), t.setAttribute("referrerpolicy", "no-referrer"), t.srcdoc = e.html, re.replaceChildren(t);
 		}
-		f && (f.hidden = !1, f.classList.remove("is-fullscreen")), _ && (_.textContent = n.fullscreen), ne(`${e.title} (${n.pagesCount(e.pageCount)})`);
-	}, C = async () => {
-		if (!ee || !te) return;
-		let e = await J4();
-		te.hidden = e.length > 0, ee.replaceChildren(...e.map((e) => {
+		f && (f.hidden = !1, f.classList.remove("is-fullscreen")), x && (x.textContent = n.fullscreen), T(`${e.title} (${n.pagesCount(e.pageCount)})`);
+	}, D = async () => {
+		if (!ie || !C) return;
+		let e = await y3();
+		C.hidden = e.length > 0, ie.replaceChildren(...e.map((e) => {
 			let r = document.createElement("li");
 			r.className = "library-item";
 			let i = document.createElement("div");
@@ -54970,37 +55141,37 @@ function a3() {
 			let a = document.createElement("strong");
 			a.textContent = e.title;
 			let o = document.createElement("span");
-			o.className = "library-meta", o.textContent = `${n.pagesCount(e.pageCount)} · ${t3(e.sizeBytes)} · ${n3(e.savedAt, t)}`, i.append(a, o);
+			o.className = "library-meta", o.textContent = `${n.pagesCount(e.pageCount)} · ${E3(e.sizeBytes)} · ${D3(e.savedAt, t)}`, i.append(a, o);
 			let s = document.createElement("div");
 			s.className = "library-actions";
 			let c = document.createElement("button");
 			c.type = "button", c.className = "btn-primary", c.textContent = n.openBtn, c.addEventListener("click", async () => {
-				let t = await X4(e.id);
-				t && await w(t.zipBytes, t.fileName, !1);
+				let t = await x3(e.id);
+				t && await se(t.zipBytes, t.fileName, !1);
 			});
 			let l = document.createElement("button");
 			l.type = "button", l.textContent = n.exportHtmlBtn, l.addEventListener("click", async () => {
-				let r = await X4(e.id);
+				let r = await x3(e.id);
 				if (!r) return;
-				ne(n.checking);
-				let i = await i3(r.zipBytes, t);
-				i.ok ? (r3(`${i.slug}.html`, i.html, "text/html;charset=utf-8"), ne("")) : re(i.problems);
+				T(n.checking);
+				let i = await k3(r.zipBytes, t);
+				i.ok ? (O3(`${i.slug}.html`, i.html, "text/html;charset=utf-8"), T("")) : ae(i.problems);
 			});
 			let u = document.createElement("button");
 			return u.type = "button", u.className = "btn-danger", u.textContent = n.deleteBtn, u.addEventListener("click", async () => {
-				await Z4(e.id), ne(n.deletedStatus(e.title)), await C();
+				await S3(e.id), T(n.deletedStatus(e.title)), await D();
 			}), s.append(c, l, u), r.append(i, s), r;
 		}));
-	}, w = async (e, r, i) => {
-		ne(n.checking), s && (s.hidden = !0);
+	}, se = async (e, r, i) => {
+		T(n.checking), s && (s.hidden = !0);
 		try {
-			let n = await i3(e, t);
+			let n = await k3(e, t);
 			if (!n.ok) {
-				ne(""), re(n.problems);
+				T(""), ae(n.problems);
 				return;
 			}
 			let a = !0;
-			i && (a = await Y4({
+			i && (a = await b3({
 				id: n.slug,
 				title: n.title,
 				fileName: r,
@@ -55008,46 +55179,52 @@ function a3() {
 				sizeBytes: e.byteLength,
 				savedAt: (/* @__PURE__ */ new Date()).toISOString(),
 				zipBytes: e
-			}), await C()), S({
+			}), await D()), E({
 				...n,
 				zipBytes: e
 			}, a);
 		} catch {
-			ne(""), re([n.readError]);
+			T(""), ae([n.readError]);
 		}
-	}, ie = async (e) => {
+	}, ce = async (e) => {
 		if (e) try {
 			let t = new Uint8Array(await e.arrayBuffer());
-			await w(t, e.name, !0);
+			await se(t, e.name, !0);
 		} catch {
-			re([n.readError]);
+			ae([n.readError]);
 		}
 	};
 	o?.addEventListener("change", () => {
-		ie(o.files?.[0]), o.value = "";
+		ce(o.files?.[0]), o.value = "";
 	}), a?.addEventListener("dragover", (e) => {
 		e.preventDefault(), a.classList.add("is-dragover");
 	}), a?.addEventListener("dragleave", () => {
 		a.classList.remove("is-dragover");
 	}), a?.addEventListener("drop", (e) => {
-		e.preventDefault(), a.classList.remove("is-dragover"), ie(e.dataTransfer?.files?.[0]);
+		e.preventDefault(), a.classList.remove("is-dragover"), ce(e.dataTransfer?.files?.[0]);
 	}), u?.addEventListener("click", async () => {
 		if (l) try {
 			await navigator.clipboard.writeText(l.value), d && (d.textContent = n.copied);
 		} catch {
 			l.select(), d && (d.textContent = n.copyFailed);
 		}
-	}), h?.addEventListener("click", () => {
-		x && r3(`${x.slug}.html`, x.html, "text/html;charset=utf-8");
-	}), g?.addEventListener("click", () => {
-		x && r3(`${x.slug}.zip`, new Uint8Array(x.zipBytes), "application/zip");
-	}), _?.addEventListener("click", () => {
-		if (!f || !_) return;
+	}), y?.addEventListener("click", async () => {
+		if (v) try {
+			await navigator.clipboard.writeText(v.value), b && (b.textContent = n.copied);
+		} catch {
+			v.select(), b && (b.textContent = n.copyFailed);
+		}
+	}), ee?.addEventListener("click", () => {
+		w && O3(`${w.slug}.html`, w.html, "text/html;charset=utf-8");
+	}), te?.addEventListener("click", () => {
+		w && O3(`${w.slug}.zip`, new Uint8Array(w.zipBytes), "application/zip");
+	}), x?.addEventListener("click", () => {
+		if (!f || !x) return;
 		let e = !f.classList.contains("is-fullscreen");
-		f.classList.toggle("is-fullscreen", e), _.textContent = e ? n.exitFullscreen : n.fullscreen;
-	}), v?.addEventListener("click", () => {
-		x = void 0, y && y.replaceChildren(), f && (f.hidden = !0, f.classList.remove("is-fullscreen")), a && (a.hidden = !1), ne("");
-	}), C();
+		f.classList.toggle("is-fullscreen", e), x.textContent = e ? n.exitFullscreen : n.fullscreen;
+	}), ne?.addEventListener("click", () => {
+		w = void 0, re && re.replaceChildren(), f && (f.hidden = !0, f.classList.remove("is-fullscreen")), a && (a.hidden = !1), T("");
+	}), D();
 }
-typeof document < "u" && (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", a3, { once: !0 }) : a3());
-export { i3 as processZip };
+typeof document < "u" && (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", A3, { once: !0 }) : A3());
+export { k3 as processZip };
