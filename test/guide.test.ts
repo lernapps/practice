@@ -34,12 +34,17 @@ describe("docs/llms.txt", () => {
     assert.ok(guide.includes(".vibe/plans/01-<anlass>.md"));
     assert.ok(existsSync(join(root, TEMPLATE)));
   });
-  it("routes browser chats without npx to the static agent bundle and local player", () => {
+  it("routes browser chats without npx first, ahead of the npx coding-agent path", () => {
     assert.ok(guide.includes("https://lernapps.net/practice/agent/guide.md"));
     assert.ok(guide.includes("https://lernapps.net/practice/agent/explainer.v1.schema.json"));
     assert.ok(guide.includes("https://lernapps.net/practice/agent/lernapps-practice-kit.zip"));
     assert.ok(guide.includes("https://lernapps.net/practice/open/"));
     assert.ok(!/curl/.test(guide));
+    assert.ok(
+      guide.indexOf("https://lernapps.net/practice/agent/guide.md") <
+        guide.indexOf("npx --yes @lernapps/practice init <anlass>"),
+      "no-npx path should appear before npx path",
+    );
   });
   it("names the prerequisite for the shell path and says to read the template in full and follow it", () => {
     assert.match(guide, /Node 22\.18/);
