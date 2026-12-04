@@ -40,6 +40,9 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       const guide = readFileSync(join(agent, "guide.md"), "utf8");
       assert.match(guide, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
       assert.match(guide, /explainer\.v1\.schema\.json/);
+      assert.match(guide, /## Pflichtregel:/);
+      assert.match(guide, /Material-Inventur/);
+      assert.match(guide, /Material-Abgleich/);
       assert.match(guide, /## Phase 1: Explore/);
       assert.match(guide, /## Phase 2: Plan/);
       assert.match(guide, /## Phase 3: Code/);
@@ -178,6 +181,22 @@ describe("local browser player (scripts/build-player.mjs)", () => {
       assert.equal(richResult.ok, true, richResult.ok ? "" : richResult.problems.join("\n"));
       if (!richResult.ok) return;
       assert.deepEqual(richResult.hints, []);
+
+      // 4. App without scope in app.yaml triggers explainer-scope hint
+      const appWithoutScope = readFileSync(join(minimalDir, "app.yaml"), "utf8").replace(/\nscope:[\s\S]*$/m, "\n");
+      const pageWithoutScope = readFileSync(join(minimalDir, "kapitel/seite.yaml"), "utf8").replace(/^scope:.*\n/m, "");
+      const noScopeZip = buildZip([
+        { name: "src/app.yaml", data: Buffer.from(appWithoutScope) },
+        { name: "src/kapitel/chapter.yaml", data: readFileSync(join(minimalDir, "kapitel/chapter.yaml")) },
+        { name: "src/kapitel/seite.yaml", data: Buffer.from(pageWithoutScope) },
+      ]);
+      const noScopeResult = await mod.processZip(noScopeZip, "de");
+      assert.equal(noScopeResult.ok, true, noScopeResult.ok ? "" : noScopeResult.problems.join("\n"));
+      if (!noScopeResult.ok) return;
+      assert.ok(
+        noScopeResult.hints.some((h) => h.rule === "explainer-scope"),
+        "app without scope should trigger explainer-scope hint",
+      );
     } finally {
       rmSync(out, { recursive: true, force: true });
     }
