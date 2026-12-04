@@ -40,6 +40,8 @@ flowchart LR
         bb-plan-template["Plan template"]
         bb-package-command["Package command"]
         bb-assistant-skills["Skills for assistants"]
+        bb-agent-bundle["No-npx agent bundle"]
+        bb-local-player["Local browser player"]
         bb-trial-run["Trial run"]
         bb-documentation["Pages for people"]
         bb-site-build["Site build"]
@@ -72,6 +74,11 @@ flowchart LR
     bb-plan-template -->|"if-practice-skills"| bb-assistant-skills
     bb-plan-template -->|"if-tooling-guidance"| bb-tooling
     bb-package-command -->|"if-tooling-guidance"| bb-tooling
+    bb-local-player -->|"if-lib"| bb-lib
+    bb-local-player -->|"if-explainer-browser"| bb-app-templates
+    bb-agent-bundle -->|"if-practice-skills"| bb-assistant-skills
+    bb-agent-bundle -->|"if-archetypes"| bb-app-templates
+    bb-agent-bundle -->|"if-tooling-guidance"| bb-tooling
     bb-action-build -->|"if-tooling-pin"| bb-tooling
     bb-trial-run -->|"if-tooling-pin"| bb-tooling
     bb-trial-run -->|"if-lib"| bb-lib
@@ -614,6 +621,71 @@ path: scripts/build.sh
 :::
 ```
 
+### No-npx agent bundle
+
+Publishes self-contained guidance, content schemas, references and a minimal starter example derived from
+`@lernapps/tooling`, `@lernapps/app-templates` and this repository's skills, so chat assistants without a shell can
+produce valid explainer content.
+
+```arc42
+:::ignore W018 the agent bundle generator is one script in the folder scripts, which the site build covers; it produces the static no-npx bundle :::
+:::building-block
+id: bb-agent-bundle
+title: No-npx agent bundle
+technology: Static Markdown, JSON Schema, ZIP
+parent: bb-guidance
+path: scripts/build-agent-bundle.mjs
+requires: if-practice-skills, if-archetypes, if-tooling-guidance
+implements: concept-local-sandbox-player
+:::
+```
+
+#### No-npx agent bundle interface
+
+Static guidance and schema bundle for AI assistants without a local shell.
+
+```arc42
+:::interface
+id: if-agent-bundle
+title: Static no-npx agent bundle
+provider: bb-agent-bundle
+protocol: Static files under lernapps.net/practice/agent/
+path: scripts/build-agent-bundle.mjs
+:::
+```
+
+### Local browser player
+
+Static browser page where creators open a content archive directly on their device: it applies the repository's input
+and drawing checks (`if-lib`), validates and renders the app via `if-explainer-browser`, runs the result isolated from
+the platform origin without network access, keeps opened apps locally for return visits, and offers an offline export.
+
+```arc42
+:::building-block
+id: bb-local-player
+title: Local browser player
+technology: TypeScript, static web page
+parent: bb-guidance
+path: player
+requires: if-lib, if-explainer-browser
+implements: concept-local-sandbox-player, concept-bounded-input, concept-svg-only-draws
+:::
+```
+
+#### Local browser player interface
+
+How creators and learners open, keep locally and export a practice app in the browser without a GitHub account.
+
+```arc42
+:::interface
+id: if-practice-player
+title: Local browser player and offline export
+provider: bb-local-player
+protocol: Static page under lernapps.net/practice/open/
+path: player/player.ts
+:::
+```
+
 ## App templates
 
 The explainer template and its runtime, from which every preview is built ([its architecture](https://github.com/lernapps/app-templates/blob/main/docs/arc42/05-building-blocks.arc42.md)).
@@ -639,6 +711,20 @@ id: if-archetypes
 title: Archetypes
 provider: bb-app-templates
 protocol: npm package @lernapps/app-templates at the exact version that @lernapps/tooling depends on
+:::
+```
+
+### Explainer browser runtime
+
+Validates explainer content and renders a self-contained app directly in the browser.
+
+```arc42
+:::ignore H014 implemented in another repository, lernapps/app-templates: https://github.com/lernapps/app-templates :::
+:::interface
+id: if-explainer-browser
+title: Explainer browser runtime
+provider: bb-app-templates
+protocol: Browser runtime export of @lernapps/app-templates
 :::
 ```
 

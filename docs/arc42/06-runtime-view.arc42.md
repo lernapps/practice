@@ -290,3 +290,42 @@ sequenceDiagram
     preview->>tooling: for a pull request of the same repository
     tooling->>branch: preview below pr-preview/
 ```
+
+## Opening and saving a practice app locally in the browser
+
+A creator without a development environment or GitHub account lets their chat assistant prepare a content archive using
+the static agent bundle (`bb-agent-bundle`) and opens it in the local player (`bb-local-player`). The player checks the
+archive's bounds, paths and drawings through `bb-lib`, validates and renders the app through `if-explainer-browser`,
+runs it isolated on the device, keeps the original archive locally, and offers an offline export.
+
+```arc42
+:::runtime-scenario
+id: rs-local-player
+title: Opening and saving a practice app locally in the browser
+trigger: A creator opens an explainer content archive in the local browser player
+involves: bb-agent-bundle, bb-local-player, bb-lib, bb-app-templates
+:::
+```
+
+```arc42
+:::diagram
+id: rs-local-player-sequence
+scenario: rs-local-player
+notation: mermaid-sequence
+aliases: bundle=bb-agent-bundle, player=bb-local-player, lib=bb-lib, templates=bb-app-templates
+:::
+```
+
+```mermaid
+sequenceDiagram
+    participant bundle as No-npx agent bundle
+    participant player as Local browser player
+    participant lib as Library
+    participant templates as App templates
+    bundle-->>player: content archive prepared from guidance and schema
+    player->>lib: check archive limits, paths and drawings
+    lib-->>player: content files or plain-language problems
+    player->>templates: validate content and render self-contained app
+    templates-->>player: ready app or validation findings
+    player->>player: keep archive locally, run isolated, offer offline export
+```

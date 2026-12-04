@@ -148,3 +148,44 @@ status: accepted
 addresses: qg-understandable, con-explainer-only, risk-content-unchecked
 :::
 ```
+
+## Local isolated playback and offline export
+
+**Context.** Requiring a local development environment and a GitHub account creates a high barrier for parents and
+teachers using everyday browser chats. **Decision.** Practice publishes a static no-`npx` agent bundle alongside a local
+player (`concept-local-sandbox-player`) that applies the same intake and explainer checks in the browser, runs the
+resulting app isolated from the platform origin without network access, and exports that same self-contained app for
+offline use. **Rejected:** rendering untrusted content on the platform's own origin (`risk-shared-origin`); server-side
+compilation (`con-static-pages`). **Consequences.** Casual users need neither local tools nor an account, and private
+school-material derivations never leave their device. Public GitHub submission remains available as an optional path for
+sharing or catalog review.
+
+```arc42
+:::decision
+id: dec-local-sandbox-player
+title: Local isolated playback and offline export
+status: accepted
+date: 2026-11-28
+addresses: qg-understandable, qg-nothing-collected, qg-safe-input, con-static-pages, con-explainer-only, risk-shared-origin
+:::
+```
+
+## Store original validated archives locally on the device
+
+**Context.** Learners return to a practice app over several days before a test, while key-value browser storage is small
+and shared with catalog apps on the same origin. **Decision.** `bb-local-player` keeps each validated original content
+archive in dedicated local device storage and re-renders it with the current browser runtime when reopened.
+**Rejected:** storing rendered app snapshots (larger and frozen at an older runtime version); sharing small key-value
+storage with catalog apps. **Consequences.** Returning learners reopen saved apps with one click and receive runtime
+updates automatically; browser eviction of site storage (`risk-browser-storage-eviction`) is mitigated by offline export
+and archive download.
+
+```arc42
+:::decision
+id: dec-local-archive-storage
+title: Store original validated archives locally on the device
+status: accepted
+date: 2026-11-28
+addresses: qg-nothing-collected, qg-quick, con-static-pages, risk-browser-storage-eviction
+:::
+```

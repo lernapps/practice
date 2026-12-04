@@ -91,3 +91,19 @@ title: A plan and skills per phase
 category: documentation
 :::
 ```
+
+## Local sandbox player and offline export
+
+Creators without a development environment or GitHub account prepare a content archive from the static agent bundle
+(`bb-agent-bundle`) and open it in the local player (`bb-local-player`). The player enforces the same intake, drawing
+and explainer rules as a public submission (`bb-lib`, `if-explainer-browser`), then runs the resulting app isolated
+from the platform origin and without network access so untrusted content cannot reach `lernapps.net` data. Opened
+archives remain private on the user's device and can be exported as a self-contained offline copy.
+
+```arc42
+:::concept
+id: concept-local-sandbox-player
+title: Local sandbox player and offline export
+category: security
+:::
+```

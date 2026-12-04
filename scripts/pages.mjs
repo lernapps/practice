@@ -43,6 +43,8 @@ function render(markdown, lang) {
         if (page) href = `${prefix}${root}${page[1] === "index" ? "" : `${page[1]}/`}${page[2] ?? ""}`;
         else if (href === "llms.txt") href = `${prefix}llms.txt`;
         else if (href === "architecture/") href = `${prefix}architecture/`;
+        else if (href === "open/") href = `${prefix}${root}open/`;
+        else if (href.startsWith("agent/")) href = `${prefix}${href}`;
         const t = title ? ` title="${escapeHtml(title)}"` : "";
         return `<a href="${escapeHtml(href)}"${t}>${this.parser.parseInline(tokens)}</a>`;
       },

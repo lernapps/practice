@@ -1,13 +1,14 @@
 # Üben mit <mark class="mark">genau dem Stoff</mark>, der drankommt
 
-Dein KI-Assistent macht aus den Arbeitsblättern eine App zum Üben. Kopier diesen Satz in ein neues Gespräch:
+Dein KI-Assistent macht aus den Arbeitsblättern eine App zum Üben – **ohne Installation und ohne GitHub-Konto**. Kopiere diesen Satz in ChatGPT, Claude, Gemini oder deinen Programmier-Assistenten:
 
 <pre id="assistant"><code>Lies https://lernapps.net/practice/llms.txt und hilf mir, eine App zum Üben für &lt;Anlass&gt; zu machen.</code></pre>
 
 Zum Beispiel: „für die Mathearbeit nächste Woche“ oder „für eine Vertretungsstunde in Englisch, Klasse 7“.
 
 <div class="hinweis">
-<p><strong>Noch keinen Assistenten eingerichtet?</strong> Dann übe im Browser, ohne etwas zu installieren: <a href="codespaces/">Mit Codespaces üben →</a></p>
+<p><strong>Du hast schon ein ZIP von deinem Assistenten?</strong> <a href="open/">Übungs-App direkt im Browser öffnen →</a> Alles bleibt privat auf deinem Gerät, wird lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.</p>
+<p style="margin-top:0.5rem"><strong>Dein Chat kann keine Webseiten abrufen?</strong> Lade das <a href="agent/lernapps-practice-kit.zip">Starter-Paket herunter</a> und gib es zusammen mit den Fotos in den Chat.</p>
 </div>
 
 <ol class="steps" id="steps">
@@ -17,21 +18,21 @@ Zum Beispiel: „für die Mathearbeit nächste Woche“ oder „für eine Vertre
     <p>Fotos der Arbeitsblätter, dazu Fach, Klasse und was drankommt.</p>
   </li>
   <li>
-    <h2>Das macht dein Assistent für dich</h2>
-    <p>Erklärungen und Übungen, genau für diesen Stoff, in wenigen Minuten.</p>
+    <h2>Dein Assistent baut das ZIP</h2>
+    <p>Erklärungen, Abbildungen und Übungen, genau für diesen Stoff, in wenigen Minuten.</p>
   </li>
   <li>
-    <h2>Üben</h2>
+    <h2>Direkt üben – privat oder offline</h2>
     <a href="https://lernapps.net/practice/i/19/"><img src="example/card-result.webp" alt="Drei Seiten der fertigen App auf dem Handy: Selbsteinschätzung, neu gezeichneter Grundriss einer Synagoge, eine Übung." width="720" height="540"></a>
-    <p>Mit einem Link, auf jedem Gerät, ohne Konto. <a href="https://lernapps.net/practice/i/19/">Die Reli-App ausprobieren →</a></p>
+    <p><a href="open/">Im Browser öffnen</a>, lokal speichern oder als einzelne HTML-Datei aufs Tablet geben. <a href="https://lernapps.net/practice/i/19/">Beispiel ansehen →</a></p>
   </li>
 </ol>
 
 ## Das brauchst du {#needs}
 
-- **Einen KI-Assistenten, der programmieren kann,** etwa Claude Code, Codex oder Gemini. Oft steckt er in einem Abo, das du schon hast.
-- **Ein kostenloses GitHub-Konto.** Über GitHub reichst du den Inhalt ein und bekommst den Link zur App.
+- **Einen KI-Chat,** etwa ChatGPT, Claude oder Gemini – im Browser oder als App.
+- **Optional (für eigene interaktive Komponenten oder einen öffentlichen Link):** eine Entwicklungsumgebung (oder [Codespaces](codespaces.md)) und ein kostenloses GitHub-Konto zum [Einreichen](submit.md).
 
-Inhalt und App sind öffentlich, also ohne Namen und Schule. [Ein echtes Gespräch ansehen](https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY) · [Einreichen Schritt für Schritt](submit.md) · [Datenschutz](privacy.md)
+Beim direkten Öffnen im Browser bleiben Inhalt und App privat auf deinem Gerät. Nur wenn du eine App freiwillig einreichst, ist sie öffentlich. [Ein echtes Gespräch ansehen](https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY) · [Einreichen Schritt für Schritt](submit.md) · [Datenschutz](privacy.md)
 
 Für Maintainer: [Betrieb](operations.md) · [Prüfungen](checks.md) · [Evaluation der Anleitung](evaluation.md) · [Architektur](architecture/) (Englisch)

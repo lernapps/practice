@@ -5,7 +5,7 @@
 //
 // The check is deliberately coarse: it looks at the text, raw and with character references decoded, and refuses
 // whatever looks like one of the forbidden things, also in a comment. A drawing never needs any of them.
-import type { Problem } from "./zip.ts";
+import type { Problem } from "./zip-core.ts";
 
 /** The text with numeric character references (&#106; &#x6a;) and the five XML entities decoded. */
 export function decodeReferences(text: string): string {
@@ -37,7 +37,7 @@ const internal = (value: string): boolean => /^#[^\s#]*$/.test(value.replace(/\s
  * The problems of the SVG file `path` (as shown in a message) with the bytes `data`; empty when it is a plain
  * drawing. One problem per kind, in plain German, each saying what to remove.
  */
-export function svgProblems(path: string, data: Buffer): Problem[] {
+export function svgProblems(path: string, data: Uint8Array): Problem[] {
   let raw: string;
   try {
     raw = new TextDecoder("utf-8", { fatal: true }).decode(data);

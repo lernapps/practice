@@ -71,6 +71,27 @@ describe("workflows and actions", () => {
   it("describe every action", () => {
     for (const file of yamls.filter((f) => f.startsWith("actions/"))) assert.match(read(file), /^description: >-\n/m, file);
   });
+
+  it("keep actions/ free of external npm dependencies (only node:* and relative imports)", () => {
+    const walkTs = (dir: string): string[] => {
+      const files: string[] = [];
+      for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) files.push(...walkTs(rel));
+        else if (entry.name.endsWith(".ts")) files.push(rel);
+      }
+      return files;
+    };
+    for (const file of walkTs("actions")) {
+      for (const [, spec] of read(file).matchAll(/\b(?:import|export)\b[^"'\n]*?\bfrom\s*["']([^"']+)["']/g)) {
+        if (!spec) continue;
+        assert.ok(
+          spec.startsWith("node:") || spec.startsWith("./") || spec.startsWith("../"),
+          `${file}: external dependency "${spec}" is forbidden in actions/ (must stay zero-dependency)`,
+        );
+      }
+    }
+  });
 });
 
 describe("the form", () => {

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the site into _site/ for https://lernapps.net/practice/: German pages from docs/*.md at the root, English
-# pages from docs/en/*.md below en/ (same file names), the guide for assistants (docs/llms.txt) as llms.txt, the
-# architecture (docs/arc42/, English) below architecture/.
+# pages from docs/en/*.md below en/ (same file names), the local browser player below open/ and en/open/, the static
+# no-npx agent bundle below agent/, the guide for assistants (docs/llms.txt) as llms.txt, and the architecture
+# (docs/arc42/, English) below architecture/.
 # A pull request preview (pr-preview.yml) sets SITE_PATH_PREFIX=/practice/pr-preview/pr-<number>/ and SITE_PREVIEW=1.
 # The tools (marked, the shared site frame) are pinned in package.json: run `npm ci` first.
 #
@@ -15,12 +16,16 @@ export SITE_PATH_PREFIX="$PREFIX"
 
 rm -rf _site
 mkdir -p _site
-cp site/404.html site/style.css site/spa.css _site/
+cp site/404.html site/style.css site/open.css site/spa.css _site/
 cp -r site/example _site/
 cp docs/llms.txt _site/llms.txt
 
 # Markdown to pages (scripts/pages.mjs), German and English.
 node scripts/pages.mjs docs _site
+
+# Local browser player (open/ and en/open/) and static no-npx agent bundle (agent/).
+node scripts/build-player.mjs _site
+node scripts/build-agent-bundle.mjs _site
 
 # The architecture of this repo (arc42, docs/arc42/), English only, joins before the frame so that it gets header and
 # footer. The model must validate without warnings and hints. The arc42 app comes with the shared header above it: its
