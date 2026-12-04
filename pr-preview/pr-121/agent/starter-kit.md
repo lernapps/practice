@@ -8,13 +8,15 @@ Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source
 ## Unterschiede zum `npx`-Weg (gelten für alle verlinkten Skills)
 
 - **Format 1, keine eigenen Vue-Komponenten:** Schreibe `src/app.yaml` **ohne** `format: 2` und ohne `strand`/`competencies`. Lasse `src/components/`, `src/main.ts`, `.js`-, `.html`-, `.json`- und versteckte Dateien weg. Wo ein Skill eine `vue-component` vorschlägt, wähle stattdessen die reichhaltigen eingebauten Explainer-Blöcke (`labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `number`/`generated` mit `mistakes`, `open-task`).
+- **Vorrang & Ablauf:** Bei Widersprüchen gilt `lernapps-practice-plan` (**„Erst erklären, dann üben“**) vor `lernapps-explainer-design` (*„task before explanation“*). Eine geplante `selfAssessment` schreibst du direkt in Phase 3 (jede Übung darf laut Schema nur einmal darin vorkommen).
+- **YAML-Falle bei Inline-LaTeX:** Setze Texte mit `$\frac{...}$` oder `$\text{...}$` **nie** in doppelte Anführungszeichen (`"..."`, dort werden `\f`/`\t` zu Steuerzeichen), sondern in einfache Anführungszeichen (`'...'`) oder einen Block-Skalar (`|`).
 - **Lokal & privat öffnen statt GitHub-Issue:** Der Creator öffnet dein fertiges ZIP direkt unter **https://lernapps.net/practice/pr-preview/pr-121/open/** – dort bleibt alles privat auf seinem Gerät, wird gegen Schema, Sicherheit **und** didaktische Strukturregeln geprüft, lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.
 
 ---
 
 ## Phase 1: Explore (Umfang und Material klären – noch kein YAML)
 
-- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-explore/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-explore/SKILL.md): Stelle alle offenen Fragen gebündelt in **einer** kurzen Nachricht (Anlass, Fach, Klassenstufe 1–13, Bundesland, Material). Weise darauf hin, dass beim lokalen Öffnen auf `/practice/open/` alles privat bleibt (erst freiwilliges Einreichen macht es öffentlich) und keine Namen oder Handschriften übernommen werden. Prüfe über `https://lernapps.net/apps/llms.txt`, ob eine fertige App im Katalog passt, und bleib strikt beim Umfang des Materials.
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-explore/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-explore/SKILL.md): Stelle alle offenen Fragen gebündelt in **einer** kurzen Nachricht (Anlass, Fach, Klassenstufe 1–13, Bundesland, Material). Weise darauf hin, dass beim lokalen Öffnen auf `/practice/open/` alles privat bleibt (erst freiwilliges Einreichen macht es öffentlich) und keine Namen oder Handschriften übernommen werden. Prüfe über `https://lernapps.net/apps/llms.txt`, ob eine fertige App im Katalog passt (scheitert der Abruf, gib dem Creator kurz den Link), und bleib strikt beim Umfang des Materials.
 - [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-photos/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-practice-photos/SKILL.md): Lies Fotos/Material vollständig, übernimm keine Handschrift und keine Originalfotos, plane Abbildungen als reine SVG-Zeichnungen.
 - [ ] Falls Fakten unsicher sind: Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-research/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-research/SKILL.md).
 
@@ -28,9 +30,9 @@ Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source
 
 ## Phase 3: Code (`src/` schreiben – Format 1, ohne Vue-Komponenten)
 
-- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/SKILL.md) mit [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/blocks.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/blocks.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/exercises.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/exercises.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/rules.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/rules.md) und [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/structure.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/structure.md), das exakte Schema [https://lernapps.net/practice/pr-preview/pr-121/agent/explainer.v1.schema.json](https://lernapps.net/practice/pr-preview/pr-121/agent/explainer.v1.schema.json) sowie [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/SKILL.md). Orientiere dich am funktionierenden Minimal-Beispiel [https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/app.yaml](https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/app.yaml).
+- [ ] Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/SKILL.md) mit [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/blocks.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/blocks.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/exercises.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/exercises.md), [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/rules.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/rules.md) und [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/structure.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer/references/structure.md), die Schemas [https://lernapps.net/practice/pr-preview/pr-121/agent/explainer.v1.schema.json](https://lernapps.net/practice/pr-preview/pr-121/agent/explainer.v1.schema.json), [https://lernapps.net/practice/pr-preview/pr-121/agent/blocks.v1.schema.json](https://lernapps.net/practice/pr-preview/pr-121/agent/blocks.v1.schema.json), [https://lernapps.net/practice/pr-preview/pr-121/agent/question.v1.schema.json](https://lernapps.net/practice/pr-preview/pr-121/agent/question.v1.schema.json), [https://lernapps.net/practice/pr-preview/pr-121/agent/text.v1.schema.json](https://lernapps.net/practice/pr-preview/pr-121/agent/text.v1.schema.json) sowie [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/SKILL.md) und [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/references/question-types.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-content-questions/references/question-types.md). Orientiere dich am funktionierenden Format-1-Minimal-Beispiel ([https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/app.yaml](https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/app.yaml), [https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/kapitel/chapter.yaml](https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/kapitel/chapter.yaml), [https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/kapitel/seite.yaml](https://lernapps.net/practice/pr-preview/pr-121/agent/minimal/src/kapitel/seite.yaml)).
 - [ ] Erzeuge `src/app.yaml`, `src/<kapitel>/chapter.yaml`, alle `<seite>.yaml` und `src/images/<name>.svg` nach deinem Konzept (Dateinamen nur `a-z`, `0-9`, `-`; reine SVGs mit `viewBox`, `width`/`height`, ohne `<script>`/`on…=`/`<foreignObject>`/externe Links, `source: eigene Zeichnung`, `licence: CC-BY-4.0`; optional `src/data/<name>.yaml`).
-- [ ] Falls eine Selbsteinschätzung geplant ist: Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-self-assessment/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-self-assessment/SKILL.md) und ergänze `selfAssessment` in jeder `chapter.yaml`.
+- [ ] Falls eine Selbsteinschätzung geplant ist: Lies [https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-self-assessment/SKILL.md](https://lernapps.net/practice/pr-preview/pr-121/agent/skills/lernapps-explainer-self-assessment/SKILL.md) und ergänze `selfAssessment` in jeder `chapter.yaml` (jede Übung höchstens einmal).
 
 ## Phase 4: Selbstprüfung & ZIP übergeben
 
@@ -1021,6 +1023,81 @@ severity: hint
 - Check every marked option, number and `info` against the linked article before you commit.
 - A source does not open → say so in the plan, mark it "not checked"; never fill it from memory.
 - Learners report errors through `.github/ISSUE_TEMPLATE/inhaltsfehler.yml`.
+
+---
+
+<!-- source: skills/lernapps-content-questions/references/question-types.md -->
+
+# Question types
+
+| `type` | You write |
+|---|---|
+| `single-choice` | `options`: exactly one `"correct": true`; `info` each, `link` where useful |
+| `multiple-choice` | `options`: at least one correct; `info` each, `link` where useful |
+| `true-false` | `answer` (true or false) |
+| `number` | `answer`, `tolerance` (0 = exact), `unit` if any; the learner may type a comma or a point |
+| `ordering` | `items` in the right order; the page mixes them |
+| `matching` | `pairs` as they belong, each pair an object `{ left, right }`; the page mixes the right side. `distractors` (1 to 4): wrong right entries that match no left one. `pairsFrom: material` instead of `pairs` takes them from the `labelled-figure` in `material` (marker left, text right; the figure needs `legend: false`) |
+
+- Every question: `id`, `text`, `explanation`. `links` is optional: only where a source adds something to exactly this question (`quiz-further-reading`).
+  Optional quiz `sources`.
+- Types without options carry their background in `explanation`.
+- Optional `material`: what the question shows between its text and its answers, a list of blocks: `text` (restricted
+  Markdown), `formula`, `figure`, `labelled-figure`, `table`, `quote`, `code`. A `figure` is `image: images/<name>.svg`
+  (or `.png`, `.jpg`, `.webp`; the file is in `src/images/`) or drawn from numbers (`draw`), with `alt` (what it
+  shows), `caption` (what to look at) and, for an image, `source` and `licence` (`third-party-licence`). Use it where
+  the question needs the content (what does the image show, what does the table say); not as decoration. The build
+  fails for a missing file, a text missing in a language, raw HTML or a link to a page of the app.
+- Optional `examples: { accepted, rejected }`: options and items by index from 0 or German text; numbers as number or
+  as typed (`"12,5"`; point = decimal mark: `8900`, never `8.900`). Build checks them; learners never see them.
+  Mistakes and wrong options' `info` already count as rejected.
+
+```json
+{
+  "id": "ring",
+  "type": "single-choice",
+  "text": "Welche Form zeigt das Bild?",
+  "material": [
+    {
+      "type": "figure",
+      "image": "images/kreis.svg",
+      "alt": "Ein blauer Kreis mit einem weißen Kreis in der Mitte",
+      "caption": "Zwei Kreise mit demselben Mittelpunkt.",
+      "source": "eigene Zeichnung",
+      "licence": "CC0-1.0"
+    }
+  ],
+  "options": [
+    { "text": "Ein Ring", "correct": true, "info": "Ein Ring liegt zwischen zwei Kreisen mit demselben Mittelpunkt." },
+    { "text": "Eine Ellipse", "correct": false, "info": "Eine Ellipse hat zwei Brennpunkte." }
+  ],
+  "explanation": "Die weiße Fläche in der Mitte macht aus der Kreisscheibe einen Ring.",
+  "links": [{ "title": "Kreisring (Wikipedia)", "url": "https://de.wikipedia.org/wiki/Kreisring" }]
+}
+```
+
+```json
+{
+  "id": "grand-canyon",
+  "type": "single-choice",
+  "text": "Welcher Fluss hat den Grand Canyon in den USA geformt?",
+  "options": [
+    {
+      "text": "Colorado",
+      "correct": true,
+      "info": "Der Colorado ist der größte Fluss im Südwesten Nordamerikas. Er ist gut 2300 km lang.",
+      "link": { "title": "Colorado River (Wikipedia)", "url": "https://de.wikipedia.org/wiki/Colorado_River" }
+    },
+    {
+      "text": "Nil",
+      "correct": false,
+      "info": "Der Nil fließt durch mehrere Länder Afrikas und mündet in Ägypten ins Mittelmeer. Mit rund 6650 km gilt er als längster Fluss der Erde."
+    }
+  ],
+  "explanation": "Der Grand Canyon ist eine steile Schlucht in Arizona, etwa 450 km lang. Der Colorado hat sie über Millionen von Jahren in das Gestein gegraben.",
+  "links": [{ "title": "Grand Canyon (Wikipedia)", "url": "https://de.wikipedia.org/wiki/Grand_Canyon" }]
+}
+```
 
 ---
 
