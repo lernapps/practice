@@ -77,7 +77,8 @@ flowchart LR
     bb-local-player -->|"if-lib"| bb-lib
     bb-local-player -->|"if-explainer-browser"| bb-app-templates
     bb-agent-bundle -->|"if-practice-skills"| bb-assistant-skills
-    bb-agent-bundle -->|"if-archetypes"| bb-app-templates
+    bb-agent-bundle -->|"if-explainer-browser"| bb-app-templates
+    bb-agent-bundle -->|"if-lib"| bb-lib
     bb-agent-bundle -->|"if-tooling-guidance"| bb-tooling
     bb-action-build -->|"if-tooling-pin"| bb-tooling
     bb-trial-run -->|"if-tooling-pin"| bb-tooling
@@ -623,26 +624,27 @@ path: scripts/build.sh
 
 ### No-npx agent bundle
 
-Publishes self-contained guidance, content schemas, references and a minimal starter example derived from
-`@lernapps/tooling`, `@lernapps/app-templates` and this repository's skills, so chat assistants without a shell can
-produce valid explainer content.
+Publishes self-contained Markdown guidance, references, a minimal starter example and a standalone local validator CLI
+(`validate.mjs`, built on `if-explainer-browser`, `if-lib` and didactic checks) derived from `@lernapps/tooling`,
+`@lernapps/app-templates` and this repository's skills, so chat assistants without `npx` can write and locally validate
+explainer content without reading raw JSON Schemas.
 
 ```arc42
 :::ignore W018 the agent bundle generator is one script in the folder scripts, which the site build covers; it produces the static no-npx bundle :::
 :::building-block
 id: bb-agent-bundle
 title: No-npx agent bundle
-technology: Static Markdown, JSON Schema, ZIP
+technology: Static Markdown, Node.js ESM validator bundle, ZIP
 parent: bb-guidance
 path: scripts/build-agent-bundle.mjs
-requires: if-practice-skills, if-archetypes, if-tooling-guidance
+requires: if-practice-skills, if-explainer-browser, if-lib, if-tooling-guidance
 implements: concept-local-sandbox-player
 :::
 ```
 
 #### No-npx agent bundle interface
 
-Static guidance and schema bundle for AI assistants without a local shell.
+Static guidance, Markdown block references and local validator bundle for AI assistants without `npx`.
 
 ```arc42
 :::interface

@@ -2,7 +2,7 @@
 
 ## What you submit {#content}
 
-The content of a learning app of the archetype **`explainer`**: chapters with pages, explanations and exercises as YAML files, plus data files, images and components. The files are described in the [schema of the explainer](https://github.com/lernapps/app-templates/blob/main/runtime/explainer/explainer.v1.schema.json) and in the [guide to the archetype](https://github.com/lernapps/app-templates/tree/main/explainer). There is no textbook for it: you submit your own content.
+The content of a learning app of the archetype **`explainer`**: chapters with pages, explanations and exercises as YAML files, plus data files, images and components. The files and blocks are described in the [block references](https://github.com/lernapps/tooling/tree/main/skills/archetypes/lernapps-explainer/references) and in the [guide to the archetype](https://github.com/lernapps/app-templates/tree/main/explainer). There is no textbook for it: you submit your own content.
 
 ## Structure of the ZIP file {#structure}
 

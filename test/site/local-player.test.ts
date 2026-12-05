@@ -2,7 +2,7 @@
 // bundle (scripts/build-agent-bundle.mjs) and local browser player (scripts/build-player.mjs + player/player.ts).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
@@ -18,28 +18,28 @@ function makeTempDir(prefix: string): string {
 }
 
 describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
-  it("generates phase checklist guide, exact Format 1 schemas, verbatim skills, minimal example, starter-kit.md and kit ZIP", () => {
+  it("generates phase checklist guide, standalone validate.mjs, verbatim skills, minimal example, starter-kit.md and kit ZIP without raw JSON schemas", () => {
     const out = makeTempDir("practice-agent");
     try {
       execFileSync(process.execPath, [join(root, "scripts/build-agent-bundle.mjs"), out], { stdio: "pipe" });
       const agent = join(out, "agent");
       assert.ok(existsSync(join(agent, "guide.md")));
       assert.ok(existsSync(join(agent, "starter-kit.md")));
-      assert.ok(existsSync(join(agent, "explainer.v1.schema.json")));
-      assert.ok(existsSync(join(agent, "blocks.v1.schema.json")));
-      assert.ok(existsSync(join(agent, "question.v1.schema.json")));
-      assert.ok(existsSync(join(agent, "text.v1.schema.json")));
+      assert.ok(existsSync(join(agent, "validate.mjs")));
       assert.ok(existsSync(join(agent, "minimal/src/app.yaml")));
       assert.ok(existsSync(join(agent, "lernapps-practice-kit.zip")));
 
-      const schema = JSON.parse(readFileSync(join(agent, "explainer.v1.schema.json"), "utf8")) as { $id?: string };
-      assert.equal(schema.$id, "urn:lernapps:schema:explainer.v1");
+      // Raw explainer JSON Schemas must not be shipped to agents
+      for (const raw of ["explainer.v1.schema.json", "blocks.v1.schema.json", "question.v1.schema.json", "text.v1.schema.json"]) {
+        assert.equal(existsSync(join(agent, raw)), false, `agent bundle must not ship ${raw}`);
+      }
 
       const prefix = process.env.SITE_PATH_PREFIX ?? "/practice/";
       const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const guide = readFileSync(join(agent, "guide.md"), "utf8");
       assert.match(guide, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
-      assert.match(guide, /explainer\.v1\.schema\.json/);
+      assert.match(guide, /validate\.mjs/);
+      assert.doesNotMatch(guide, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
       assert.match(guide, /## Phase 1: Explore/);
       assert.match(guide, /## Phase 2: Plan/);
       assert.match(guide, /## Phase 3: Code/);
@@ -71,7 +71,37 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
         assert.ok(existsSync(join(agent, skill)), `missing skill: ${skill}`);
       }
 
-      // The starter kit ZIP must be a valid ZIP archive
+      // The bundled validate.mjs runs standalone without npm/npx on a valid src/ directory
+      const okOut = execFileSync(process.execPath, [join(agent, "validate.mjs"), join(agent, "minimal/src")], {
+        encoding: "utf8",
+      });
+      assert.match(okOut, /^OK:/);
+
+      // And fails cleanly with actionable ERROR lines on invalid YAML content
+      const brokenDir = makeTempDir("practice-broken");
+      try {
+        cpSync(join(agent, "minimal/src"), join(brokenDir, "src"), { recursive: true });
+        const pagePath = join(brokenDir, "src/kapitel/seite.yaml");
+        const pageYaml = readFileSync(pagePath, "utf8");
+        writeFileSync(pagePath, `${pageYaml}\n  - type: text\n    text: Hallo\n    bogus: 1\n`);
+        let failed = false;
+        let stderr = "";
+        try {
+          execFileSync(process.execPath, [join(agent, "validate.mjs"), join(brokenDir, "src")], {
+            encoding: "utf8",
+            stdio: ["ignore", "pipe", "pipe"],
+          });
+        } catch (err) {
+          failed = true;
+          stderr = (err as { stderr?: string }).stderr ?? "";
+        }
+        assert.equal(failed, true, "validate.mjs must exit non-zero on invalid content");
+        assert.match(stderr, /ERROR:.*bogus is not a field of a text block \(allowed: text\)/);
+      } finally {
+        rmSync(brokenDir, { recursive: true, force: true });
+      }
+
+      // The starter kit ZIP must be a valid ZIP archive containing validate.mjs
       const kitBytes = readFileSync(join(agent, "lernapps-practice-kit.zip"));
       assert.equal(kitBytes.readUInt32LE(0), 0x04034b50);
       assert.ok(kitBytes.length > 20_000);
