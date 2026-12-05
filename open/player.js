@@ -51662,6 +51662,8 @@ var u0 = (e) => t0(e) && e.format !== void 0 ? 2 : 1, d0 = /* @__PURE__ */ new S
 	quote: "quote",
 	code: "code",
 	video: "video",
+	vocabulary: "vocabulary",
+	"self-test": "selfTest",
 	example: "box",
 	note: "box",
 	section: "section",
@@ -51727,7 +51729,15 @@ var y0 = "name either strand (one strand of the learning map, <subject>/<strand>
 		case "dependentRequired": return { message: v0(String(e.params.missingProperty), n) };
 		case "unevaluatedProperties": {
 			let r = String(e.params.unevaluatedProperty), i = t0(n) ? n.type : void 0, a = t0(n) ? n.kind : void 0, o = t.at(-1) === "draw" ? "drawing" : typeof i == "string" ? m0[i] : typeof a == "string" ? "drawing" : void 0;
-			return typeof i == "string" && i in Zl ? h0(i).has(r) ? null : { message: `${r} is not a field of a ${i} exercise` } : o === void 0 || r === "type" || Kl(p0, ch.$id, o).has(r) ? null : { message: `${r} is not a field of ${t.at(-1) === "draw" ? `a ${String(a)} drawing` : `a ${String(i)} block`}` };
+			if (typeof i == "string" && i in Zl) {
+				let e = h0(i);
+				return e.has(r) ? null : { message: `${r} is not a field of a ${i} exercise (allowed: ${[...e].sort().join(", ")})` };
+			}
+			if (o === void 0 || r === "type") return null;
+			let s = Kl(p0, ch.$id, o);
+			if (s.has(r)) return null;
+			let c = [...s].sort().join(", ");
+			return { message: `${r} is not a field of ${t.at(-1) === "draw" ? `a ${String(a)} drawing` : `a ${String(i)} block`} (allowed: ${c})` };
 		}
 		case "enum": return t.at(-1) === "type" ? {
 			path: t.slice(0, -1),
@@ -54992,7 +55002,7 @@ var C3 = {
 		copied: "Kopiert – füge den Text jetzt in deinen KI-Chat ein.",
 		copyFailed: "Kopieren hat nicht geklappt. Markiere den Text im Feld unten selbst.",
 		copyPromptHeader: "Die lokale Prüfung auf lernapps.net/practice/open/ hat folgende Fehler in meinem ZIP gemeldet. Bitte korrigiere sie in src/ und erzeuge eine neue ZIP-Datei:",
-		copyPromptFooter: "Achte auf die Regeln aus explainer.v1.schema.json und lass alle vorhandenen Inhalte vollständig erhalten.",
+		copyPromptFooter: "Achte auf die Feldtypen in den Markdown-Referenzen (lernapps-explainer) und lass alle vorhandenen Inhalte vollständig erhalten.",
 		hintsSummary: (e) => e === 1 ? "1 Didaktik-Hinweis für deinen Assistenten" : `${e} Didaktik-Hinweise für deinen Assistenten`,
 		hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
 		copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
@@ -55027,7 +55037,7 @@ var C3 = {
 		copied: "Copied – paste this into your AI chat.",
 		copyFailed: "Could not copy automatically. Please select the text below.",
 		copyPromptHeader: "The local check on lernapps.net/practice/open/ found these problems in my ZIP. Please fix them in src/ and create a new ZIP file:",
-		copyPromptFooter: "Follow explainer.v1.schema.json and keep all existing content intact.",
+		copyPromptFooter: "Follow the field types in the Markdown references (lernapps-explainer) and keep all existing content intact.",
 		hintsSummary: (e) => e === 1 ? "1 didactic hint for your assistant" : `${e} didactic hints for your assistant`,
 		hintsIntro: "Your app works already — your assistant can use these points to make the explanations and exercises richer.",
 		copyHints: "Copy improvement prompt for your assistant",

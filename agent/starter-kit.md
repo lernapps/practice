@@ -1,16 +1,16 @@
 # lernapps practice – Phasenplan ohne npx (Browser-Chat)
 
-Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine schemakompatible Lern-App vom Archetyp **`explainer` (Format 1)** als ZIP-Datei (`src/`) – ganz ohne Node, `npx` oder GitHub-Konto.
+Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine gültige Lern-App vom Archetyp **`explainer` (Format 1)** als ZIP-Datei (`src/`) – ganz ohne `npx` oder GitHub-Konto.
 
-Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source of Truth). Arbeite die Checkliste **Phase für Phase** ab und lade die jeweiligen Skills genau dann, wenn der Schritt sie nennt.
-*(Hast du keinen Web-Zugriff, findest du exakt dieselben Dateien im hochgeladenen `lernapps-practice-kit.zip` unter `skills/...` oder gebündelt in `starter-kit.md`.)*
+Die Didaktik, alle Regeln und alle exakten Feldtypen stehen in den unten verlinkten Markdown-Skills (Single Source of Truth – du musst kein JSON-Schema laden). Arbeite die Checkliste **Phase für Phase** ab und lade die jeweiligen Skills genau dann, wenn der Schritt sie nennt.
+*(Hast du keinen Web-Zugriff oder eine lokale Node-Sandbox zum Vorab-Prüfen, findest du exakt dieselben Dateien samt `validate.mjs` im hochgeladenen `lernapps-practice-kit.zip` oder gebündelt in `starter-kit.md`.)*
 
 ## Unterschiede zum `npx`-Weg (gelten für alle verlinkten Skills)
 
-- **Format 1, keine eigenen Vue-Komponenten:** Schreibe `src/app.yaml` **ohne** `format: 2` und ohne `strand`/`competencies`. Lasse `src/components/`, `src/main.ts`, `.js`-, `.html`-, `.json`- und versteckte Dateien weg. Wo ein Skill eine `vue-component` vorschlägt, wähle stattdessen die reichhaltigen eingebauten Explainer-Blöcke (`labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `number`/`generated` mit `mistakes`, `open-task`).
-- **Vorrang & Ablauf:** Bei Widersprüchen gilt `lernapps-practice-plan` (**„Erst erklären, dann üben“**) vor `lernapps-explainer-design` (*„task before explanation“*). Eine geplante `selfAssessment` schreibst du direkt in Phase 3 (jede Übung darf laut Schema nur einmal darin vorkommen).
+- **Format 1, keine eigenen Vue-Komponenten:** Schreibe `src/app.yaml` **ohne** `format: 2` und ohne `strand`/`competencies` (überspringe den Format-2-Abschnitt in `structure.md`). Lasse `src/components/`, `src/main.ts`, `.js`-, `.html`-, `.json`- und versteckte Dateien weg. Wo ein Skill eine `vue-component` vorschlägt, wähle stattdessen die reichhaltigen eingebauten Explainer-Blöcke (`labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `number`/`generated` mit `mistakes`, `open-task`).
+- **Vorrang & Ablauf:** Bei Widersprüchen gilt `lernapps-practice-plan` (**„Erst erklären, dann üben“**) vor `lernapps-explainer-design` (*„task before explanation“*). Eine geplante `selfAssessment` schreibst du direkt in Phase 3 (jede Übung darf nur einmal darin vorkommen).
 - **YAML-Falle bei Inline-LaTeX:** Setze Texte mit `$\frac{...}$` oder `$\text{...}$` **nie** in doppelte Anführungszeichen (`"..."`, dort werden `\f`/`\t` zu Steuerzeichen), sondern in einfache Anführungszeichen (`'...'`) oder einen Block-Skalar (`|`).
-- **Lokal & privat öffnen statt GitHub-Issue:** Der Creator öffnet dein fertiges ZIP direkt unter **https://lernapps.net/practice/open/** – dort bleibt alles privat auf seinem Gerät, wird gegen Schema, Sicherheit **und** didaktische Strukturregeln geprüft, lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.
+- **Lokal & privat öffnen statt GitHub-Issue:** Der Creator öffnet dein fertiges ZIP direkt unter **https://lernapps.net/practice/open/** – dort bleibt alles privat auf seinem Gerät, wird gegen alle Inhalts-, Sicherheits- **und** didaktischen Strukturregeln geprüft, lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.
 
 ---
 
@@ -30,13 +30,14 @@ Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source
 
 ## Phase 3: Code (`src/` schreiben – Format 1, ohne Vue-Komponenten)
 
-- [ ] Lies [https://lernapps.net/practice/agent/skills/lernapps-explainer/SKILL.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/SKILL.md) mit [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/blocks.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/blocks.md), [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/exercises.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/exercises.md), [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/rules.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/rules.md) und [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/structure.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/structure.md), die Schemas [https://lernapps.net/practice/agent/explainer.v1.schema.json](https://lernapps.net/practice/agent/explainer.v1.schema.json), [https://lernapps.net/practice/agent/blocks.v1.schema.json](https://lernapps.net/practice/agent/blocks.v1.schema.json), [https://lernapps.net/practice/agent/question.v1.schema.json](https://lernapps.net/practice/agent/question.v1.schema.json), [https://lernapps.net/practice/agent/text.v1.schema.json](https://lernapps.net/practice/agent/text.v1.schema.json) sowie [https://lernapps.net/practice/agent/skills/lernapps-content-questions/SKILL.md](https://lernapps.net/practice/agent/skills/lernapps-content-questions/SKILL.md) und [https://lernapps.net/practice/agent/skills/lernapps-content-questions/references/question-types.md](https://lernapps.net/practice/agent/skills/lernapps-content-questions/references/question-types.md). Orientiere dich am funktionierenden Format-1-Minimal-Beispiel ([https://lernapps.net/practice/agent/minimal/src/app.yaml](https://lernapps.net/practice/agent/minimal/src/app.yaml), [https://lernapps.net/practice/agent/minimal/src/kapitel/chapter.yaml](https://lernapps.net/practice/agent/minimal/src/kapitel/chapter.yaml), [https://lernapps.net/practice/agent/minimal/src/kapitel/seite.yaml](https://lernapps.net/practice/agent/minimal/src/kapitel/seite.yaml)).
+- [ ] Lies [https://lernapps.net/practice/agent/skills/lernapps-explainer/SKILL.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/SKILL.md) mit [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/blocks.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/blocks.md), [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/exercises.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/exercises.md), [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/rules.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/rules.md) und [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/structure.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/structure.md) (bei Fremdsprachen zusätzlich [https://lernapps.net/practice/agent/skills/lernapps-explainer/references/language-tasks.md](https://lernapps.net/practice/agent/skills/lernapps-explainer/references/language-tasks.md)) sowie [https://lernapps.net/practice/agent/skills/lernapps-content-questions/SKILL.md](https://lernapps.net/practice/agent/skills/lernapps-content-questions/SKILL.md) und [https://lernapps.net/practice/agent/skills/lernapps-content-questions/references/question-types.md](https://lernapps.net/practice/agent/skills/lernapps-content-questions/references/question-types.md). Alle exakten Feldtypen stehen dort kompakt als TypeScript-Typen. Orientiere dich am funktionierenden Format-1-Minimal-Beispiel ([https://lernapps.net/practice/agent/minimal/src/app.yaml](https://lernapps.net/practice/agent/minimal/src/app.yaml), [https://lernapps.net/practice/agent/minimal/src/kapitel/chapter.yaml](https://lernapps.net/practice/agent/minimal/src/kapitel/chapter.yaml), [https://lernapps.net/practice/agent/minimal/src/kapitel/seite.yaml](https://lernapps.net/practice/agent/minimal/src/kapitel/seite.yaml)).
 - [ ] Erzeuge `src/app.yaml`, `src/<kapitel>/chapter.yaml`, alle `<seite>.yaml` und `src/images/<name>.svg` nach deinem Konzept (Dateinamen nur `a-z`, `0-9`, `-`; reine SVGs mit `viewBox`, `width`/`height`, ohne `<script>`/`on…=`/`<foreignObject>`/externe Links, `source: eigene Zeichnung`, `licence: CC-BY-4.0`; optional `src/data/<name>.yaml`).
 - [ ] Falls eine Selbsteinschätzung geplant ist: Lies [https://lernapps.net/practice/agent/skills/lernapps-explainer-self-assessment/SKILL.md](https://lernapps.net/practice/agent/skills/lernapps-explainer-self-assessment/SKILL.md) und ergänze `selfAssessment` in jeder `chapter.yaml` (jede Übung höchstens einmal).
 
 ## Phase 4: Selbstprüfung & ZIP übergeben
 
-- [ ] Prüfe alle Dateien unter `src/` gegen `explainer.v1.schema.json` und die Regeln aus `lernapps-explainer-design/references/rules.md` (u. a. erst erklären dann üben, ≥ 4 abwechslungsreiche Übungen je Seite, Wortbudget ≤ 350, visuelles Element in den ersten 4 Blöcken, Aufgabenbild verrät Lösung nicht, jeder Fehler gibt hilfreiches Feedback ohne Spoiler).
+- [ ] **Mit lokaler Node-Sandbox:** Führe `node validate.mjs src/` (oder `node validate.mjs <anlass>.zip`) aus `lernapps-practice-kit.zip` aus (oder lade [https://lernapps.net/practice/agent/validate.mjs](https://lernapps.net/practice/agent/validate.mjs)). Es prüft ohne `npx` und ohne Netz alle Feld-, Inhalts-, Seed-, SVG- und Didaktikregeln. Behebe jeden `ERROR` (und prüfe alle `HINT`s), bis `OK:` erscheint.
+- [ ] **Ohne Node-Sandbox:** Prüfe alle Dateien unter `src/` anhand der Feldtypen in den Markdown-Referenzen und der Regeln aus `lernapps-explainer-design/references/rules.md` (u. a. erst erklären dann üben, ≥ 4 abwechslungsreiche Übungen je Seite, Wortbudget ≤ 350, visuelles Element in den ersten 4 Blöcken, Aufgabenbild verrät Lösung nicht, jeder Fehler gibt hilfreiches Feedback ohne Spoiler).
 - [ ] Packe `src/` in eine ZIP-Datei (z. B. `<anlass>.zip`, oben in der ZIP-Datei steht `src/app.yaml`) und gib sie dem Creator zusammen mit **https://lernapps.net/practice/open/**.
 - [ ] Meldet `/practice/open/` technische Fehler oder didaktische Hinweise (über den Kopier-Button), korrigiere sie in `src/` und erzeuge ein neues ZIP.
 
@@ -1030,27 +1031,55 @@ severity: hint
 
 # Question types
 
-| `type` | You write |
-|---|---|
-| `single-choice` | `options`: exactly one `"correct": true`; `info` each, `link` where useful |
-| `multiple-choice` | `options`: at least one correct; `info` each, `link` where useful |
-| `true-false` | `answer` (true or false) |
-| `number` | `answer`, `tolerance` (0 = exact), `unit` if any; the learner may type a comma or a point |
-| `ordering` | `items` in the right order; the page mixes them |
-| `matching` | `pairs` as they belong, each pair an object `{ left, right }`; the page mixes the right side. `distractors` (1 to 4): wrong right entries that match no left one. `pairsFrom: material` instead of `pairs` takes them from the `labelled-figure` in `material` (marker left, text right; the figure needs `legend: false`) |
+<!-- schema: question-types (written by scripts/schema-refs.ts) -->
 
-- Every question: `id`, `text`, `explanation`. `links` is optional: only where a source adds something to exactly this question (`quiz-further-reading`).
-  Optional quiz `sources`.
-- Types without options carry their background in `explanation`.
-- Optional `material`: what the question shows between its text and its answers, a list of blocks: `text` (restricted
-  Markdown), `formula`, `figure`, `labelled-figure`, `table`, `quote`, `code`. A `figure` is `image: images/<name>.svg`
-  (or `.png`, `.jpg`, `.webp`; the file is in `src/images/`) or drawn from numbers (`draw`), with `alt` (what it
-  shows), `caption` (what to look at) and, for an image, `source` and `licence` (`third-party-licence`). Use it where
-  the question needs the content (what does the image show, what does the table say); not as decoration. The build
-  fails for a missing file, a text missing in a language, raw HTML or a link to a page of the app.
-- Optional `examples: { accepted, rejected }`: options and items by index from 0 or German text; numbers as number or
-  as typed (`"12,5"`; point = decimal mark: `8900`, never `8.900`). Build checks them; learners never see them.
-  Mistakes and wrong options' `info` already count as rejected.
+```ts
+type Address = string /* https://... */ | Record<string, string /* https://... */>
+type Link = { title: Text; url: Address }
+type ExampleAnswer = unknown
+type Examples = { accepted?: ExampleAnswer[] /* 1+ */; rejected?: ExampleAnswer[] /* 1+ */ }
+type MaterialBlock = TextBlock | Formula | Figure | LabelledFigure | Table | Quote | Code
+type QuestionBase = {
+  id: string /* id */
+  type: "single-choice" | "multiple-choice" | "true-false" | "number" | "ordering" | "matching"
+  text: Text
+  material?: MaterialBlock[] /* 1+ */
+  explanation: Text
+  links?: Link[]
+  hint?: Text
+  examples?: Examples
+}
+type Choice = QuestionBase & {
+  type: "single-choice" | "multiple-choice"
+  options: { text: Text; correct: boolean; info: Text; alt?: Text; link?: Link }[] /* 2..8 */
+}
+type TrueFalse = QuestionBase & { type: "true-false"; answer: boolean }
+type NumberQuestion = QuestionBase & {
+  type: "number"
+  answer: number
+  tolerance: number /* >=0 */
+  unit?: Text
+  mistakes?: { answer: number; message: Text }[] /* 1+ */
+}
+type Ordering = QuestionBase & { type: "ordering"; items: Text[] /* 2..8 */ }
+type Matching = QuestionBase & { type: "matching"; pairsFrom?: "material"; distractors?: Text[] /* 1..4 */; pairs?: { left: Text; right: Text }[] /* 2..8 */ }
+```
+
+<!-- end of schema: question-types -->
+
+- `single-choice`: exactly one `correct: true`; `multiple-choice`: at least one. `info` each, `link` where useful.
+- `number`: `tolerance` (`0` = exact); the learner may type a comma or a point.
+- `ordering`: `items` in the right order; the page mixes them.
+- `matching`: `pairs` as they belong (page mixes the right side); `distractors` (1–4 wrong right entries); or
+  `pairsFrom: material` from a `labelled-figure` in `material` (`legend: false`, marker left, text right).
+- `links` is optional: only where a source adds something to this question (`quiz-further-reading`). Types without
+  options carry their background in `explanation`.
+- Optional `material`: shown between text and answers. A `figure` image (`images/<name>.svg|png|jpg|webp`, in
+  `src/images/`) needs `alt`, `caption`, `source` and `licence` (`third-party-licence`). Use only where the question
+  needs it, not as decoration.
+- Optional `examples: { accepted, rejected }`: options/items by index from 0 or German text; numbers as number or typed
+  (`"12,5"`; point = decimal mark: `8900`, never `8.900`). Checked by build, never shown; mistakes and wrong options'
+  `info` already count as rejected.
 
 ```json
 {
@@ -1068,7 +1097,12 @@ severity: hint
     }
   ],
   "options": [
-    { "text": "Ein Ring", "correct": true, "info": "Ein Ring liegt zwischen zwei Kreisen mit demselben Mittelpunkt." },
+    {
+      "text": "Ein Ring",
+      "correct": true,
+      "info": "Ein Ring liegt zwischen zwei Kreisen mit demselben Mittelpunkt.",
+      "link": { "title": "Kreisring (Wikipedia)", "url": "https://de.wikipedia.org/wiki/Kreisring" }
+    },
     { "text": "Eine Ellipse", "correct": false, "info": "Eine Ellipse hat zwei Brennpunkte." }
   ],
   "explanation": "Die weiße Fläche in der Mitte macht aus der Kreisscheibe einen Ring.",
@@ -1076,28 +1110,126 @@ severity: hint
 }
 ```
 
-```json
-{
-  "id": "grand-canyon",
-  "type": "single-choice",
-  "text": "Welcher Fluss hat den Grand Canyon in den USA geformt?",
-  "options": [
-    {
-      "text": "Colorado",
-      "correct": true,
-      "info": "Der Colorado ist der größte Fluss im Südwesten Nordamerikas. Er ist gut 2300 km lang.",
-      "link": { "title": "Colorado River (Wikipedia)", "url": "https://de.wikipedia.org/wiki/Colorado_River" }
-    },
-    {
-      "text": "Nil",
-      "correct": false,
-      "info": "Der Nil fließt durch mehrere Länder Afrikas und mündet in Ägypten ins Mittelmeer. Mit rund 6650 km gilt er als längster Fluss der Erde."
-    }
-  ],
-  "explanation": "Der Grand Canyon ist eine steile Schlucht in Arizona, etwa 450 km lang. Der Colorado hat sie über Millionen von Jahren in das Gestein gegraben.",
-  "links": [{ "title": "Grand Canyon (Wikipedia)", "url": "https://de.wikipedia.org/wiki/Grand_Canyon" }]
+---
+
+<!-- source: skills/lernapps-explainer/references/structure.md -->
+
+# Structure
+
+## Files (Format 1)
+
+- `src/app.yaml` (`App`), `src/<chapter>/chapter.yaml` (`Chapter`), `src/<chapter>/<page>.yaml` (`Page`), `src/data/<name>.yaml` (`DataFile`).
+- `chapters` and `pages` list every folder and file exactly once, in reading order. Nothing is sorted by name.
+- An app with one chapter hides it in the navigation; the addresses keep it (`/<chapter>/<page>/`).
+- Ids: lower-case letters, digits and hyphens, unique per level, kept once published. Reserved chapter ids:
+  `data`, `images`, `audio`, `medien`, `glossar`, `components`, `datasets`, `assets`, `scope`, `einschaetzung`.
+- Depth: page, section, subsection. Headings follow from the nesting. A box (`example`, `note`) holds no sections.
+- The runtime generates navigation, breadcrumbs, contents (from 3 sections on), and glossary from `definition` blocks.
+
+<!-- schema: structure-v1 (written by scripts/schema-refs.ts) -->
+
+```ts
+type Source = { title: Text; url?: string /* https://... */ }
+type App = {
+  title: Text
+  intro: Markdown
+  languages: (string /* 2-letter code */)[] /* 1+ */
+  chapters: Id[] /* 1+ */
+  sources?: Source[] /* 1+ */
+  tutor?: { rules?: Markdown }
+  tasks?: { start?: "random" | "first" }
+  engines?: "sql"[] /* unique */
+  scope?: { text?: Markdown; out: Text[] /* 1+ */ }
 }
+type Chapter = { title: Text; summary?: Markdown; pages: Id[] /* 1+ */; selfAssessment?: SelfAssessment; scope?: Markdown }
+type Page = { title: Text; description?: Text; blocks: Block[]; scope?: Markdown }
+type DataValue = number | boolean | Text | DataValue[] | Record<string, DataValue>
+type DataFile = Record<string, DataValue>[] /* 1+ */
 ```
+
+<!-- end of schema: structure-v1 -->
+
+## The place on the learning map (Format 2)
+
+Omit these in Format 1 apps (such as `practice` no-npx). Which strand, competency and order: skill
+`lernapps-explainer-design` ("Map the content"). `lernapps check` compares ids with the map before the push.
+
+<!-- schema: structure-v2 (written by scripts/schema-refs.ts) -->
+
+```ts
+type Strand = string /* "<subject>/<strand>" | "none" */
+type Subject = string /* id */
+type Competency = string /* "<subject>/<competency>" */
+type AppV2 = App & { format: 2; strand?: Strand; subject?: Subject } // strand OR subject (not both)
+type PageV2 = Page & {
+  competencies?: Id[] /* 1+, unique */
+  ahead?: Id[] /* 1+, unique */
+  recap?: Competency | Competency[] /* 1+, unique */
+  recapTitles?: Record<string, Text>
+} // competencies OR recap (not both)
+```
+
+<!-- end of schema: structure-v2 -->
+
+- `strand`: `<subject>/<strand>` or `none` (not on the map). `subject`: unit app across strands instead of `strand`
+  (only where the map says `explainerFocus: competency`).
+- `competencies`: map ids practised by the page (usually one; omit with `strand: none`). `ahead`: prerequisite ids placed
+  later on purpose. `recap`: `<subject>/<competency>` (or list) instead of `competencies`.
+
+```yaml
+# src/app.yaml
+format: 2
+strand: mathematik/stochastik
+title: Stochastik
+```
+
+```yaml
+# src/zufall/laplace.yaml
+title: Laplace-Wahrscheinlichkeit
+competencies: [laplace]
+blocks: [...]
+```
+
+### A recap page
+
+A recap page repeats what the app needs but does not practise. It stands before the first page that needs it; a
+chapter that needs several such competencies gets one recap page at its start, not one each.
+
+```yaml
+title: Das brauchst du hier
+recap: [physik/kraft, physik/masse]   # one competency: recap: physik/kraft
+blocks:
+  - type: text
+    text: |
+      Kannst du das schon? Ich kann eine Kraft mit ihrem Betrag und ihrer Richtung angeben. Ich kann die Masse
+      eines Körpers in Kilogramm angeben.
+```
+
+- It is short and has no new content. It needs no exercise: a self-check can be plain text or a `self-test` block
+  (`blocks.md`, unchecked and stored nowhere). One or two exercises to check what it repeats are allowed, a third is a
+  build problem; they are not part of a self-assessment. Do not build a normal page with exercises that says it repeats
+  something: use a recap page.
+- Its text names each competency of `recap`, with its name or its "Ich kann …" sentence from
+  `https://lernapps.net/apps/map/<subject>.json` (`recap-names-competencies`). The runtime adds the link to each
+  competency on the map by itself.
+- A competency the app practises on a page of its own gets no recap page.
+- "Loslegen" skips the start page and the recap pages at the start: the app's setting, characters and material go in
+  `intro` in `src/app.yaml` (shown above the first learning page), not on a recap page (`recap-no-setting`).
+
+## `scope`
+
+- All or nothing: `scope` in `src/app.yaml` makes the build require a `scope` on every page; without it no page has
+  one.
+- The app needs it when it has an `open-task` (the tutor judges open answers by the scope, never from general
+  knowledge) or when it follows the creator's material (the scope keeps the tutor to it). Else it is optional.
+- How to write it: [runtime.md](runtime.md) ("Tutor") and rule `explainer-scope-matches`.
+
+## What the build writes for the catalog
+
+- `lernapps-pages.json`, beside `index.html`: the strand or subject and, per page in the app's order, its path, title
+  and `competencies`, `ahead` or `recap`. The catalog lists the pages from it; you write no list of topics.
+- An app made before the learning map has no `format` in `src/app.yaml`. `lernapps update` moves it to `format: 2`
+  with `strand: none`.
 
 ---
 
@@ -1109,23 +1241,75 @@ severity: hint
 - Prose: restricted Markdown: paragraphs, `**bold**`, `*italics*`, lists, links, line breaks, `$…$`.
 - No headings (use `section`), HTML, images, code, quotes, tables in Markdown: each has its block.
 - App-internal links start with `/` (`/prozent/grundwert/#regel`); the build checks them.
+- Other block types: quiz's six types (`question-types.md`), `generated` and `open-task` (`exercises.md`),
+  `vocabulary`, `language-task` and `speaking-task` (`language-tasks.md`), `vue-component` (`components.md`).
 
-| `type` | Fields | Shows |
-|---|---|---|
-| `section` | `id`, `title`, `blocks` | heading and blocks |
-| `text` | `text` | prose |
-| `formula` | `formula` (LaTeX subset, no `$`) | formula on its own line, MathML |
-| `figure` | `draw` (`hundred-grid` with `filled`, `bar` with `part`, `whole`) or `image` (`images/<name>.svg`, `source`, `licence`); `alt`, `caption` | inline SVG or bundled image; `bar` is one strip, the whole, with the part shaded and labelled with its percentage: a part of a whole only, never two quantities side by side or a value above the whole (an `image` or a `table` instead) |
-| `labelled-figure` | `image`, `alt`, `caption`, `labels` (`x`, `y` in %, `text`, optional `marker` of 1 to 3 characters, e.g. the material's `A` to `E`, else the number), `legend` (default `true`; `false` shows only the markers, then `alt` names every marker), `source`, `licence` | image with markers (letters or numbers) and a legend of the texts |
-| `table` | `caption`, `header`, `rowHeaders`, `rows` | table with caption |
-| `timeline` | `events` (`date`, `title`, `label`, `text`) or `data` | dated events, earliest first |
-| `definition` | `term`, `explanation` | term in place, in the glossary |
-| `quote` | `text`, `origin` (`author`, `work`, `year`), `source`, `licence` | quotation with origin |
-| `code` | `language` (bash, c, css, html, java, javascript, json, plaintext, python, sql, typescript), `code`, `caption` | highlighted code |
-| `example`, `note` | `title`, `blocks` | box: worked example, hint |
-| `video` | `youtube` (the 11-character id, not the address), `title`, `channel` (both as on YouTube, plain strings) | YouTube video behind two clicks: link, channel, privacy note; player only after a click |
-| exercises | quiz's six types, `generated` | `exercises.md` |
-| `vue-component` | `component`, `props`, `nojs` | `components.md` |
+<!-- schema: blocks (written by scripts/schema-refs.ts) -->
+
+```ts
+type Text = string | Record<Lang, string> // string if only [de], else map per language
+type Markdown = string | Record<Lang, string>
+type ImageFile = string // images/<id>.(svg|png|jpg|webp)
+type Image = ImageFile | Record<Lang, ImageFile>
+type Section = { type: "section"; id: Id; title: Text; blocks: Block[] }
+type TextBlock = { type: "text"; text: Markdown }
+type Formula = { type: "formula"; formula: Latex }
+type Drawing = { kind: "hundred-grid"; filled: number /* 0..100 */ } | { kind: "bar"; part: number /* >=0 */; whole: number /* >0 */ }
+type Figure = {
+  type: "figure"
+  draw?: Drawing
+  image?: Image /* requires source, licence */
+  alt: Text
+  caption: Markdown
+  source?: string | Record<string, string>
+  licence?: string
+}
+type LabelledFigure = {
+  type: "labelled-figure"
+  image: Image
+  alt: Text
+  caption?: Markdown
+  legend?: boolean
+  labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text })[] /* 1+ */
+  source: string | Record<string, string>
+  licence: string
+}
+type Table = { type: "table"; caption: Text; header?: Markdown[] /* 1+ */; rowHeaders?: boolean; rows: (Markdown[] /* 1+ */)[] /* 1+ */ }
+type Event = { date: number | string /* YYYY[-MM[-DD]] */; label?: Text; title: Text; text?: Markdown }
+type Timeline = { type: "timeline"; events?: Event[] /* 1+ */; data?: Id }
+type Definition = { type: "definition"; term: Text; explanation: Markdown }
+type Quote = {
+  type: "quote"
+  text: Markdown
+  origin: { author: Text; work?: Text; year?: number | Text }
+  source: string | Record<string, string>
+  licence: string
+}
+type Code = {
+  type: "code"
+  language: "bash" | "c" | "css" | "html" | "java" | "javascript" | "json" | "plaintext" | "python" | "sql" | "typescript"
+  code: string
+  caption?: Text
+}
+type Video = { type: "video"; youtube: string /* 11-char YouTube id */; title: string; channel: string }
+type Box = { type: "example" | "note"; title: Text; blocks: Block[] }
+type SelfTest = {
+  type: "self-test"
+  question: Text
+  options: { text: Text; correct: boolean; info: Text }[] /* 2..5 */
+  right?: Text
+  wrong?: Text
+}
+```
+
+<!-- end of schema: blocks -->
+
+- `figure`: `bar` is one strip, the whole, with the part shaded and labelled with its percentage — a part of a whole
+  only, never two quantities side by side or a value above the whole (use `image` or `table` instead).
+- `labelled-figure`: `x`, `y` in %, optional `marker` (else numbered); `legend: false` shows only markers, then `alt`
+  names every marker.
+- `self-test`: short unchecked check for a recap page (not counted as an exercise). `definition` populates the glossary;
+  `timeline` orders dated events earliest first.
 
 ```yaml
 - type: section
@@ -1143,55 +1327,34 @@ severity: hint
       caption: Die 12 gefärbten Kästchen sind 12 % des Ganzen.
 ```
 
-- Images in `src/images/`: found under a free licence (e.g. Wikimedia Commons) or your own, generated or drawn as
-  SVG. Always `source` (URL or citation, e.g. `eigene Zeichnung`, `KI-generiert`) and `licence` (SPDX id, e.g.
-  `CC-BY-SA-4.0`, or `gemeinfrei`). Several languages: a citation is a language map; a URL one string.
+- Images in `src/images/`: free licence (e.g. Wikimedia Commons) or own SVG/generated (`source`: URL or citation like
+  `eigene Zeichnung`, `KI-generiert`; `licence`: SPDX id or `gemeinfrei`). Multi-language: citation = language map, URL = string.
 
 ## Videos
 
-- YouTube only, explainer only (not in a quiz question's `material`). No thumbnail, no video files in the bundle.
-- `title`, `channel`: as YouTube names them, in the video's language; the page's language does not change them.
-- What the learner should notice in the video: a `text` block before it; the block has no note field.
-- An app with a video loads from another server after a click: its catalog entry says `fitness.thirdParty: on-click`,
-  and with the choice "Videos immer direkt laden" also `fitness.storage: device`.
-
-```yaml
-- type: video
-  youtube: rkLmLaFHodo
-  title: einstufiger Zufallsversuch | Wahrscheinlichkeitsrechnung - einfach erklärt
-  channel: Lehrerschmidt
-```
+- YouTube only, explainer only (never in `material`). No thumbnail, no video files. `title`/`channel`: exact YouTube
+  strings (never translated). Note what to watch for in a `text` block before it.
+- Catalog entry needs `fitness.thirdParty: on-click` (and `fitness.storage: device` for "Videos immer direkt laden").
+  Example: `{ type: video, youtube: rkLmLaFHodo, title: "...", channel: Lehrerschmidt }`.
 
 ## Formulas
 
-- LaTeX subset → MathML; `formula` block or inline `$…$`.
-- Commands: `\frac`, `\cdot`, `\times`, `\div`, `\%`, `\text`, `^`, `_`, `\sqrt`, `\approx`, `\pm`, `\le`, `\ge`,
-  `\neq`, `\,`, parentheses, braces (`\{`, `\}`).
-- Trigonometry and more: `\sin`, `\cos`, `\tan`, `\arcsin` (or `\sin^{-1}`), `\arccos`, `\arctan`, Greek letters
-  (`\alpha`, `\varphi`, `\pi`, `\Delta`, …), degrees (`30^\circ`), spaces (`\ `, `\quad`, `\qquad`), `\Rightarrow`,
-  `\Leftrightarrow`, `\left(` … `\right)`:
-  `'\sin \alpha = \frac{a}{c} \quad \Rightarrow \quad a = c \cdot \sin \alpha'`.
-- Chemistry (mhchem): `\ce{2H2 + O2 -> 2H2O}`, `\ce{CO2 + H2O <=> H2CO3}`, units `\pu{123 kJ/mol}`.
-- Other command or parse error → build fails with the place.
-- YAML formulas in single quotes. Same in every language unless `\text{…}` differs (then a map).
+- LaTeX subset → MathML (`formula` block or inline `$…$`). Commands: `\frac`, `\cdot`, `\times`, `\div`, `\%`,
+  `\text`, `^`, `_`, `\sqrt`, `\approx`, `\pm`, `\le`, `\ge`, `\neq`, `\,`, `\{`, `\}`, `\sin`, `\cos`, `\tan`,
+  `\arcsin`, `\arccos`, `\arctan`, Greek (`\alpha`, `\varphi`, `\pi`, `\Delta`, …), degrees (`30^\circ`), spaces
+  (`\ `, `\quad`, `\qquad`), `\Rightarrow`, `\Leftrightarrow`, `\left(` … `\right)`, mhchem (`\ce{…}`, `\pu{…}`).
+- Single-quote YAML formulas. Same in every language unless `\text{…}` differs (then a map).
 
 ## Languages
 
-- `languages` in `src/app.yaml`, German first: `[de]` or `[de, en]` (runtime texts: de, en).
-- Never English only: with `[de]` the pages and the runtime's texts are German, so English strings mix both.
-  English wanted → `[de, en]`.
-- A string = German, enough only while German is the only language. Else every text a map:
-  `title: { de: Die drei Stände, en: The three estates }`.
-- Build fails on a missing translation (`the translation is missing; write the text as a map: { de: …, en: … }`)
-  and an undeclared language.
-- Same in every language: ids, addresses, numbers, formulas, drawn figures.
-- Trees: German at root, others under `/<language>/`; `lang`, `hreflang`, plain-link switch.
+- `languages` in `src/app.yaml`, German first (`[de]` or `[de, en]`; never English only).
+- `[de]` only → plain strings; multi-language → every learner text a map (`{ de: …, en: … }`); ids, numbers, formulas,
+  drawn figures stay shared. Trees: German at root, others under `/<language>/`.
 
 ## Data files
 
-- `src/data/<name>.yaml`: list of records, same fields; a field name starts with a lower-case letter, then letters
-  and digits (`masse`, `hoeheM`; not `Masse`, `h_m`); values number, boolean, text (map if several languages).
-- Used by `timeline` (`data: ereignisse`) and `generated` (`from: { data: elemente }`). Each fact once, there.
+- `src/data/<name>.yaml`: list of records, camelCase field names (`masse`, `hoeheM`), values number/boolean/Text. Used
+  by `timeline` (`data: ereignisse`) and `generated` (`from: { data: elemente }`).
 
 ---
 
@@ -1199,51 +1362,35 @@ severity: hint
 
 # Exercises
 
-- Every page has at least one exercise, except a recap page (`topic-has-exercises`), which may have one or two to check what it repeats, never
-  more. An exercise component does not count: the page also needs a question or a `generated` exercise.
-- What counts as right and what each wrong answer is told comes from "Content method" of the plan.
-- A wrong answer gets the most specific reason there is: the `info` of the chosen option, a matching entry of
-  `mistakes`, the `hint`, else "look again". So write an `info` that says why the option does not fit, two or three
-  `mistakes`, and a `hint`.
+- Every page needs ≥ 1 exercise, except a recap page (`topic-has-exercises`, max 2). An exercise component does not
+  count alone.
+- Wrong answers show the most specific reason: chosen option's `info`, matching `mistakes` entry, `hint`, else generic.
+  Write `info` per option, 2–3 `mistakes`, and a `hint`.
 
 ## Questions
 
-- `single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching` are blocks with the fields of a
-  quiz question. The fields of each type are in `references/question-types.md` of skill
-  `lernapps-content-questions`; how to write a good question is in that skill.
-- The schema requires `id`, `type`, `text` and `explanation` for every question (`links` is optional), and `text`,
-  `correct` and `info` for every option, the right one too. After a wrong answer the page shows the `info` of every
-  option.
+- `single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching`: exact fields in
+  `references/question-types.md` of skill `lernapps-content-questions`. After a wrong answer the page shows every
+  option's `info`.
 
 ## `generated`
 
-- New task per seed.
-- `given`: `int: [min, max]` + `step`; `decimal: [min, max]` + `step`; `oneOf: [...]`; `pick: <n>` `from:` list or
-  `{ data: <name> }` (`distinct: true`; `pick: 1` = one record).
-- An inline `from:` list holds numbers or texts only: a record in it (`{ de: …, en: … }`) is read as a text by
-  language and takes text values only. Records with numbers (`{ name: Stein, masse: 2 }`) → a data file
-  (`src/data/<name>.yaml`, `blocks.md`) and `from: { data: <name> }`.
-- `where`: boolean expressions; failing draws are redrawn.
-- `task`: `text`. A figure that changes with the task: an exercise component (`components.md`).
-- `answer`: `value` (expression) and `compare`: `number` or
-  `{ number: { format: integer|decimal|money|percent, decimals, tolerance, unit } }`, `{ choice: <options> }`,
-  `order`, `pairs` or `{ pairs: { left, right } }`.
-- `mistakes`: `value` + `message` each. `hint`, `steps`: help, the way to the solution.
-- Expressions (no eval): exact fractions, `+ - * /`, parentheses, `== != < <= > >=`, `and`, `or`, `not`, strings,
-  fields (`e.year`), index (`xs[0]`), lists, `round(x, n)`, `decimals`, `map(xs, field)`,
-  `sortBy(xs, field)`, `reverse`.
-- `sqrt(x)`, `pow(x, n)`, `sin(x)`, `cos(x)`, `tan(x)`, `asin(x)`, `acos(x)`, `atan(x)`, angles in degrees
-  (`sin(30)` is `1/2`, `asin(0.5)` is `30`). A rational result is exact; any other (`sqrt(2)`, `sin(10)`) has 12
-  decimal places: give the answer with `round(…, n)` and `compare: { number: { decimals: n, tolerance } }`.
+- New task per seed (`pick: 1` = one record; `distinct: true` for unique draws; failing `where` draws are redrawn).
+- Inline `from:` lists hold numbers or texts only (a map is read as a localized text). Structured records →
+  `src/data/<name>.yaml` (`blocks.md`) + `from: { data: <name> }`. Changing figure → exercise component (`components.md`).
+- Expressions (no eval): exact fractions, `+ - * /`, `== != < <= > >=`, `and`, `or`, `not`, strings, fields (`e.year`),
+  index (`xs[0]`), lists, `round(x, n)`, `decimals`, `map(xs, field)`, `sortBy(xs, field)`, `reverse`, `sqrt`, `pow`,
+  `sin`, `cos`, `tan`, `asin`, `acos`, `atan` (degrees; irrational results have 12 decimals → wrap in `round(…, n)` +
+  `compare: { number: { decimals: n, tolerance } }`).
 
-### Placeholders
+### Placeholders, steps & property test (200 seeds)
 
-- Always two braces around a declared name or field: `{{G}}`, `{{e.name}}`, `{{answer}}` in steps. Prose and
-  formulas alike.
-- One brace is never a placeholder: `G`, `{G}`, `\frac{W}{G}` are letters. Group around a value stays:
-  `$\frac{{{W}}}{{{G}}} \cdot 100 = {{answer}}$`.
-- Build fails on: undeclared name; `{G}` or `{{ G }}` in prose; a `given` variable nothing uses (`where` does not
-  count); a placeholder left after filling.
+- Placeholders always use two braces: `{{G}}`, `{{e.name}}`, `{{answer}}` (`$\frac{{{W}}}{{{G}}} \cdot 100$`). One
+  brace is literal. Every `given` variable must be used outside `where`.
+- A step can name only drawn values (not computed intermediates): for all numbers (`explainer-steps-explain`), draw a
+  record from a data file (`pick: 1`) and use `{{e.factor}}`.
+- Build checks 200 fixed seeds: `where` holds ≥ 1/10 draws; answer fits its format; **no mistake equals the answer** for
+  any seed (e.g. `G - G*p/100 == G*p/100` at `p = 50` → keep `p <= 40`); deterministic per seed.
 
 ```yaml
 - type: generated
@@ -1252,72 +1399,93 @@ severity: hint
     G: { int: [150, 1500], step: 5 }
     p: { oneOf: [5, 10, 12, 15, 20, 25, 30, 40] }
   where: ["decimals(G * p / 100) <= 2"]
-  task:
-    text: "Ein Fahrrad kostet {{G}} €. Im Angebot gibt es {{p}} % Rabatt. Wie viel Euro sparst du?"
+  task: { text: "Ein Fahrrad kostet {{G}} €. Es gibt {{p}} % Rabatt. Wie viel Euro sparst du?" }
   answer: { value: "G * p / 100", compare: { number: { format: money } } }
   mistakes:
     - { value: "G * p", message: "Du hast vergessen, durch 100 zu teilen: {{p}} % sind {{p}} Hundertstel." }
     - { value: "G - G * p / 100", message: "Das ist der neue Preis, nicht der Rabatt." }
   hint: "Rechne erst 1 % aus: {{G}} € geteilt durch 100."
   steps:
-    - '$W = \frac{G \cdot p}{100}$'
     - '$W = \frac{{{G}} \cdot {{p}}}{100} = {{answer}}$, also {{answer}} € Rabatt.'
 ```
 
 - Data-file example: `given: { events: { pick: 3, distinct: true, from: { data: ereignisse } } }`,
-  `where: ["events[0].date != events[1].date"]`, `answer: { value: "map(sortBy(events, date), title)", compare: order }`,
-  mistake `map(reverse(sortBy(events, date)), title)`.
-
-### Steps with every number
-
-- A step can name only drawn values, not one computed from them. For steps that show each number (rule
-  `explainer-steps-explain`), draw a record that holds them all from a data file (`pick: 1` from `{ data: … }`), e.g.
-  the given values, the factor and the result, and write `{{e.factor}}` in the step.
-
-### Property test (200 fixed seeds; first problem with its seed)
-
-- `where` holds in at least 1 of 10 draws.
-- Answer defined, in its format, passes its own comparator.
-- No mistake equals the answer (`for seed 17 the mistake equals the answer (20); …`); each mistake is enterable.
-- Same task for the same seed; no placeholder left.
-- Mistake equal to the answer for some values = range too wide (`G - G * p / 100` = `G * p / 100` at 50 %: so `p`
-  ≤ 40).
+  `where: ["events[0].date != events[1].date"]`, `answer: { value: "map(sortBy(events, date), title)", compare: order }`.
 
 ## `open-task`
 
-- For what learners answer in their own words: describe, explain, compare, argue; a short text in German or a foreign
-  language. Not for what a quiz type can check.
-- The learner answers first, typed or on paper with a photo (`answer: [text, photo]`, both by default), then compares:
-  the points show as tick boxes, each point of the content with its link "Nachlesen", and the model answer opens.
-  The ticks give right, partly right or wrong for the self-assessment and the tutor.
-- `task`: what to write and how long ("in zwei bis vier Sätzen").
-- `points`: 2 to 5, each one checkable sentence a good answer has, in its order. A point of the content has `source`,
-  the section of the app where its content is, `/<chapter>/<page>/#<section>` (the build checks it like a link); a
-  point of form (whole sentences, a thread, the words to use, the tense) has `kind: form` and no source. Only what the
-  material teaches.
-- `solution`: the model answer, in the words a learner of the class would write, with every point. `hint` optional.
+- For answers in the learner's own words (describe, explain, argue); not for what a quiz type checks. Learner answers
+  first (`answer` defaults to `[text, photo]`), then ticks self-check `points` and sees `solution`.
+- `points` (2–5): content points link `source` (`/<chapter>/<page>/#<section>`, checked by build); form points use
+  `kind: form` without `source`. Only what the material teaches.
 
 ```yaml
 - type: open-task
   id: tauschen-erklaeren
   task: Erkläre in zwei bis vier Sätzen, warum 20 % von 50 € genauso viel sind wie 50 % von 20 €.
   points:
-    - text: Der Prozentwert ist Grundwert mal Prozentsatz, geteilt durch 100.
-      source: /prozent/prozentwert/#regel
-    - text: Beim Malnehmen darf man die Zahlen tauschen, darum ist das Ergebnis gleich.
-      source: /prozent/prozentwert/#regel
-    - text: Ganze Sätze mit einer Begründung (weil …, darum …).
-      kind: form
+    - { text: Der Prozentwert ist Grundwert mal Prozentsatz, geteilt durch 100., source: /prozent/prozentwert/#regel }
+    - { text: Ganze Sätze mit einer Begründung (weil …, darum …)., kind: form }
   solution: |
-    Den Prozentwert rechnet man mit $W = \frac{G \cdot p}{100}$. Für 20 % von 50 € ist das
-    $\frac{50 \cdot 20}{100} = 10$, für 50 % von 20 € ebenso 10. Weil man beim Malnehmen tauschen darf, kommt beide
-    Male 10 € heraus.
+    Den Prozentwert rechnet man mit $W = \frac{G \cdot p}{100}$. Weil man beim Malnehmen tauschen darf, kommt bei
+    20 % von 50 € und 50 % von 20 € beide Male 10 € heraus.
 ```
 
 ## Examples
 
-- Any exercise: `examples: { accepted, rejected }`, checked by the build, never shown. `generated`: expressions of
-  `given` and `answer`, checked per seed (e.g. `reverse(answer)`).
+- Any exercise: `examples: { accepted, rejected }`, checked by build, never shown (`generated` uses expressions of
+  `given` and `answer`, e.g. `reverse(answer)`).
+
+## Exact fields
+
+<!-- schema: exercises (written by scripts/schema-refs.ts) -->
+
+```ts
+type Literal = number | string | Record<string, string>
+type List = Literal[] /* 1+ */ | { data: Id }
+type Arbitrary = {
+  int?: [number, number]
+  decimal?: [number, number]
+  step?: number /* >0 */
+  oneOf?: Literal[] /* 1+ */
+  pick?: number /* >=1 */
+  from?: List
+  distinct?: boolean
+}
+type NumberCompare = {
+  format?: "integer" | "decimal" | "money" | "percent"
+  decimals?: number /* 0..6 */
+  tolerance?: number /* >=0 */
+  unit?: Text
+}
+type Compare = "number" | "order" | "pairs" | { number?: NumberCompare; choice?: Literal[] /* 2+ */ | string; pairs?: { left: string; right: string } }
+type Generated = {
+  type: "generated"
+  id: Id
+  given: Record<string, Arbitrary>
+  where?: Expression[] /* 1+ */
+  task: { text: Markdown }
+  answer: { value: Expression; compare: Compare }
+  mistakes?: { value: Expression; message: Text }[] /* 1+ */
+  practice?: Text
+  hint?: Markdown
+  steps?: Markdown[] /* 1+ */
+  examples?: { accepted?: Expression[] /* 1+ */; rejected?: Expression[] /* 1+ */ }
+}
+type OpenTaskPoint = { text: Text; kind?: "content" | "form"; source?: string /* "/<chapter>/<page>/#<id>" */ }
+type OpenTask = {
+  type: "open-task"
+  id: Id
+  task: Markdown
+  material?: MaterialBlock[] /* 1+ */
+  answer?: ("text" | "photo")[] /* 1+, unique */
+  points: OpenTaskPoint[] /* 2..5 */
+  solution: Markdown
+  hint?: Markdown
+}
+```
+
+<!-- end of schema: exercises -->
 
 ---
 
@@ -1420,3 +1588,13 @@ selfAssessment:
 - A recap page (`recap`) is never part of a self-assessment, whatever exercises it has (at most two).
 - Never `selfAssessment` in `src/app.yaml` (build problem): the app's comes from the chapters.
 - Nothing about a real learner in any file (`no-learner-data-in-texts`).
+
+## Exact fields
+
+<!-- schema: self-assessment (written by scripts/schema-refs.ts) -->
+
+```ts
+type SelfAssessment = { pages: ({ exercises: (string /* "/<chapter>/<page>/#<id>" */)[] /* 1+ */ })[] /* 1+ */ }
+```
+
+<!-- end of schema: self-assessment -->
