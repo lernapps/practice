@@ -1,11 +1,11 @@
 // Generates the static no-npx agent bundle under `_site/agent/` from the installed @lernapps/tooling,
 // @lernapps/app-templates and this repository's own skills and minimal fixture (single source of truth, no duplication):
 //   - _site/agent/guide.md                    phase-driven checklist linking every skill for browser chats without npx
-//   - _site/agent/explainer.v1.schema.json    exact explainer Format 1 JSON Schema (+ referenced sub-schemas)
+//   - _site/agent/validate.mjs                self-contained local validator CLI (node validate.mjs src/ | app.zip)
 //   - _site/agent/skills/<name>/...           verbatim skills & references from practice + @lernapps/tooling
 //   - _site/agent/minimal/src/...             working minimal explainer example
 //   - _site/agent/starter-kit.md              single combined Markdown file assembled verbatim for single-file upload chats
-//   - _site/agent/lernapps-practice-kit.zip   downloadable ZIP with guide, schemas, skills and minimal example
+//   - _site/agent/lernapps-practice-kit.zip   downloadable ZIP with guide, validate.mjs, skills and minimal example
 //
 //   node scripts/build-agent-bundle.mjs _site
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -13,18 +13,32 @@ import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
+import { build } from "vite";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = resolve(process.argv[2] ?? join(ROOT, "_site"));
 const agentDir = join(outDir, "agent");
 const require = createRequire(import.meta.url);
 
-const toolingDir = dirname(require.resolve("@lernapps/tooling/package.json"));
-const templatesDir = (() => {
-  const sibling = resolve(ROOT, "../app-templates");
-  if (existsSync(join(sibling, "runtime/explainer/explainer.v1.schema.json"))) return sibling;
-  return dirname(require.resolve("@lernapps/app-templates/package.json"));
+const toolingDir = (() => {
+  const override = process.env.TOOLING_DIR;
+  if (override && existsSync(join(override, "skills"))) return resolve(override);
+  return dirname(require.resolve("@lernapps/tooling/package.json"));
 })();
+
+function resolveExplainerBrowser() {
+  const override = process.env.EXPLAINER_BROWSER_PATH;
+  if (override && existsSync(override)) return resolve(override);
+  try {
+    return require.resolve("@lernapps/app-templates/explainer/browser");
+  } catch {
+    const sibling = resolve(ROOT, "../app-templates/dist/explainer-browser.mjs");
+    if (existsSync(sibling)) return sibling;
+    throw new Error(
+      "Could not resolve @lernapps/app-templates/explainer/browser. Install an @lernapps/app-templates version that exports it, or set EXPLAINER_BROWSER_PATH.",
+    );
+  }
+}
 
 const prefix = process.env.SITE_PATH_PREFIX ?? "/practice/";
 const BASE = `https://lernapps.net${prefix}agent`;
@@ -33,17 +47,17 @@ const skillUrl = (path) => `${BASE}/skills/${path}`;
 
 const GUIDE = `# lernapps practice – Phasenplan ohne npx (Browser-Chat)
 
-Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine schemakompatible Lern-App vom Archetyp **\`explainer\` (Format 1)** als ZIP-Datei (\`src/\`) – ganz ohne Node, \`npx\` oder GitHub-Konto.
+Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine gültige Lern-App vom Archetyp **\`explainer\` (Format 1)** als ZIP-Datei (\`src/\`) – ganz ohne \`npx\` oder GitHub-Konto.
 
-Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source of Truth). Arbeite die Checkliste **Phase für Phase** ab und lade die jeweiligen Skills genau dann, wenn der Schritt sie nennt.
-*(Hast du keinen Web-Zugriff, findest du exakt dieselben Dateien im hochgeladenen \`lernapps-practice-kit.zip\` unter \`skills/...\` oder gebündelt in \`starter-kit.md\`.)*
+Die Didaktik, alle Regeln und alle exakten Feldtypen stehen in den unten verlinkten Markdown-Skills (Single Source of Truth – du musst kein JSON-Schema laden). Arbeite die Checkliste **Phase für Phase** ab und lade die jeweiligen Skills genau dann, wenn der Schritt sie nennt.
+*(Hast du keinen Web-Zugriff oder eine lokale Node-Sandbox zum Vorab-Prüfen, findest du exakt dieselben Dateien samt \`validate.mjs\` im hochgeladenen \`lernapps-practice-kit.zip\` oder gebündelt in \`starter-kit.md\`.)*
 
 ## Unterschiede zum \`npx\`-Weg (gelten für alle verlinkten Skills)
 
-- **Format 1, keine eigenen Vue-Komponenten:** Schreibe \`src/app.yaml\` **ohne** \`format: 2\` und ohne \`strand\`/\`competencies\`. Lasse \`src/components/\`, \`src/main.ts\`, \`.js\`-, \`.html\`-, \`.json\`- und versteckte Dateien weg. Wo ein Skill eine \`vue-component\` vorschlägt, wähle stattdessen die reichhaltigen eingebauten Explainer-Blöcke (\`labelled-figure\`, \`matching\` mit \`distractors\`, \`ordering\`, \`timeline\`, \`number\`/\`generated\` mit \`mistakes\`, \`open-task\`).
-- **Vorrang & Ablauf:** Bei Widersprüchen gilt \`lernapps-practice-plan\` (**„Erst erklären, dann üben“**) vor \`lernapps-explainer-design\` (*„task before explanation“*). Eine geplante \`selfAssessment\` schreibst du direkt in Phase 3 (jede Übung darf laut Schema nur einmal darin vorkommen).
+- **Format 1, keine eigenen Vue-Komponenten:** Schreibe \`src/app.yaml\` **ohne** \`format: 2\` und ohne \`strand\`/\`competencies\` (überspringe den Format-2-Abschnitt in \`structure.md\`). Lasse \`src/components/\`, \`src/main.ts\`, \`.js\`-, \`.html\`-, \`.json\`- und versteckte Dateien weg. Wo ein Skill eine \`vue-component\` vorschlägt, wähle stattdessen die reichhaltigen eingebauten Explainer-Blöcke (\`labelled-figure\`, \`matching\` mit \`distractors\`, \`ordering\`, \`timeline\`, \`number\`/\`generated\` mit \`mistakes\`, \`open-task\`).
+- **Vorrang & Ablauf:** Bei Widersprüchen gilt \`lernapps-practice-plan\` (**„Erst erklären, dann üben“**) vor \`lernapps-explainer-design\` (*„task before explanation“*). Eine geplante \`selfAssessment\` schreibst du direkt in Phase 3 (jede Übung darf nur einmal darin vorkommen).
 - **YAML-Falle bei Inline-LaTeX:** Setze Texte mit \`$\\frac{...}$\` oder \`$\\text{...}$\` **nie** in doppelte Anführungszeichen (\`"..."\`, dort werden \`\\f\`/\`\\t\` zu Steuerzeichen), sondern in einfache Anführungszeichen (\`'...'\`) oder einen Block-Skalar (\`|\`).
-- **Lokal & privat öffnen statt GitHub-Issue:** Der Creator öffnet dein fertiges ZIP direkt unter **${OPEN_URL}** – dort bleibt alles privat auf seinem Gerät, wird gegen Schema, Sicherheit **und** didaktische Strukturregeln geprüft, lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.
+- **Lokal & privat öffnen statt GitHub-Issue:** Der Creator öffnet dein fertiges ZIP direkt unter **${OPEN_URL}** – dort bleibt alles privat auf seinem Gerät, wird gegen alle Inhalts-, Sicherheits- **und** didaktischen Strukturregeln geprüft, lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.
 
 ---
 
@@ -63,13 +77,14 @@ Die Didaktik und die Regeln stehen in den unten verlinkten Skills (Single Source
 
 ## Phase 3: Code (\`src/\` schreiben – Format 1, ohne Vue-Komponenten)
 
-- [ ] Lies [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [${skillUrl("lernapps-explainer/references/blocks.md")}](${skillUrl("lernapps-explainer/references/blocks.md")}), [${skillUrl("lernapps-explainer/references/exercises.md")}](${skillUrl("lernapps-explainer/references/exercises.md")}), [${skillUrl("lernapps-explainer/references/rules.md")}](${skillUrl("lernapps-explainer/references/rules.md")}) und [${skillUrl("lernapps-explainer/references/structure.md")}](${skillUrl("lernapps-explainer/references/structure.md")}), die Schemas [${BASE}/explainer.v1.schema.json](${BASE}/explainer.v1.schema.json), [${BASE}/blocks.v1.schema.json](${BASE}/blocks.v1.schema.json), [${BASE}/question.v1.schema.json](${BASE}/question.v1.schema.json), [${BASE}/text.v1.schema.json](${BASE}/text.v1.schema.json) sowie [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) und [${skillUrl("lernapps-content-questions/references/question-types.md")}](${skillUrl("lernapps-content-questions/references/question-types.md")}). Orientiere dich am funktionierenden Format-1-Minimal-Beispiel ([${BASE}/minimal/src/app.yaml](${BASE}/minimal/src/app.yaml), [${BASE}/minimal/src/kapitel/chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [${BASE}/minimal/src/kapitel/seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml)).
+- [ ] Lies [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [${skillUrl("lernapps-explainer/references/blocks.md")}](${skillUrl("lernapps-explainer/references/blocks.md")}), [${skillUrl("lernapps-explainer/references/exercises.md")}](${skillUrl("lernapps-explainer/references/exercises.md")}), [${skillUrl("lernapps-explainer/references/rules.md")}](${skillUrl("lernapps-explainer/references/rules.md")}) und [${skillUrl("lernapps-explainer/references/structure.md")}](${skillUrl("lernapps-explainer/references/structure.md")}) (bei Fremdsprachen zusätzlich [${skillUrl("lernapps-explainer/references/language-tasks.md")}](${skillUrl("lernapps-explainer/references/language-tasks.md")})) sowie [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) und [${skillUrl("lernapps-content-questions/references/question-types.md")}](${skillUrl("lernapps-content-questions/references/question-types.md")}). Alle exakten Feldtypen stehen dort kompakt als TypeScript-Typen. Orientiere dich am funktionierenden Format-1-Minimal-Beispiel ([${BASE}/minimal/src/app.yaml](${BASE}/minimal/src/app.yaml), [${BASE}/minimal/src/kapitel/chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [${BASE}/minimal/src/kapitel/seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml)).
 - [ ] Erzeuge \`src/app.yaml\`, \`src/<kapitel>/chapter.yaml\`, alle \`<seite>.yaml\` und \`src/images/<name>.svg\` nach deinem Konzept (Dateinamen nur \`a-z\`, \`0-9\`, \`-\`; reine SVGs mit \`viewBox\`, \`width\`/\`height\`, ohne \`<script>\`/\`on…=\`/\`<foreignObject>\`/externe Links, \`source: eigene Zeichnung\`, \`licence: CC-BY-4.0\`; optional \`src/data/<name>.yaml\`).
 - [ ] Falls eine Selbsteinschätzung geplant ist: Lies [${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}) und ergänze \`selfAssessment\` in jeder \`chapter.yaml\` (jede Übung höchstens einmal).
 
 ## Phase 4: Selbstprüfung & ZIP übergeben
 
-- [ ] Prüfe alle Dateien unter \`src/\` gegen \`explainer.v1.schema.json\` und die Regeln aus \`lernapps-explainer-design/references/rules.md\` (u. a. erst erklären dann üben, ≥ 4 abwechslungsreiche Übungen je Seite, Wortbudget ≤ 350, visuelles Element in den ersten 4 Blöcken, Aufgabenbild verrät Lösung nicht, jeder Fehler gibt hilfreiches Feedback ohne Spoiler).
+- [ ] **Mit lokaler Node-Sandbox:** Führe \`node validate.mjs src/\` (oder \`node validate.mjs <anlass>.zip\`) aus \`lernapps-practice-kit.zip\` aus (oder lade [${BASE}/validate.mjs](${BASE}/validate.mjs)). Es prüft ohne \`npx\` und ohne Netz alle Feld-, Inhalts-, Seed-, SVG- und Didaktikregeln. Behebe jeden \`ERROR\` (und prüfe alle \`HINT\`s), bis \`OK:\` erscheint.
+- [ ] **Ohne Node-Sandbox:** Prüfe alle Dateien unter \`src/\` anhand der Feldtypen in den Markdown-Referenzen und der Regeln aus \`lernapps-explainer-design/references/rules.md\` (u. a. erst erklären dann üben, ≥ 4 abwechslungsreiche Übungen je Seite, Wortbudget ≤ 350, visuelles Element in den ersten 4 Blöcken, Aufgabenbild verrät Lösung nicht, jeder Fehler gibt hilfreiches Feedback ohne Spoiler).
 - [ ] Packe \`src/\` in eine ZIP-Datei (z. B. \`<anlass>.zip\`, oben in der ZIP-Datei steht \`src/app.yaml\`) und gib sie dem Creator zusammen mit **${OPEN_URL}**.
 - [ ] Meldet \`/practice/open/\` technische Fehler oder didaktische Hinweise (über den Kopier-Button), korrigiere sie in \`src/\` und erzeuge ein neues ZIP.
 `;
@@ -186,17 +201,33 @@ mkdirSync(join(agentDir, "minimal"), { recursive: true });
 // 1. Guide (phase-driven checklist linking the individual skills)
 writeFileSync(join(agentDir, "guide.md"), GUIDE);
 
-// 2. Exact Explainer Format 1 JSON Schema + its referenced shared sub-schemas
-const schemas = [
-  ["explainer.v1.schema.json", join(templatesDir, "runtime/explainer/explainer.v1.schema.json")],
-  ["blocks.v1.schema.json", join(templatesDir, "runtime/shared/blocks/blocks.v1.schema.json")],
-  ["question.v1.schema.json", join(templatesDir, "runtime/shared/questions/question.v1.schema.json")],
-  ["text.v1.schema.json", join(templatesDir, "runtime/shared/text/text.v1.schema.json")],
-];
-for (const [targetName, sourcePath] of schemas) {
-  if (!existsSync(sourcePath)) throw new Error(`missing schema source: ${sourcePath}`);
-  writeFileSync(join(agentDir, targetName), readFileSync(sourcePath, "utf8"));
-}
+// 2. Self-contained local validator CLI (`node validate.mjs src/ | app.zip`), zero npm/npx dependencies
+const explainerBrowserPath = resolveExplainerBrowser();
+await build({
+  root: ROOT,
+  configFile: false,
+  logLevel: "warn",
+  resolve: {
+    alias: [{ find: "@lernapps/app-templates/explainer/browser", replacement: explainerBrowserPath }],
+  },
+  build: {
+    outDir: agentDir,
+    emptyOutDir: false,
+    minify: true,
+    target: "node22",
+    lib: {
+      entry: join(ROOT, "scripts/agent-validate.ts"),
+      formats: ["es"],
+      fileName: () => "validate.mjs",
+    },
+    rolldownOptions: {
+      external: [/^node:/],
+      output: {
+        codeSplitting: false,
+      },
+    },
+  },
+});
 
 // 3. Verbatim skills from this repo and @lernapps/tooling (single source of truth; relative links stay intact)
 copySkill(join(ROOT, "skills/process/lernapps-practice-explore"), "lernapps-practice-explore");
@@ -240,6 +271,7 @@ const starterSkillFiles = [
   "lernapps-exercise-patterns/references/success.md",
   "lernapps-content-questions/SKILL.md",
   "lernapps-content-questions/references/question-types.md",
+  "lernapps-explainer/references/structure.md",
   "lernapps-explainer/references/blocks.md",
   "lernapps-explainer/references/exercises.md",
   "lernapps-explainer-self-assessment/SKILL.md",
@@ -265,7 +297,7 @@ const starterMd = [
 ].join("\n");
 writeFileSync(join(agentDir, "starter-kit.md"), starterMd);
 
-// 6. Downloadable starter kit ZIP (guide + schemas + all skills + minimal example)
+// 6. Downloadable starter kit ZIP (guide + validate.mjs + all skills + minimal example)
 const kitEntries = collectFiles(agentDir)
   .filter((f) => f.name !== "starter-kit.md" && f.name !== "lernapps-practice-kit.zip")
   .map((f) => ({ name: `lernapps-practice-kit/${f.name}`, data: f.data }));

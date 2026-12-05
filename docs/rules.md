@@ -2,7 +2,7 @@
 
 ## Was Du einreichst {#content}
 
-Den Inhalt einer Lern-App vom Archetyp **`explainer`**: Kapitel mit Seiten, Erklärungen und Aufgaben als YAML-Dateien, dazu Datendateien, Bilder und Komponenten. Die Beschreibung der Dateien steht im [Schema des Explainers](https://github.com/lernapps/app-templates/blob/main/runtime/explainer/explainer.v1.schema.json) und in der [Anleitung zum Archetyp](https://github.com/lernapps/app-templates/tree/main/explainer). Es gibt kein Lehrwerk dazu: Du reichst eigene Inhalte ein.
+Den Inhalt einer Lern-App vom Archetyp **`explainer`**: Kapitel mit Seiten, Erklärungen und Aufgaben als YAML-Dateien, dazu Datendateien, Bilder und Komponenten. Die Beschreibung der Dateien und Blöcke steht in den [Block-Referenzen](https://github.com/lernapps/tooling/tree/main/skills/archetypes/lernapps-explainer/references) und in der [Anleitung zum Archetyp](https://github.com/lernapps/app-templates/tree/main/explainer). Es gibt kein Lehrwerk dazu: Du reichst eigene Inhalte ein.
 
 ## Aufbau der ZIP-Datei {#structure}
 

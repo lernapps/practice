@@ -34,17 +34,25 @@ describe("docs/llms.txt", () => {
     assert.ok(guide.includes(".vibe/plans/01-<anlass>.md"));
     assert.ok(existsSync(join(root, TEMPLATE)));
   });
-  it("routes browser chats without npx first, ahead of the npx coding-agent path", () => {
+  it("routes browser chats without npx first, ahead of the npx coding-agent path, without directing them to raw JSON schemas", () => {
     assert.ok(guide.includes("https://lernapps.net/practice/agent/guide.md"));
-    assert.ok(guide.includes("https://lernapps.net/practice/agent/explainer.v1.schema.json"));
     assert.ok(guide.includes("https://lernapps.net/practice/agent/lernapps-practice-kit.zip"));
     assert.ok(guide.includes("https://lernapps.net/practice/open/"));
+    assert.ok(guide.includes("validate.mjs"));
+    assert.ok(!/explainer\.v[12]\.schema\.json/.test(guide));
     assert.ok(!/curl/.test(guide));
     assert.ok(
       guide.indexOf("https://lernapps.net/practice/agent/guide.md") <
         guide.indexOf("npx --yes @lernapps/practice init <anlass>"),
       "no-npx path should appear before npx path",
     );
+  });
+  it("never directs assistants or creators to raw explainer JSON schemas in docs or player prompts", () => {
+    const forbidden = /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json|\$defs\/[A-Za-z]+/;
+    for (const file of ["docs/llms.txt", "docs/rules.md", "docs/en/rules.md", "player/player.ts"]) {
+      const match = forbidden.exec(read(file));
+      assert.equal(match, null, `${file} should not reference raw explainer schema (${match?.[0]})`);
+    }
   });
   it("names the prerequisite for the shell path and says to read the template in full and follow it", () => {
     assert.match(guide, /Node 22\.18/);

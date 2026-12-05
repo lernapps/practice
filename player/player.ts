@@ -56,7 +56,7 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     copied: "Kopiert – füge den Text jetzt in deinen KI-Chat ein.",
     copyFailed: "Kopieren hat nicht geklappt. Markiere den Text im Feld unten selbst.",
     copyPromptHeader: "Die lokale Prüfung auf lernapps.net/practice/open/ hat folgende Fehler in meinem ZIP gemeldet. Bitte korrigiere sie in src/ und erzeuge eine neue ZIP-Datei:",
-    copyPromptFooter: "Achte auf die Regeln aus explainer.v1.schema.json und lass alle vorhandenen Inhalte vollständig erhalten.",
+    copyPromptFooter: "Achte auf die Feldtypen in den Markdown-Referenzen (lernapps-explainer) und lass alle vorhandenen Inhalte vollständig erhalten.",
     hintsSummary: (n) =>
       n === 1 ? "1 Didaktik-Hinweis für deinen Assistenten" : `${n} Didaktik-Hinweise für deinen Assistenten`,
     hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
@@ -92,7 +92,7 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     copied: "Copied – paste this into your AI chat.",
     copyFailed: "Could not copy automatically. Please select the text below.",
     copyPromptHeader: "The local check on lernapps.net/practice/open/ found these problems in my ZIP. Please fix them in src/ and create a new ZIP file:",
-    copyPromptFooter: "Follow explainer.v1.schema.json and keep all existing content intact.",
+    copyPromptFooter: "Follow the field types in the Markdown references (lernapps-explainer) and keep all existing content intact.",
     hintsSummary: (n) =>
       n === 1 ? "1 didactic hint for your assistant" : `${n} didactic hints for your assistant`,
     hintsIntro: "Your app works already — your assistant can use these points to make the explanations and exercises richer.",
