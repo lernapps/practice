@@ -132,3 +132,7 @@ Die Runtime beruht auf Format 2. Der Browser-Weg schreibt `format: 2` + `strand:
 
 ## KD-14: [shell]-Kennzeichen in den Skills
 Was nur mit Shell und Projektordner gilt (npx, lernapps check, node_modules, .agents/, .vibe/, curl, npm run), beginnt mit `[shell]` (Zeile, Listenpunkt, Absatz oder Überschrift). tooling: Kennzeichen in den Skills des Browser-Wegs + test/skills-shell-marker.test.ts (Branch claude/blissful-babbage-nmbvze, ohne Issue, ohne PR). practice: gleiche Kennzeichen in explore/plan, eine Regel in ablauf.md. Wirkt im Kit erst, wenn tooling released und hier aktualisiert ist.
+
+## Iteration 7 (tooling 0.23.0, [shell] im Build entfernt)
+- Beide Apps OK (Format 2). Kein npx/node_modules/.vibe/curl mehr im Kit; Sonnet holte das ZIP selbst, Haiku bat darum.
+- Offen für tooling: labelled-figure ohne Legende verlangt alle Teilnamen im alt (widerspricht „Abbildung verrät die Lösung nicht“); links optional/Pflicht; Commit-Phase; fehlende Dateien im Kit (map-rules.md, story-characters.svg, components.md).
