@@ -148,7 +148,8 @@ describe("the skills", () => {
   it("give no hint on copyright or the assistant's terms in Explore", () => {
     const explore = read("skills/process/lernapps-practice-explore/SKILL.md");
     assert.ok(!/Urheber|Nutzungsbedingungen|Anbieter dieses Assistenten/.test(explore));
-    assert.match(explore, /zwei Wochen/);
+    assert.ok(!/zwei Wochen|öffentlich|einreich/i.test(explore), "publishing is the business of the last skill, not of Explore");
+    assert.match(read("skills/process/lernapps-practice-submit/SKILL.md"), /zwei Wochen öffentlich/);
   });
   it("say that the app stores nothing about the learners", () => {
     assert.match(read("skills/process/lernapps-practice-submit/SKILL.md"), /speichert nichts über die Lernenden/);

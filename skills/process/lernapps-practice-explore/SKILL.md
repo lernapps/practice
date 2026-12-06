@@ -1,6 +1,6 @@
 ---
 name: lernapps-practice-explore
-description: Use in Explore of a lernapps practice plan when someone needs a learning app for an occasion - a class test, a cover lesson, finding out where a class stands, missed work - even if they only say "Klassenarbeit", "Vertretung" or "für die Arbeit üben". Ask once what only the creator knows, search the catalog, say what the preview means for privacy, set the scope from the material and stick to it, then move on to Plan without asking.
+description: Use in Explore of a lernapps practice plan when someone needs a learning app for an occasion - a class test, a cover lesson, finding out where a class stands, missed work - even if they only say "Klassenarbeit", "Vertretung" or "für die Arbeit üben". Ask once what only the creator knows, search the catalog, say what stays out of the app, set the scope from the material and stick to it, then move on to Plan without asking.
 license: MIT
 ---
 
@@ -26,8 +26,6 @@ Du ein, was die Fotos schon festlegen. Nach dem Bundesland fragst Du nicht.
 
 Sage in derselben Nachricht, was der Creator vorher wissen muss:
 
-- Beim lokalen Öffnen (Browser-Chat, `/practice/open/`) bleibt die App auf dem Gerät. Öffentlich wird sie erst, wenn
-  die Eltern sie einreichen: zwei Wochen lang, unter einer Adresse mit Nummer, im öffentlichen Issue.
 - Namen, Schule, Klasse, Lehrkraft und die Handschrift des Kindes kommen nicht in die App.
 - Am meisten hilft die App, wenn das Kind vorher selbst sein Material durchsieht. Das ist ein Tipp; Du wartest nicht
   darauf.
