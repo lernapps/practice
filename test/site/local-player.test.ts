@@ -51,6 +51,12 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(top, /Erst prüfen, dann packen/);
       assert.match(top, /einfache Anführungszeichen/);
       assert.match(top, /Nur das Material/);
+      // The single-file kit holds every skill the guide names, so a chat that only got this file can follow the guide
+      const kit = readFileSync(join(agent, "starter-kit.md"), "utf8");
+      const named = [...guide.matchAll(new RegExp(`${escapedPrefix}agent\\/skills\\/([a-zA-Z0-9_./-]+\\.md)`, "g"))].map((m) => m[1]!);
+      for (const rel of named.filter((r) => !r.endsWith("language-tasks.md"))) {
+        assert.ok(kit.includes(`<!-- source: skills/${rel} -->`), `starter-kit.md lacks skills/${rel}, which guide.md names`);
+      }
       assert.doesNotMatch(guide, /Bundesland/, "the scope comes from the material, not from the federal state");
 
       // Every linked agent URL in guide.md must resolve to an emitted file under _site/agent/

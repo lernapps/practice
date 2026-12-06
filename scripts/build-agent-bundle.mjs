@@ -70,13 +70,13 @@ Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine gül
 ## Phase 2: Plan (Didaktisches Konzept – noch kein YAML)
 
 - [ ] Lies [${skillUrl("lernapps-practice-plan/SKILL.md")}](${skillUrl("lernapps-practice-plan/SKILL.md")}) („Erst erklären, dann üben“, Anlass-Tabelle: bei einer Arbeit Selbsteinschätzung vorn) und [${skillUrl("lernapps-explainer-design/SKILL.md")}](${skillUrl("lernapps-explainer-design/SKILL.md")}) mit den Planungsregeln [${skillUrl("lernapps-explainer-design/references/rules.md")}](${skillUrl("lernapps-explainer-design/references/rules.md")}).
-- [ ] Lies [${skillUrl("lernapps-exercise-patterns/SKILL.md")}](${skillUrl("lernapps-exercise-patterns/SKILL.md")}) samt der Fach-Referenz unter \`skills/lernapps-exercise-patterns/references/\` (\`mathematics.md\`, \`biology-geography.md\`, \`chemistry.md\`, \`physics.md\`, \`history.md\`, \`foreign-languages.md\`, \`computer-science.md\`) und [${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}).
+- [ ] Lies [${skillUrl("lernapps-exercise-patterns/SKILL.md")}](${skillUrl("lernapps-exercise-patterns/SKILL.md")}) samt der Fach-Referenz unter \`skills/lernapps-exercise-patterns/references/\` (\`mathematics.md\`, \`biology-geography.md\`, \`chemistry.md\`, \`physics.md\`, \`history.md\`, \`computer-science.md\`; \`foreign-languages.md\` nur im Kit-ZIP) und [${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}).
 - [ ] Halte dein Konzept fest: Kapitel und Seiten, Aufbau je Seite (Ziel/Anschauung → Regel → Beispiel → Übung), Aufgabenmix, typische Schülerfehler fürs Feedback, SVGs, Selbsteinschätzung.
 - [ ] **Checkpoint:** Zeige dem Creator einen kurzen, gegliederten Vorschlag (Annahmen mit \`(Vorschlag)\` markiert, unsichere Fakten zum Prüfen) und warte auf sein „Ja“, bevor du YAML schreibst.
 
 ## Phase 3: Code (\`src/\` schreiben)
 
-- [ ] Lies [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [blocks.md](${skillUrl("lernapps-explainer/references/blocks.md")}), [exercises.md](${skillUrl("lernapps-explainer/references/exercises.md")}), [rules.md](${skillUrl("lernapps-explainer/references/rules.md")}) und [structure.md](${skillUrl("lernapps-explainer/references/structure.md")}) (bei Fremdsprachen auch [language-tasks.md](${skillUrl("lernapps-explainer/references/language-tasks.md")})) sowie [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) mit [question-types.md](${skillUrl("lernapps-content-questions/references/question-types.md")}). Als Muster dient das Format-1-Beispiel: [app.yaml](${BASE}/minimal/src/app.yaml), [chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml).
+- [ ] Lies [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [blocks.md](${skillUrl("lernapps-explainer/references/blocks.md")}), [exercises.md](${skillUrl("lernapps-explainer/references/exercises.md")}), [rules.md](${skillUrl("lernapps-explainer/references/rules.md")}) und [structure.md](${skillUrl("lernapps-explainer/references/structure.md")}) (bei Fremdsprachen auch [language-tasks.md](${skillUrl("lernapps-explainer/references/language-tasks.md")}), nur im Kit-ZIP) sowie [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) mit [question-types.md](${skillUrl("lernapps-content-questions/references/question-types.md")}). Als Muster dient das Format-1-Beispiel: [app.yaml](${BASE}/minimal/src/app.yaml), [chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml).
 - [ ] Schreibe \`src/app.yaml\`, \`src/<kapitel>/chapter.yaml\`, die \`<seite>.yaml\` und \`src/images/<name>.svg\` (Dateinamen nur \`a-z\`, \`0-9\`, \`-\`; SVG mit \`viewBox\`, ohne \`<script>\`, \`on…=\`, \`<foreignObject>\`, externe Links; \`source: eigene Zeichnung\`, \`licence: CC-BY-4.0\`).
 - [ ] Bei geplanter Selbsteinschätzung: [${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}); \`selfAssessment\` in jeder \`chapter.yaml\`, jede Übung höchstens einmal.
 
@@ -268,9 +268,19 @@ const starterSkillFiles = [
   "lernapps-exercise-patterns/references/success.md",
   "lernapps-content-questions/SKILL.md",
   "lernapps-content-questions/references/question-types.md",
+  "lernapps-explainer/SKILL.md",
   "lernapps-explainer/references/structure.md",
   "lernapps-explainer/references/blocks.md",
   "lernapps-explainer/references/exercises.md",
+  "lernapps-explainer/references/rules.md",
+  "lernapps-content-research/SKILL.md",
+  // the subject references of lernapps-exercise-patterns (foreign-languages.md and language-tasks.md: kit ZIP only)
+  "lernapps-exercise-patterns/references/mathematics.md",
+  "lernapps-exercise-patterns/references/biology-geography.md",
+  "lernapps-exercise-patterns/references/chemistry.md",
+  "lernapps-exercise-patterns/references/physics.md",
+  "lernapps-exercise-patterns/references/history.md",
+  "lernapps-exercise-patterns/references/computer-science.md",
   "lernapps-explainer-self-assessment/SKILL.md",
 ];
 
