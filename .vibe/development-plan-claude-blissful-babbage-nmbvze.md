@@ -156,3 +156,6 @@ Das Kennzeichen bedeutet „gilt nur für einen Coding-Agenten mit Shell und Pro
 
 ## KD-17: Plan ohne Skill-Inhalte, Abweichungen benannt
 Die Plan-Vorlage verweist auf die Skills statt deren Regeln zu wiederholen (keine Fragenzahl, keine Form des Vorschlags, kein Wortlaut zum Scope). ablauf.md führt „Bewusste Abweichungen von den Skills“ (Format 2 mit strand none, einfache Anführungszeichen).
+
+## Iteration 11 (veröffentlicht, npx und no-npx)
+- Beide Wege laufen durch. npx: Plan-Vorlage an `lernapps plan` angepasst (keine Phase von Hand, Commit ohne Einreichung); Archetyp-Platzhalter, `tasks:`-Orte, Selbsteinschätzung in Commit: später.

@@ -78,16 +78,18 @@ describe("the plan template", () => {
     assert.deepEqual(values, { archetype: "null", phase: "explore", prePushFailures: "0", failedChecks: "{}" });
     assert.match(front, /plan-front-matter\.v1\.schema\.json/);
   });
-  it("sets the archetype explainer when Explore ends", () => {
-    assert.match(plan, /Set `archetype: explainer` and `phase: plan`/);
+  it("leaves tasks, phase and front matter to `lernapps plan` for a coding agent", () => {
+    assert.match(plan, /\[coding-agent\] Tasks, phase and front matter change only through `npx --no -- lernapps plan`/);
+    assert.doesNotMatch(plan, /Set `(archetype|phase)/, "no task sets the phase by hand");
+    assert.doesNotMatch(plan, /grep '\^phase:'/);
   });
   it("has the four phases and the retrospective, in order", () => {
     const headings = [...plan.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
     assert.deepEqual(headings.filter((h) => ["Explore", "Plan", "Code", "Commit", "Retrospective"].includes(h ?? "")), ["Explore", "Plan", "Code", "Commit", "Retrospective"]);
   });
-  it("waits for the creator at the checkpoints: proposal, pages, submit, address", () => {
+  it("waits for the creator at the checkpoints: proposal, pages", () => {
     const checkpoints = plan.split("\n").filter((line) => line.includes("**Checkpoint:**"));
-    assert.deepEqual(checkpoints.map((line) => /\*\*Checkpoint:\*\* (\w+)/.exec(line)?.[1]), ["proposal", "pages", "submit", "address"]);
+    assert.deepEqual(checkpoints.map((line) => /\*\*Checkpoint:\*\* (\w+)/.exec(line)?.[1]), ["proposal", "pages"]);
   });
   it("installs nothing from GitHub: no skills add, no github:, no download", () => {
     assert.ok(!/skills add|github:lernapps|raw\.githubusercontent|curl/.test(plan));
@@ -109,15 +111,16 @@ describe("the plan template", () => {
     const phases = plan.split(/^## /m);
     const phase = (name: string) => phases.find((p) => p.startsWith(`${name}\n`)) ?? "";
     const flat = plan.replace(/\s+/g, " ");
-    for (const skill of [...PRACTICE, ...TOOLING, ...ARCHETYPE]) assert.ok(flat.includes(`\`${skill}\``), skill);
+    // the plan no longer hands the app over by submission: the skill lernapps-practice-submit stays unused
+    for (const skill of [...PRACTICE.filter((name) => name !== "lernapps-practice-submit"), ...TOOLING, ...ARCHETYPE]) assert.ok(flat.includes(`\`${skill}\``), skill);
     assert.match(phase("Explore"), /Load skill `lernapps-practice-explore`/);
     assert.match(phase("Code"), /Load skill `lernapps-cli`/);
     assert.match(phase("Code"), /app-content/);
-    assert.match(phase("Commit"), /Load skill `lernapps-practice-submit`/);
+    assert.match(phase("Commit"), /ZIP file of `src\/`/);
   });
   it("creates the explainer with the tooling's create and adds the rule of a practice app to the content guide", () => {
     assert.ok(plan.includes("npx --no -- lernapps create --archetype explainer"));
-    assert.ok(plan.includes("Diese App wird über lernapps/practice eingereicht: eine Änderung ist\n      ein neues ZIP im Issue; kein Push, kein Listing."));
+    assert.ok(plan.includes("Diese App wird als ZIP-Datei von `src/` übergeben: eine Änderung ist\n      ein neues ZIP; kein Push, kein Listing."));
     assert.ok(plan.includes("`npm run build` and `npm run check` pass"));
   });
   it("names no day and no deadline", () => {

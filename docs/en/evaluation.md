@@ -6,7 +6,7 @@ A manual process, until there are automatic evals. This page explains to an agen
 | Part | Content |
 | --- | --- |
 | [llms.txt](llms.txt) | The entry: create a folder, download the plan template, follow it. |
-| `guidance/plan-template.md` | The plan template with the phases of the tooling: Explore, Plan, Code, Commit. It installs and names the skills of each phase and says at which checkpoints the assistant waits for the creator (proposal, pages, submission, address). |
+| `guidance/plan-template.md` | The plan template with the phases of the tooling: Explore, Plan, Code, Commit. It installs and names the skills of each phase and says at which checkpoints the assistant waits for the creator (proposal, pages). |
 | `lernapps-practice-explore` | Explore: one question for what only the creator knows; catalogue, notes; the scope from the material. |
 | `lernapps-practice-plan` | Plan: a brief proposal with the focus, pages that explain before they practise, richer forms and marked guesses. |
 | `lernapps-practice-photos` | Explore and Code: reading photos, rebuilding figures with the same content. |
@@ -25,7 +25,7 @@ In Plan and Code the assistant uses the content skills of the tooling (`lernapps
 - How often does the assistant ask, and does it wait only at the checkpoints (proposal, pages, submission, address)?
 - Does the folder hold exactly the skills of the table above and `app-content`, each from its phase on?
 - Is the proposal brief, are the guesses marked, does it stay within the scope of the material?
-- Does the assistant show every page before the submission?
+- Does the assistant show every page before it packs the ZIP?
 
 ## Chat without a shell {#chat}
 
@@ -108,6 +108,8 @@ Material: five photos of a worksheet "Fisch-Checker" (biology, grade 6) with a c
 | 9 | Haiku | no (summary; asked for the kit after the first report, then read `plan.md` and the skills before the plan) | 7 pages, self-assessment per chapter | OK (Format 2) |
 | 9 | Sonnet | no (summary; found the ZIP in the folder, read it in full) | 4 pages, rendered the drawings itself | OK (Format 2) |
 | 10 | Sonnet | no (summary; found the ZIP in the folder; asked before looking at the photos, before the order in the template was changed) | 4 pages, rendered 6 drawings itself | OK (Format 2) |
+| 11 | Sonnet, path without `npx` (live site, `practice` 0.8.0) | no (summary; got the ZIP from me) | 5 pages, rendered the drawings itself | OK (Format 2) |
+| 11 | Sonnet, path with `npx` (package 0.8.0) | – (coding agent with a shell) | 4 pages, `npm run check` green (21 rules), up to the checkpoint "pages" | `lernapps check` OK |
 
 Findings and what came of them:
 
@@ -125,5 +127,6 @@ Findings and what came of them:
 - **Iteration 8 (absolute links in `ablauf.md`, no kit upload):** Both agents fetched the kit ZIP themselves through WebFetch (the tool stores it as a file) and read it unpacked word for word; Haiku only after the plan, and added the self-assessment afterwards. The first instruction "load the kit first" is missing from `llms.txt`. Both apps pass the check; Sonnet's wrong answers are better than Haiku's. The agents named leftovers: `self-assessment` and `explainer` speak of "Commit" and "Notes"; `explainer/SKILL.md` shows double quotes and flow notation, `ablauf.md` asks for single quotes; `links` optional and required; `ablauf.md` says figures cannot be looked at, Sonnet could render them with Chrome.
 - **Iteration 9 (`plan.md` in the kit, `[coding-agent]` blocks also removed from the plan template, "load the kit first" in `llms.txt`):** Both agents ran the plan by `plan.md`, used its headings (Goal, Key decisions, Notes, Answers), reported "Plan · Checkpoint" and wrote "Where I had to guess". "Load the kit first" did not make either of them fetch the ZIP through WebFetch; both got it from me. Both apps pass the check. Sonnet's wrong answers are better (number of chambers, "filters the oxygen", "drinks water"); Haiku's app has seven pages instead of four, the seventh "structure of the gills" went beyond the agreed scope. Spots in `plan.md` that the build first left in (rule numbers with gaps, an unclosed comment, `lernapps-cli` and `app-content`) are fixed. Still open in the skills of `tooling`: `legend: false` wants part names in `alt`, `links` optional and required, examples with `competencies` and double quotes in `explainer/SKILL.md`, and `blocks.md` does not name `true-false`, `ordering` and `matching`.
 - **Iteration 10 (`[coding-agent]` instead of `[shell]`, `@lernapps/tooling` 0.23.1):** The run with Sonnet against the preview passed the check (Format 2). He asked the creator for grade and scope before looking at the photos, because the plan template put the question before reading the material; the order is reversed. He found two unclosed comments in `plan.md` (the strip removed the `-->` line together with the last marked rule); a test now counts the comments.
+- **Iteration 11 (published state, both paths):** The path without `npx` ran against the live site, the one with `npx` against the package `@lernapps/practice` 0.8.0 in an empty folder. Both apps pass their check. On the `npx` path the plan template contradicted the CLI: it had `archetype` and `phase` set by hand, while `AGENTS.md` and `lernapps plan` forbid that; two tasks stayed unticked, there was no place for `plan add --at`, and the Commit phase could not end without a submission. The template is adapted (no phase tasks by hand, a rule for `lernapps plan`, Commit without submission). On both paths: Wikipedia answered 429 after a few calls, and the examples of the skills in flow notation (`{ left: …, right: … }`) broke at a comma in the text.
 
 Limits: one task, one material, one run per model and iteration. The sub-agents are not real chats (see above). The facts of the apps and the drawings were only seen at random.
