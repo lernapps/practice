@@ -46,8 +46,8 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(top, /Erst prüfen, dann packen/);
       assert.match(top, /einfache Anführungszeichen/);
       assert.match(top, /Nur das Material/);
-      // ablauf.md is the index: relative links to every skill and file it names must resolve inside the kit
-      const named = [...ablauf.matchAll(/\(((?:skills|minimal)\/[a-zA-Z0-9_./-]+|validate\.mjs)\)/g)].map((m) => m[1]!);
+      // ablauf.md is the index: absolute links (with the preview prefix) to every skill and file it names must resolve inside the kit
+      const named = [...ablauf.matchAll(new RegExp(`\\(https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/((?:skills|minimal)\\/[a-zA-Z0-9_./-]+|validate\\.mjs)\\)`, "g"))].map((m) => m[1]!);
       assert.ok(named.length >= 12, `expected files named in ablauf.md, got ${named.length}`);
       for (const rel of named) assert.ok(existsSync(join(agent, rel)), `ablauf.md names missing ${rel}`);
       assert.doesNotMatch(ablauf, /Bundesland/, "the scope comes from the material, not from the federal state");

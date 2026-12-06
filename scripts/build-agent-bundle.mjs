@@ -156,8 +156,13 @@ mkdirSync(join(agentDir, "skills"), { recursive: true });
 mkdirSync(join(agentDir, "minimal"), { recursive: true });
 
 // 1. Guide (phase-driven checklist linking the individual skills)
+// The source links relative (skills/…, minimal/…, validate.mjs); the page links absolute, with the preview's prefix, so
+// that a link resolves wherever the assistant read the page. The same path below /agent/ is the path in the kit ZIP.
 const fill = (file) =>
-  readFileSync(join(ROOT, "guidance/agent", file), "utf8").replaceAll("{{BASE}}", BASE).replaceAll("{{OPEN_URL}}", OPEN_URL);
+  readFileSync(join(ROOT, "guidance/agent", file), "utf8")
+    .replace(/\]\(((?:skills|minimal)\/[^)\s]+|validate\.mjs)\)/g, (_, path) => `](${BASE}/${path})`)
+    .replaceAll("{{BASE}}", BASE)
+    .replaceAll("{{OPEN_URL}}", OPEN_URL);
 writeFileSync(join(agentDir, "ablauf.md"), fill("ablauf.md"));
 
 // 2. Self-contained local validator CLI (`node validate.mjs src/ | app.zip`), zero npm/npx dependencies
