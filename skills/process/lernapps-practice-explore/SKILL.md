@@ -26,8 +26,8 @@ Du ein, was die Fotos schon festlegen. Nach dem Bundesland fragst Du nicht.
 
 Sage in derselben Nachricht, was der Creator vorher wissen muss:
 
-- Die App ist zwei Wochen lang öffentlich erreichbar, unter einer Adresse mit Nummer. Das Issue, in dem sie
-  eingereicht wird, ist ebenfalls öffentlich.
+- Beim lokalen Öffnen (Browser-Chat, `/practice/open/`) bleibt die App auf dem Gerät. Öffentlich wird sie erst, wenn
+  die Eltern sie einreichen: zwei Wochen lang, unter einer Adresse mit Nummer, im öffentlichen Issue.
 - Namen, Schule, Klasse, Lehrkraft und die Handschrift des Kindes kommen nicht in die App.
 - Am meisten hilft die App, wenn das Kind vorher selbst sein Material durchsieht. Das ist ein Tipp; Du wartest nicht
   darauf.
