@@ -78,6 +78,10 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 - `explore`-Skill sagte „zwei Wochen öffentlich“ auch im Chat: behoben.
 - `starter-kit.md` ohne `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research`, Fach-Referenzen: behoben, Test ergänzt.
 
+### Iteration 2 (neuer Guide: Regeln und Schritte als Stichpunkte; Haiku und Sonnet, nur Vorschau-Adresse)
+- Sonnet bat in der ersten Antwort um das Kit, las es aber nur in Teilen (Zeilen 1–1044 von 2166; die Explainer-Skills kamen später). Haiku bat wieder nicht um das Kit, obwohl der Guide es verlangte: Die Regel stand in der Mitte der Zusammenfassung, nicht am Anfang. Beide fragten außerdem nach dem Umfang, obwohl er das Material ist.
+- Änderung: Der erste Satz des Guides bittet unbedingt um `starter-kit.md` (ohne Bedingung „wenn du nur eine Zusammenfassung hast“, die ein Agent nicht prüfen kann). Das Kit beginnt mit einem Hinweis, es abschnittsweise zu lesen.
+
 ## Commit
 ### Tasks
 - [ ] *To be added when this phase becomes active*

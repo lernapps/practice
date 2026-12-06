@@ -47,11 +47,13 @@ const skillUrl = (path) => `${BASE}/skills/${path}`;
 
 const GUIDE = `# lernapps practice – Ablauf ohne npx (Browser-Chat)
 
+**ZUERST:** Bitte den Creator in deiner ersten Nachricht, [starter-kit.md](${BASE}/starter-kit.md) herunterzuladen und hochzuladen. Ohne diese Datei fehlen dir Regeln.
+
 ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des Creators. Kein \`npx\`, kein GitHub-Konto. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 
 ## Das Wichtigste (Verstoß = nochmal)
 
-- LESEN: Fasst dein Abruf-Werkzeug Seiten nur zusammen, fehlen dir Felder und Regeln. Dann sofort den Creator bitten, [starter-kit.md](${BASE}/starter-kit.md) hochzuladen (alle Skills in einer Datei; [Kit-ZIP](${BASE}/lernapps-practice-kit.zip) enthält zusätzlich \`validate.mjs\`). Danach nur mit dieser Datei arbeiten.
+- LESEN: Du bekommst diese Seite meist nur zusammengefasst; Felder und Regeln fehlen dann. Darum bittet deine erste Nachricht an den Creator immer um [starter-kit.md](${BASE}/starter-kit.md) (alle Skills in einer Datei; [Kit-ZIP](${BASE}/lernapps-practice-kit.zip) mit \`validate.mjs\`). Danach arbeitest du nur mit dieser Datei.
 - ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. \`node validate.mjs src/\` bis \`OK:\`. Geht das nicht: dem Creator vor dem ersten ZIP sagen und um das Kit bitten.
 - YAML: Text immer in einfache Anführungszeichen (\`'...'\`) oder \`|\`. Unquotiert brechen \`?\` \`:\` \`,\` \`#\`; keine Flow-Schreibweise (\`{}\`, \`[]\`) für Text; LaTeX (\`$\\frac{...}$\`) nie in \`"..."\` (\`\\f\`, \`\\t\` werden Steuerzeichen).
 - JE SEITE: ≥ 4 Übungen, < 75 % Auswahlfragen. \`open-task\` ≤ 1–2, nie statt \`matching\`/\`ordering\`. \`number\` nur, wenn das Rechnen etwas erklärt.
@@ -64,7 +66,7 @@ ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des C
 
 - lies [explore](${skillUrl("lernapps-practice-explore/SKILL.md")}), [photos](${skillUrl("lernapps-practice-photos/SKILL.md")}); bei unsicheren Fakten [research](${skillUrl("lernapps-content-research/SKILL.md")})
 - lies alle Fotos, dann erst die Seitenliste schreiben
-- frage EINMAL, nur: Anlass, Fach, Klassenstufe (1–13), Material. Biete keine Themen an, die das Material festlegt
+- frage EINMAL, nur: Anlass, Fach, Klassenstufe (1–13), Material (plus die Bitte um \`starter-kit.md\`). Frage nicht nach dem Umfang: er ist das Material. Biete keine Themen an, die das Material festlegt
 - Katalog prüfen: \`https://lernapps.net/apps/llms.txt\`; passt eine App → Link nennen
 - Umfang := Material
 
@@ -289,6 +291,8 @@ const starterSkillFiles = [
 ];
 
 const starterMd = [
+  "> Lange Datei (über 2000 Zeilen): Lies sie in Abschnitten, je Phase die der Anleitung. Jeder Abschnitt beginnt mit `<!-- source: skills/<name>/... -->`; suche danach mit grep und lies dort weiter.",
+  "",
   GUIDE.trimEnd(),
   "",
   "---",
