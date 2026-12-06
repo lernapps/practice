@@ -76,11 +76,16 @@ const PAGES = {
     copyErrors: "Fehlermeldung für den Assistenten kopieren",
     hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
     copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
+    closeHints: "Hinweise schließen",
+    backToApps: "Apps",
+    backToAppsAria: "Zurück zur App-Auswahl",
+    menuBtn: "Speichern",
+    menuAria: "Export und Optionen",
     downloadHtml: "Als einzelne HTML-Datei speichern",
-    downloadZip: "ZIP speichern",
-    fullscreen: "Vollbild",
-    closeApp: "Andere App öffnen",
-    sharePrompt: "Hat diese App gut geholfen?",
+    downloadHtmlHint: "Läuft offline auf Handy und Tablet",
+    downloadZip: "Original-ZIP speichern",
+    downloadZipHint: "Zum Weiterbearbeiten im KI-Chat",
+    openNewZip: "Neue ZIP-Datei laden …",
     shareLink: "Für andere auf lernapps.net vorschlagen →",
     savedHeading: "Auf diesem Gerät gespeichert",
     savedEmpty: "Noch keine Übungs-Apps gespeichert. Sobald du ein gültiges ZIP öffnest, bleibt es hier griffbereit.",
@@ -106,11 +111,16 @@ const PAGES = {
     copyErrors: "Copy error report for your assistant",
     hintsIntro: "Your app works already — your assistant can use these points to make the explanations and exercises richer.",
     copyHints: "Copy improvement prompt for your assistant",
+    closeHints: "Close hints",
+    backToApps: "Apps",
+    backToAppsAria: "Back to app picker",
+    menuBtn: "Save",
+    menuAria: "Export and options",
     downloadHtml: "Save as single HTML file",
-    downloadZip: "Save ZIP",
-    fullscreen: "Fullscreen",
-    closeApp: "Open another app",
-    sharePrompt: "Did this app help?",
+    downloadHtmlHint: "Works offline on phone and tablet",
+    downloadZip: "Save original ZIP",
+    downloadZipHint: "For editing in your AI chat",
+    openNewZip: "Open another ZIP file …",
     shareLink: "Suggest it for others on lernapps.net →",
     savedHeading: "Saved on this device",
     savedEmpty: "No practice apps saved yet. As soon as you open a valid ZIP, it stays ready here.",
@@ -167,30 +177,52 @@ for (const [lang, p] of Object.entries(PAGES)) {
       </section>
 
       <section class="player-viewer" data-viewer hidden aria-labelledby="player-viewer-title">
-        <details class="player-hints" data-hints hidden>
-          <summary data-hints-summary></summary>
+        <h2 id="player-viewer-title" class="sr-only" data-viewer-title></h2>
+        <header class="player-bar" data-player-bar>
+          <button type="button" class="player-bar-btn player-bar-back" data-close aria-label="${p.backToAppsAria}">
+            <span aria-hidden="true">←</span> ${p.backToApps}
+          </button>
+          <span class="player-bar-saved" data-bar-saved></span>
+          <div class="player-bar-actions">
+            <button type="button" class="player-bar-btn player-bar-hints" data-hints-toggle hidden aria-expanded="false" aria-controls="player-hints-panel"></button>
+            <button type="button" class="player-bar-btn player-bar-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="player-menu" aria-haspopup="true">
+              ${p.menuBtn} <span aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="player-menu" class="player-menu" data-menu hidden role="region" aria-label="${p.menuAria}">
+          <button type="button" class="player-menu-item player-menu-primary" data-download-html>
+            <strong>${p.downloadHtml}</strong>
+            <span>${p.downloadHtmlHint}</span>
+          </button>
+          <button type="button" class="player-menu-item" data-download-zip>
+            <strong>${p.downloadZip}</strong>
+            <span>${p.downloadZipHint}</span>
+          </button>
+          <button type="button" class="player-menu-item" data-open-new>
+            <strong>${p.openNewZip}</strong>
+          </button>
+          <hr class="player-menu-sep">
+          <a class="player-menu-link" data-share-link href="${p.submitHref}">${p.shareLink}</a>
+          <p class="player-menu-meta" data-viewer-meta></p>
+        </div>
+
+        <section id="player-hints-panel" class="player-hints-panel" data-hints hidden aria-labelledby="player-hints-heading">
+          <div class="player-hints-head">
+            <h3 id="player-hints-heading" data-hints-summary></h3>
+            <button type="button" class="player-hints-close" data-hints-close aria-label="${p.closeHints}">✕</button>
+          </div>
           <p>${p.hintsIntro}</p>
           <ul data-hints-list></ul>
-          <textarea class="player-error-copy" data-hints-copy-text rows="6" readonly aria-label="${p.copyHints}"></textarea>
+          <textarea class="player-error-copy" data-hints-copy-text rows="5" readonly aria-label="${p.copyHints}"></textarea>
           <div class="player-copy-row">
             <button type="button" class="btn-primary" data-copy-hints>${p.copyHints}</button>
             <span data-copy-hints-status role="status" aria-live="polite"></span>
           </div>
-        </details>
-        <div class="player-toolbar">
-          <div class="player-toolbar-info">
-            <h2 id="player-viewer-title" data-viewer-title></h2>
-            <p class="player-toolbar-meta" data-viewer-meta></p>
-          </div>
-          <div class="player-toolbar-actions">
-            <button type="button" class="btn-primary" data-download-html>${p.downloadHtml}</button>
-            <button type="button" data-download-zip>${p.downloadZip}</button>
-            <button type="button" data-fullscreen>${p.fullscreen}</button>
-            <button type="button" data-close>${p.closeApp}</button>
-          </div>
-        </div>
+        </section>
+
         <div class="player-frame-host" data-frame-host></div>
-        <p class="player-share">${p.sharePrompt} <a data-share-link href="${p.submitHref}">${p.shareLink}</a></p>
       </section>
 
       <section class="library-section" aria-labelledby="library-heading">
