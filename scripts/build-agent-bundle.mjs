@@ -140,15 +140,21 @@ function collectFiles(dir, base = dir) {
 }
 
 /** Copies a skill folder (SKILL.md + Markdown references, excluding files not relevant in no-npx mode). */
-function copySkill(sourceDir, targetName, exclude = new Set()) {
+function copySkill(sourceDir, targetName) {
   if (!existsSync(sourceDir)) throw new Error(`missing skill source: ${sourceDir}`);
   const destDir = join(agentDir, "skills", targetName);
   mkdirSync(destDir, { recursive: true });
   for (const file of collectFiles(sourceDir)) {
-    if (!file.name.endsWith(".md") || exclude.has(file.name)) continue;
+    if (!/\.(md|svg)$/.test(file.name)) continue;
     const out = join(destDir, file.name);
     mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, stripShell(file.data.toString("utf8")));
+    if (file.name.endsWith(".svg")) {
+      writeFileSync(out, file.data);
+      continue;
+    }
+    // a file that is shell-only as a whole stays as a stub, so that no link of a skill leads nowhere
+    const text = stripShell(file.data.toString("utf8"));
+    writeFileSync(out, text.trim() === "" ? "Gilt nur mit Shell und Projektordner, auf diesem Weg nicht.\n" : text);
   }
 }
 
@@ -198,17 +204,9 @@ copySkill(join(ROOT, "skills/process/lernapps-practice-explore"), "lernapps-prac
 copySkill(join(ROOT, "skills/process/lernapps-practice-plan"), "lernapps-practice-plan");
 copySkill(join(ROOT, "skills/content/lernapps-practice-photos"), "lernapps-practice-photos");
 copySkill(join(toolingDir, "skills/content/lernapps-content-research"), "lernapps-content-research");
-copySkill(
-  join(toolingDir, "skills/archetypes/lernapps-explainer-design"),
-  "lernapps-explainer-design",
-  new Set(["references/map-rules.md"]),
-);
+copySkill(join(toolingDir, "skills/archetypes/lernapps-explainer-design"), "lernapps-explainer-design");
 copySkill(join(toolingDir, "skills/content/lernapps-exercise-patterns"), "lernapps-exercise-patterns");
-copySkill(
-  join(toolingDir, "skills/archetypes/lernapps-explainer"),
-  "lernapps-explainer",
-  new Set(["references/components.md"]),
-);
+copySkill(join(toolingDir, "skills/archetypes/lernapps-explainer"), "lernapps-explainer");
 copySkill(join(toolingDir, "skills/content/lernapps-content-questions"), "lernapps-content-questions");
 copySkill(join(toolingDir, "skills/archetypes/lernapps-explainer-self-assessment"), "lernapps-explainer-self-assessment");
 

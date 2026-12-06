@@ -70,6 +70,15 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
         assert.doesNotMatch(text, /npx|node_modules|\.agents\/|\.vibe\/|npm run|curl|\[shell\]/, `skills/${file} names something only a shell has`);
       }
 
+      // Every relative link of a kit skill leads to a file of the kit
+      for (const file of readdirSync(skillsDir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".md"))) {
+        const dir = join(skillsDir, file, "..");
+        for (const [, target] of readFileSync(join(skillsDir, file), "utf8").matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
+          if (/^[a-z]+:/.test(target!)) continue;
+          assert.ok(existsSync(join(dir, target!)), `skills/${file} links ${target}, which the kit lacks`);
+        }
+      }
+
       // Key didactic skills must be present verbatim
       for (const skill of [
         "skills/lernapps-practice-explore/SKILL.md",

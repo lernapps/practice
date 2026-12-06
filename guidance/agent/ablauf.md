@@ -57,10 +57,10 @@ ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle 
 
 - schreibe `src/app.yaml`, `src/<kapitel>/chapter.yaml`, `<seite>.yaml`, `src/images/<name>.svg`; Namen nur `a-z` `0-9` `-`
 - SVG: `viewBox`; kein `<script>`, `on…=`, `<foreignObject>`, kein externer Link; `source: eigene Zeichnung`, `licence: CC-BY-4.0`
-- `selfAssessment` geplant: in jede `chapter.yaml`, jede Übung höchstens einmal
 
-## Phase 4: Prüfen, übergeben
+## Phase 4: Commit (prüfen, packen, übergeben)
 
+- `selfAssessment` geplant: jetzt schreiben, wenn die Seiten feststehen; in jede `chapter.yaml`, jede Übung höchstens einmal
 - `node validate.mjs src/` ([Kit](validate.mjs)) → jeden `ERROR` beheben → `HINT`s prüfen → `OK:`
 - mit dem Material abgleichen (UMFANG)
 - Abbildungen kannst du nicht ansehen: bitte den Creator, jede auf `/open/` zu prüfen (Beschriftungen, Zahlen, Marker)
