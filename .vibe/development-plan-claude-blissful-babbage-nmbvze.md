@@ -143,3 +143,7 @@ Was nur mit Shell und Projektordner gilt (npx, lernapps check, node_modules, .ag
 
 ## KD-15: Plan-Vorlage als einziger Ablauf, Phase Commit
 Phase 4 heißt Commit (Selbsteinschätzung dort). Das Kit enthält alle verlinkten Dateien (map-rules.md, story-characters.svg, components.md als Einzeiler). guidance/plan-template.md trägt jetzt `[shell]` bei allem, was nur mit Shell gilt; der Build schreibt daraus `plan.md` (ohne [shell], ohne Front matter). ablauf.md verweist für Explore/Plan/Code auf plan.md und behält nur Commit (prüfen, packen). llms.txt: erst das Kit-ZIP laden. Bundesland aus der Vorlage entfernt.
+
+## Iteration 9 (plan.md im Kit)
+- Beide führten den Plan nach plan.md; beide Apps OK (Format 2). Haiku 7 Seiten (eine über den Umfang), Sonnet 4.
+- plan.md-Reste behoben. npx-Weg: erst nach Merge und Release manuell prüfen (Entscheidung des Maintainers).
