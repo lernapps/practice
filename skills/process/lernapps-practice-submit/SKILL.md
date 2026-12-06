@@ -56,8 +56,8 @@ Erkläre ohne Fachwörter:
 1. Die Eltern brauchen ein kostenloses GitHub-Konto (https://github.com/signup), nur mit E-Mail-Adresse. Kinder unter
    13 dürfen keins haben, deshalb legen es die Eltern an.
 2. Gib den Link zum Formular:
-   `https://github.com/lernapps/practice/issues/new?template=submit.yml&subject=<Fach>&grade=<Zahl>&federalState=<Name>`
-   (Leerzeichen und Umlaute URL-kodiert).
+   `https://github.com/lernapps/practice/issues/new?template=submit.yml&subject=<Fach>&grade=<Zahl>`
+   (Leerzeichen und Umlaute URL-kodiert). Das Bundesland wählen die Eltern im Formular.
 3. Die ZIP-Datei in das Feld „ZIP-Datei“ ziehen, warten, bis ein Link erscheint, die drei Erklärungen anhaken (selbst
    erstellt, keine persönlichen Daten, zwei Wochen veröffentlichen), absenden.
 4. Veröffentlicht wird unter CC BY 4.0, die Eltern sind Urheber. Das bestätigen sie im Formular.

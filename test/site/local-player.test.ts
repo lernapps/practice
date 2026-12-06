@@ -45,6 +45,14 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(guide, /## Phase 3: Code/);
       assert.match(guide, /## Phase 4:/);
 
+      // What a chat session without a shell got wrong, in the first screen of the guide (see docs/evaluation.md)
+      const top = guide.slice(0, guide.indexOf("## Phase 1"));
+      assert.match(top, /starter-kit\.md/, "ask for the kit when the fetch tool only summarises");
+      assert.match(top, /Erst prüfen, dann packen/);
+      assert.match(top, /einfache Anführungszeichen/);
+      assert.match(top, /Nur das Material/);
+      assert.doesNotMatch(guide, /Bundesland/, "the scope comes from the material, not from the federal state");
+
       // Every linked agent URL in guide.md must resolve to an emitted file under _site/agent/
       const links = [
         ...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),

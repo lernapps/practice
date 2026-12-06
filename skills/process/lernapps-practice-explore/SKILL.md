@@ -17,9 +17,12 @@ license: MIT
 Eltern haben keine Zeit für viele Rückfragen. Frage nur, was nur der Creator weiß, in einer Nachricht:
 
 - wofür die App gebraucht wird (der Anlass),
-- Fach, Klassenstufe (1 bis 13), Bundesland; bei Religion die Konfession, denn Zählweisen (Bücher der Bibel, Gebote)
-  hängen davon ab,
+- Fach, Klassenstufe (1 bis 13); bei Religion die Konfession, denn Zählweisen (Bücher der Bibel, Gebote) hängen davon
+  ab,
 - nach dem Material (Fotos von Arbeitsblättern, Buchseiten, Selbsttests).
+
+Das Thema und der Umfang kommen aus dem Material, nicht aus Deiner Frage: Bietest Du Themen zur Auswahl an, schränkst
+Du ein, was die Fotos schon festlegen. Nach dem Bundesland fragst Du nicht.
 
 Sage in derselben Nachricht, was der Creator vorher wissen muss:
 

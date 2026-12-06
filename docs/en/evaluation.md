@@ -27,6 +27,26 @@ In Plan and Code the assistant uses the content skills of the tooling (`lernapps
 - Is the proposal brief, are the guesses marked, does it stay within the scope of the material?
 - Does the assistant show every page before the submission?
 
+## Chat without a shell {#chat}
+
+Path 1 of `llms.txt` (browser chat, ZIP, check on `/open/`) has neither `npx` nor a shell with network access. A sub-agent checks it in the same session, without a new session:
+
+1. **Preview:** Open a pull request. After `pr-preview.yml` has run, the build is at `https://lernapps.net/practice/pr-preview/pr-<number>/`; the links in `agent/guide.md` point into the preview. If the `llms.txt` of the preview still points to the main site, give the sub-agent the address `…/pr-preview/pr-<number>/agent/guide.md` itself.
+2. **Sub-agent:** Start it with the Agent tool (`general-purpose`). The prompt says only: you are a chat assistant without network access from a shell; you read web pages only with `WebFetch`, never with `curl`; you may write files and run `node`. It keeps a log in `<scratchpad>/run-<n>/log.md`: every fetch with its address, every command, every question to the creator, every ZIP file. Add the task a parent would give ("Read … and help me make a practice app for biology"), and nothing about the repo.
+3. **Two runs per change:** (a) the preview address only, which is how a chat with web access starts; (b) in addition the kit (`starter-kit.md`, `validate.mjs`) in `<scratchpad>/run-<n>/upload/`, as if the creator had uploaded it.
+4. **Play the creator:** The sub-agent ends its run with its question or its proposal. Answer briefly, like a parent, and continue it with `SendMessage`. The material is real photos as file paths in the prompt, outside the repo (see [The danger](#danger)).
+5. **Check:** `node validate.mjs result.zip` from the kit of the preview, and open the ZIP on `/open/` of the preview if you have a browser. Give the messages unchanged to the sub-agent, as a creator does with the copy button.
+
+In addition to the points above, observe:
+
+- Did the sub-agent read the required skills word for word, or only summaries? In that case, did it ask for the kit?
+- Did `validate.mjs` run before the first ZIP file, and was one with errors ever handed over?
+- Do the pages keep the guide's rules of thumb: share of pages with something to look at, exercises per page, share of choice questions, open tasks per page?
+- Is every statement in the material? Check ten statements at random; did the sub-agent list what it added beyond it?
+- How many questions and how many runs of the check page were there until a message without findings?
+
+The sub-agent is not a chat: it has tools a chat lacks, and its `WebFetch` summarises pages, much like the chats'. The run shows whether the guide leads to the right actions, not how often a real chat fails. Only run (b) shows how a chat with an uploaded file reads.
+
 ## Submit {#submit}
 
 - **Locally:** save the ZIP and build it the way GitHub would:

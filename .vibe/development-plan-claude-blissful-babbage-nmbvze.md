@@ -61,10 +61,10 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 
 ## Code
 ### Tasks
-- [ ] `GUIDE` überarbeiten, Tests anpassen, Länge messen
-- [ ] `docs/llms.txt`, explore- und plan-Skill anpassen
-- [ ] `npm test`, `npm run build`, `npm run check`
-- [ ] `docs/evaluation.md` und `docs/en/evaluation.md` ergänzen (Abschnitt ohne Ergebnisse)
+- [x] `GUIDE` überarbeiten, Tests anpassen, Länge messen: guide.md 10.250 → 7.957 Zeichen; guide + explore + plan + photos 23.566 → 21.856 (−7 %); der Test zählt jetzt Kernsätze des Kopfes, die Link-Zahl (≥ 12) bleibt erfüllt (23)
+- [x] `docs/llms.txt`, explore- und plan-Skill anpassen
+- [x] `npm test`, `npm run build`, `npm run check`
+- [x] `docs/evaluation.md` und `docs/en/evaluation.md` ergänzen (Abschnitt ohne Ergebnisse)
 - [ ] Commit, Push, PR, Vorschau abwarten
 - [ ] Eval-Läufe (a) und (b) mit Unteragent, Ergebnisse eintragen, Befunde zuordnen
 - [ ] Issue für G (tooling)

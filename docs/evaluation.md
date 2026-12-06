@@ -27,6 +27,26 @@ In Plan und Code nutzt der Assistent die Inhalts-Skills des Tooling (`lernapps-e
 - Ist der Vorschlag kurz, sind die Vermutungen markiert, bleibt er beim Umfang des Materials?
 - Zeigt der Assistent vor dem Einreichen jede Seite?
 
+## Chat ohne Shell {#chat}
+
+Weg 1 der `llms.txt` (Browser-Chat, ZIP, Prüfung auf `/open/`) hat weder `npx` noch eine Shell mit Netz. Ihn prüft ein Unteragent in derselben Sitzung, ohne neue Sitzung:
+
+1. **Vorschau:** Öffne einen Pull Request. Nach dem Lauf von `pr-preview.yml` liegt der Bau unter `https://lernapps.net/practice/pr-preview/pr-<Nummer>/`; die Links in `agent/guide.md` zeigen dort in die Vorschau. Zeigt die `llms.txt` der Vorschau noch auf die Hauptseite, gib dem Unteragenten die Adresse `…/pr-preview/pr-<Nummer>/agent/guide.md` selbst.
+2. **Unteragent:** Starte ihn mit dem Agent-Tool (`general-purpose`). Der Prompt sagt nur: Du bist ein Chat-Assistent ohne Shell-Zugang zum Netz; Webseiten liest Du nur mit `WebFetch`, nie mit `curl`; Du darfst Dateien schreiben und `node` ausführen. Er führt ein Protokoll in `<Scratchpad>/lauf-<n>/protokoll.md`: jeder Abruf mit Adresse, jeder Befehl, jede Frage an den Creator, jede ZIP-Datei. Dazu der Auftrag, den ein Elternteil gäbe („Lies … und hilf mir, eine App zum Üben für Bio zu machen“), und nichts über das Repo.
+3. **Zwei Läufe je Änderung:** (a) nur die Vorschau-Adresse, so beginnt ein Chat mit Webzugriff; (b) zusätzlich das Kit (`starter-kit.md`, `validate.mjs`) unter `<Scratchpad>/lauf-<n>/upload/`, als hätte der Creator es hochgeladen.
+4. **Den Creator spielen:** Der Unteragent beendet seinen Lauf mit der Frage oder dem Vorschlag. Antworte knapp wie ein Elternteil und setze ihn mit `SendMessage` fort. Das Material sind echte Fotos als Dateipfade im Prompt, außerhalb des Repos (siehe [Die Gefahr](#danger)).
+5. **Prüfen:** `node validate.mjs ergebnis.zip` aus dem Kit der Vorschau, und öffne das ZIP auf `/open/` der Vorschau, wenn Du einen Browser hast. Gib die Meldungen unverändert dem Unteragenten, wie es ein Creator mit dem Kopier-Knopf tut.
+
+Beobachte zusätzlich zu den Punkten oben:
+
+- Hat der Unteragent die Pflicht-Skills im Wortlaut gelesen, oder nur Zusammenfassungen? Bat er in diesem Fall um das Kit?
+- Lief `validate.mjs` vor der ersten ZIP-Datei, und wurde je eine mit Fehlern übergeben?
+- Halten die Seiten die Richtwerte des Guides: Anteil der Seiten mit etwas zum Anschauen, Übungen je Seite, Anteil der Auswahlfragen, offene Aufgaben je Seite?
+- Steht jede Aussage im Material? Prüfe zehn Aussagen stichprobenartig; hat der Unteragent aufgelistet, was er darüber hinaus ergänzt hat?
+- Wie viele Rückfragen und wie viele Läufe der Prüfseite gab es bis zur Meldung ohne Befund?
+
+Der Unteragent ist kein Chat: Er hat Werkzeuge, die ein Chat nicht hat, und sein `WebFetch` fasst Seiten zusammen, ähnlich wie das der Chats. Der Lauf zeigt, ob die Anleitung zum richtigen Handeln führt, nicht, wie oft ein echter Chat scheitert. Wie ein Chat mit hochgeladener Datei liest, zeigt nur Lauf (b).
+
 ## Einreichen {#submit}
 
 - **Lokal:** Speichere das ZIP und baue es so, wie GitHub es täte:
