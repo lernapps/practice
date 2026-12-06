@@ -1,11 +1,10 @@
 // Generates the static no-npx agent bundle under `_site/agent/` from the installed @lernapps/tooling,
 // @lernapps/app-templates and this repository's own skills and minimal fixture (single source of truth, no duplication):
-//   - _site/agent/guide.md                    the start page: ask the creator for starter-kit.md (a fetch tool summarises longer pages)
-//   - _site/agent/ablauf.md                   the whole phase-driven procedure linking every skill (also the head of starter-kit.md)
+//   - _site/agent/guide.md                    the start page: approach, link to the kit, how to use it, invent nothing
+//   - _site/agent/ablauf.md                   the one procedure: rules, a table of files per phase (relative links), the phases
 //   - _site/agent/validate.mjs                self-contained local validator CLI (node validate.mjs src/ | app.zip)
 //   - _site/agent/skills/<name>/...           verbatim skills & references from practice + @lernapps/tooling
 //   - _site/agent/minimal/src/...             working minimal explainer example
-//   - _site/agent/starter-kit.md              single combined Markdown file assembled verbatim for single-file upload chats
 //   - _site/agent/lernapps-practice-kit.zip   downloadable ZIP with guide, validate.mjs, skills and minimal example
 //
 //   node scripts/build-agent-bundle.mjs _site
@@ -49,7 +48,7 @@ const BOOT = `# lernapps practice – Start (Browser-Chat ohne npx)
 
 Ansatz: Material des Creators lesen → Seitenliste vorschlagen → auf „Ja“ warten → \`src/\` (YAML + SVG) schreiben → mit \`validate.mjs\` prüfen → ZIP übergeben.
 
-1. Hole das Kit: [lernapps-practice-kit.zip](${BASE}/lernapps-practice-kit.zip) (\`ablauf.md\`, alle Skills, \`validate.mjs\`). Kannst du keine Dateien laden und entpacken, bitte den Creator, das Kit hochzuladen, oder [starter-kit.md](${BASE}/starter-kit.md) (dieselben Inhalte in einer Datei).
+1. Hole das Kit: [lernapps-practice-kit.zip](${BASE}/lernapps-practice-kit.zip) (\`ablauf.md\`, alle Skills, \`validate.mjs\`). Kannst du keine Dateien laden und entpacken, bitte den Creator, es hochzuladen, oder rufe [ablauf.md](${BASE}/ablauf.md) ab und die dort verlinkten Dateien einzeln.
 2. Lies im Kit \`ablauf.md\` ganz und folge ihm Schritt für Schritt. Lies jede Datei, die es nennt, ganz, bevor du die Phase beginnst.
 3. Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Datei laden oder lesen, \`validate.mjs\` ausführen), sage genau was und frage den Creator.
 
@@ -75,9 +74,28 @@ ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des C
 - FORMAT 1: \`src/app.yaml\` ohne \`format: 2\`, \`strand\`, \`competencies\`. Kein \`vue-component\`, \`src/components/\`, \`.js\`, \`.html\`, \`.json\`, keine versteckten Dateien. Statt \`vue-component\`: \`labelled-figure\`, \`matching\` mit \`distractors\`, \`ordering\`, \`timeline\`, \`open-task\`. Widerspruch zwischen Skills → \`lernapps-practice-plan\` gewinnt.
 - PRIVAT: Keine Namen, Schule, Klasse, Lehrkraft, Handschrift, keine Fotos in \`src/\`. Unter **${OPEN_URL}** bleibt die App auf dem Gerät des Creators.
 
+## Dateien (lies in dieser Reihenfolge, jede ganz, bevor du die Phase beginnst)
+
+| Phase | Datei | Nutzen |
+| --- | --- | --- |
+| 1 Explore | [explore](skills/lernapps-practice-explore/SKILL.md) | was du den Creator fragst und was nicht |
+| 1 | [photos](skills/lernapps-practice-photos/SKILL.md) | Fotos lesen, Seitenliste, Datenschutz |
+| 1 | [aufgabentypen](skills/lernapps-practice-photos/references/aufgabentypen.md) | Aufgabenarten im Material erkennen |
+| 1 | [research](skills/lernapps-content-research/SKILL.md) | nur bei unsicheren Fakten |
+| 2 Plan | [plan](skills/lernapps-practice-plan/SKILL.md) | Vorschlag an den Creator, Aufgabenmix |
+| 2 | [design](skills/lernapps-explainer-design/SKILL.md), [design-Regeln](skills/lernapps-explainer-design/references/rules.md) | Aufbau jeder Seite |
+| 2 | [exercise-patterns](skills/lernapps-exercise-patterns/SKILL.md), [Seitenaufbau](skills/lernapps-exercise-patterns/references/page-structures.md), [Abbildungen](skills/lernapps-exercise-patterns/references/figures.md), [Erfolg](skills/lernapps-exercise-patterns/references/success.md) | Übungsmuster |
+| 2 | Fach-Referenz in \`skills/lernapps-exercise-patterns/references/\`: \`mathematics\`, \`biology-geography\`, \`chemistry\`, \`physics\`, \`history\`, \`computer-science\`, \`foreign-languages\` | nur das Fach des Materials |
+| 3 Code | [explainer](skills/lernapps-explainer/SKILL.md), [structure](skills/lernapps-explainer/references/structure.md) | Dateien und Felder von \`src/\` |
+| 3 | [blocks](skills/lernapps-explainer/references/blocks.md), [exercises](skills/lernapps-explainer/references/exercises.md), [rules](skills/lernapps-explainer/references/rules.md) | Bausteine, Aufgabentypen, Prüfregeln |
+| 3 | [content-questions](skills/lernapps-content-questions/SKILL.md), [question-types](skills/lernapps-content-questions/references/question-types.md) | Fragen und Falschantworten |
+| 3 | [language-tasks](skills/lernapps-explainer/references/language-tasks.md) | nur Fremdsprachen |
+| 3 | [self-assessment](skills/lernapps-explainer-self-assessment/SKILL.md) | nur wenn \`selfAssessment\` geplant |
+| 3 | [app.yaml](minimal/src/app.yaml), [chapter.yaml](minimal/src/kapitel/chapter.yaml), [seite.yaml](minimal/src/kapitel/seite.yaml) | Muster |
+| 4 Prüfen | [validate.mjs](validate.mjs) | \`node validate.mjs src/\` |
+
 ## Phase 1: Explore (kein YAML)
 
-- lies [explore](skills/lernapps-practice-explore/SKILL.md), [photos](skills/lernapps-practice-photos/SKILL.md); bei unsicheren Fakten [research](skills/lernapps-content-research/SKILL.md)
 - lies alle Fotos, dann erst die Seitenliste schreiben
 - frage EINMAL, nur was die Fotos nicht sagen (Anlass, Fach, Klassenstufe 1–13 stehen oft darauf) und was nur der Creator weiß. Frage nicht nach dem Umfang: er ist das Material. Biete keine Themen an, die das Material festlegt
 - Katalog prüfen: \`https://lernapps.net/apps/llms.txt\`; passt eine App → Link nennen
@@ -85,17 +103,14 @@ ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des C
 
 ## Phase 2: Plan (kein YAML)
 
-- lies [plan](skills/lernapps-practice-plan/SKILL.md), [design](skills/lernapps-explainer-design/SKILL.md), [design-Regeln](skills/lernapps-explainer-design/references/rules.md), [exercise-patterns](skills/lernapps-exercise-patterns/SKILL.md) + Fach-Referenz in \`skills/lernapps-exercise-patterns/references/\` (\`mathematics\`, \`biology-geography\`, \`chemistry\`, \`physics\`, \`history\`, \`computer-science\`; \`foreign-languages\` nur im Kit-ZIP), [aufgabentypen](skills/lernapps-practice-photos/references/aufgabentypen.md)
 - je Seite: Ziel → Anschauung → Regel → Beispiel → Übung; Aufgabenmix; typische Schülerfehler fürs Feedback; SVGs
 - zeige einen kurzen, gegliederten Vorschlag (Annahmen \`(Vorschlag)\`, unsichere Fakten) ; nenne, welche Themen des Materials ohne Erklärung bewusst fehlen → **warte auf „Ja“**
 
 ## Phase 3: Code
 
-- lies [explainer](skills/lernapps-explainer/SKILL.md), [blocks](skills/lernapps-explainer/references/blocks.md), [exercises](skills/lernapps-explainer/references/exercises.md), [rules](skills/lernapps-explainer/references/rules.md), [structure](skills/lernapps-explainer/references/structure.md) (Fremdsprachen auch [language-tasks](skills/lernapps-explainer/references/language-tasks.md), nur im Kit-ZIP), [content-questions](skills/lernapps-content-questions/SKILL.md), [question-types](skills/lernapps-content-questions/references/question-types.md)
-- Muster: [app.yaml](minimal/src/app.yaml), [chapter.yaml](minimal/src/kapitel/chapter.yaml), [seite.yaml](minimal/src/kapitel/seite.yaml)
 - schreibe \`src/app.yaml\`, \`src/<kapitel>/chapter.yaml\`, \`<seite>.yaml\`, \`src/images/<name>.svg\`; Namen nur \`a-z\` \`0-9\` \`-\`
 - SVG: \`viewBox\`; kein \`<script>\`, \`on…=\`, \`<foreignObject>\`, kein externer Link; \`source: eigene Zeichnung\`, \`licence: CC-BY-4.0\`
-- \`selfAssessment\` geplant → [self-assessment](skills/lernapps-explainer-self-assessment/SKILL.md); in jede \`chapter.yaml\`, jede Übung höchstens einmal
+- \`selfAssessment\` geplant: in jede \`chapter.yaml\`, jede Übung höchstens einmal
 
 ## Phase 4: Prüfen, übergeben
 
@@ -270,66 +285,9 @@ copySkill(join(toolingDir, "skills/archetypes/lernapps-explainer-self-assessment
 const minimalSrc = join(ROOT, "test/fixtures/minimal/src");
 cpSync(minimalSrc, join(agentDir, "minimal/src"), { recursive: true });
 
-// 5. Combined single-file starter-kit.md (verbatim assembly for single-file upload chats without web access)
-const minimalFiles = collectFiles(join(agentDir, "minimal/src"), join(agentDir, "minimal"));
-const minimalSection = minimalFiles
-  .map((f) => `### \`${f.name}\`\n\n\`\`\`yaml\n${f.data.toString("utf8").trimEnd()}\n\`\`\``)
-  .join("\n\n");
-
-const starterSkillFiles = [
-  "lernapps-practice-explore/SKILL.md",
-  "lernapps-practice-plan/SKILL.md",
-  "lernapps-practice-photos/SKILL.md",
-  "lernapps-practice-photos/references/aufgabentypen.md",
-  "lernapps-explainer-design/SKILL.md",
-  "lernapps-explainer-design/references/rules.md",
-  "lernapps-exercise-patterns/SKILL.md",
-  "lernapps-exercise-patterns/references/page-structures.md",
-  "lernapps-exercise-patterns/references/figures.md",
-  "lernapps-exercise-patterns/references/success.md",
-  "lernapps-content-questions/SKILL.md",
-  "lernapps-content-questions/references/question-types.md",
-  "lernapps-explainer/SKILL.md",
-  "lernapps-explainer/references/structure.md",
-  "lernapps-explainer/references/blocks.md",
-  "lernapps-explainer/references/exercises.md",
-  "lernapps-explainer/references/rules.md",
-  "lernapps-content-research/SKILL.md",
-  // the subject references of lernapps-exercise-patterns (foreign-languages.md and language-tasks.md: kit ZIP only)
-  "lernapps-exercise-patterns/references/mathematics.md",
-  "lernapps-exercise-patterns/references/biology-geography.md",
-  "lernapps-exercise-patterns/references/chemistry.md",
-  "lernapps-exercise-patterns/references/physics.md",
-  "lernapps-exercise-patterns/references/history.md",
-  "lernapps-exercise-patterns/references/computer-science.md",
-  "lernapps-explainer-self-assessment/SKILL.md",
-];
-
-const starterMd = [
-  "> Lange Datei (über 2000 Zeilen): Lies sie in Abschnitten, je Phase die der Anleitung. Jeder Abschnitt beginnt mit `<!-- source: skills/<name>/... -->`; suche danach mit grep und lies dort weiter.",
-  "",
-  GUIDE.trimEnd(),
-  "",
-  "---",
-  "",
-  "## Minimal-Beispiel (`src/`)",
-  "",
-  minimalSection,
-  ...starterSkillFiles.flatMap((rel) => [
-    "",
-    "---",
-    "",
-    `<!-- source: skills/${rel} -->`,
-    "",
-    readFileSync(join(agentDir, "skills", rel), "utf8").trimEnd(),
-  ]),
-  "",
-].join("\n");
-writeFileSync(join(agentDir, "starter-kit.md"), starterMd);
-
-// 6. Downloadable starter kit ZIP (guide + validate.mjs + all skills + minimal example)
+// 5. Downloadable starter kit ZIP (guide + validate.mjs + all skills + minimal example)
 const kitEntries = collectFiles(agentDir)
-  .filter((f) => f.name !== "starter-kit.md" && f.name !== "lernapps-practice-kit.zip")
+  .filter((f) => f.name !== "lernapps-practice-kit.zip")
   .map((f) => ({ name: `lernapps-practice-kit/${f.name}`, data: f.data }));
 const kitZip = buildZip(kitEntries);
 writeFileSync(join(agentDir, "lernapps-practice-kit.zip"), kitZip);

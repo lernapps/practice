@@ -18,14 +18,13 @@ function makeTempDir(prefix: string): string {
 }
 
 describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
-  it("generates phase checklist guide, standalone validate.mjs, verbatim skills, minimal example, starter-kit.md and kit ZIP without raw JSON schemas", () => {
+  it("generates phase checklist guide, standalone validate.mjs, verbatim skills, minimal example and kit ZIP without raw JSON schemas", () => {
     const out = makeTempDir("practice-agent");
     try {
       execFileSync(process.execPath, [join(root, "scripts/build-agent-bundle.mjs"), out], { stdio: "pipe" });
       const agent = join(out, "agent");
       assert.ok(existsSync(join(agent, "guide.md")));
-      assert.ok(existsSync(join(agent, "starter-kit.md")));
-      assert.ok(existsSync(join(agent, "validate.mjs")));
+            assert.ok(existsSync(join(agent, "validate.mjs")));
       assert.ok(existsSync(join(agent, "minimal/src/app.yaml")));
       assert.ok(existsSync(join(agent, "lernapps-practice-kit.zip")));
 
@@ -41,7 +40,6 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(readFileSync(join(agent, "ablauf.md"), "utf8"), /validate\.mjs/);
       assert.doesNotMatch(guide, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
       // guide.md is the start page (a fetch tool summarises longer pages); ablauf.md is the whole procedure
-      assert.match(guide, /starter-kit\.md/);
       assert.match(guide, /ablauf\.md/);
       assert.ok(guide.length < 1500, `guide.md should stay short, ${guide.length} characters`);
       const ablauf = readFileSync(join(agent, "ablauf.md"), "utf8");
@@ -55,16 +53,10 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(top, /Erst prüfen, dann packen/);
       assert.match(top, /einfache Anführungszeichen/);
       assert.match(top, /Nur das Material/);
-      // The single-file kit holds every skill ablauf.md names (relative links: the procedure lives once, in the kit)
-      const kit = readFileSync(join(agent, "starter-kit.md"), "utf8");
-      const named = [...ablauf.matchAll(/\(skills\/([a-zA-Z0-9_./-]+\.md)\)/g)].map((m) => m[1]!);
-      assert.ok(named.length >= 12, `expected skills named in ablauf.md, got ${named.length}`);
-      for (const rel of named) {
-        assert.ok(existsSync(join(agent, "skills", rel)), `ablauf.md names missing skills/${rel}`);
-        if (!rel.endsWith("language-tasks.md")) {
-          assert.ok(kit.includes(`<!-- source: skills/${rel} -->`), `starter-kit.md lacks skills/${rel}, which ablauf.md names`);
-        }
-      }
+      // ablauf.md is the index: relative links to every skill and file it names must resolve inside the kit
+      const named = [...ablauf.matchAll(/\(((?:skills|minimal)\/[a-zA-Z0-9_./-]+|validate\.mjs)\)/g)].map((m) => m[1]!);
+      assert.ok(named.length >= 12, `expected files named in ablauf.md, got ${named.length}`);
+      for (const rel of named) assert.ok(existsSync(join(agent, rel)), `ablauf.md names missing ${rel}`);
       assert.doesNotMatch(ablauf, /Bundesland/, "the scope comes from the material, not from the federal state");
 
       // guide.md links the kit; it carries no procedure of its own

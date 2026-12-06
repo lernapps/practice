@@ -110,3 +110,6 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 
 ## KD-10: eine Quelle statt zwei Wege
 Die Teil-Dateien (teil/) wurden zurückgenommen: gleiche Inhalte nicht auf zwei Arten instruieren. guide.md = Ansatz + Link auf das Kit + Umgang + nichts erfinden/nachfragen. Der Ablauf steht einmal als ablauf.md im Kit, Links relativ (skills/...). Die Skills sind einzeln ≤ 11 kB und werden nacheinander gelesen. Nicht geprüft: ob die Agenten das Kit selbst laden können (ohne Shell-Netz nein, dann fragen sie).
+
+## KD-11: starter-kit.md entfällt
+ablauf.md ist der einzige Index: Regeln, Tabelle Phase/Datei/Nutzen mit relativen Links, Phasen. Das Kit-ZIP behält die Struktur; keine zusammengesetzte Einzeldatei mehr. Ohne Dateiladen ruft der Agent ablauf.md und die Links einzeln ab oder bittet um das ZIP. Offen: ob Chats ein hochgeladenes ZIP öffnen können.
