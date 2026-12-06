@@ -15,11 +15,12 @@ Die Anleitung für Browser-Chats ohne `npx` (Weg 1: `docs/llms.txt`, `GUIDE` in 
 - KD-6: Umsetzung je Datei (Netto ≤ 0 Zeichen):
   - `GUIDE` in `scripts/build-agent-bundle.mjs`: neuer Kopf „Das Wichtigste“ (A, B, C, D, E in je 1 bis 2 Zeilen) ersetzt die Aufzählung „Unterschiede zum npx-Weg“ (die LaTeX-Falle geht in die YAML-Regel C auf) und den Punkt „Ohne Node-Sandbox“ in Phase 4 (wiederholt `rules.md`). Phase 2: die drei Leseaufträge zu `exercise-patterns` werden einer (Hauptseite plus Fach-Referenz). Pflichtlinks bleiben mindestens 8; der Test `local-player.test.ts` (≥ 12) wird auf ≥ 8 angepasst.
   - `docs/llms.txt`: Weg 1 Schritt 1: Kit (`starter-kit.md`, ZIP) ist der Normalweg, wenn nur ein Abruf-Werkzeug da ist; höchstens 25 Zeilen, Pflichtstrings des Tests bleiben.
-  - `lernapps-practice-explore`: H (Fotos legen das Thema fest, keine Auswahl von Themen anbieten; Bundesland immer nennen lassen). Kürzung im Abschnitt „Der Creator hat wenig Zeit“.
+  - `lernapps-practice-explore`: H (Fotos legen das Thema fest, keine Auswahl von Themen anbieten; das Bundesland entfällt, siehe KD-8). Kürzung im Abschnitt „Der Creator hat wenig Zeit“.
   - `lernapps-practice-plan`: F (Schwierigkeit: Distraktoren aus Fehlvorstellungen des Materials, Anwendungsfälle statt Rechnen ohne Lerneffekt, offene Aufgaben sparsam: höchstens 1 bis 2 je Seite) im Abschnitt „Reichere Formen“; Streichung von „Ideen zum Weiterdenken“ und der doppelten Blockliste, soweit `exercises.md` sie schon enthält.
   - `lernapps-practice-photos`, `lernapps-practice-submit`: nur anfassen, wenn Platz frei wird; keine Pflicht.
   - G (Meldung „is not allowed here“ bei Kommas in Optionen): kein Teil dieses PR; Issue an lernapps/tooling oder app-templates mit dem Testbeispiel aus dem Export (ohne Material).
   - `docs/evaluation.md` und `docs/en/evaluation.md`: neuer Abschnitt „Weg ohne npx (Chat)“ mit dem Ablauf aus KD-5, den Beobachtungen aus diesem Export (Wie viele Seiten wurden gelesen? Lief die Prüfung vor dem ersten ZIP? Wie viele Rückläufe von `/open/`?) und der Einschränkung, dass der Unteragent kein echtes Chat-Werkzeug ist.
+- KD-8: Das Bundesland wird nicht mehr erfragt; der Umfang kommt allein aus dem Material (Nutzer, 06.12.2026). Der Chat-Agent stellt nur noch Anlass, Fach, Klassenstufe und Material. Gestrichen in `GUIDE` und `lernapps-practice-explore`, das spart Zeichen. Nicht berührt: das Pflichtfeld `federalState` im Formular der Einreichung (`.github/ISSUE_TEMPLATE/submit.yml`, Tests, Link in `lernapps-practice-submit`). Der Creator wählt es dort selbst, falls er einreicht. Ob das Feld entfallen soll, ist eine eigene Frage und nicht Teil dieses PR.
 - KD-7: Test der Änderungen: `npm test`, `npm run build`, `npm run check` grün; Länge nach dem Bau gemessen und mit dem Ist-Stand verglichen; danach PR, Vorschau, Eval-Lauf (a) und (b), Ergebnisse in die Tabelle von `evaluation.md`.
 
 ## Notes
@@ -31,7 +32,7 @@ Die Anleitung für Browser-Chats ohne `npx` (Weg 1: `docs/llms.txt`, `GUIDE` in 
 5. Planregeln gelesen, aber nicht angewendet: 2 von 14 Seiten visuell; keine Selbsteinschätzung trotz Material „Checkliste zur Lernkontrolle“; 39 von 70 Übungen Auswahl; `number`-Aufgabe ohne Lerneffekt.
 6. Schwierigkeit: „kniffliger“ führte zu 15 offenen Aufgaben, dann „zu viele“. Kein Maß in der Anleitung.
 7. Allgemeinwissen außerhalb des Materials ergänzt (Rogen, Schleim, Zähne, Messwerte, Gerüche); die Nutzerin fand es erst durch Nachfrage.
-8. Rückfragen als feste Auswahl („Zelle, Genetik …“), obwohl Fotos das Thema festlegten; Bundesland nie erfragt.
+8. Rückfragen als feste Auswahl („Zelle, Genetik …“), obwohl Fotos das Thema festlegten. (Das Bundesland nicht zu erfragen war richtig, siehe KD-8.)
 
 ### Ist-Stand (Maßstab, gebaut mit `node scripts/build-agent-bundle.mjs`)
 - `guide.md`: 42 Zeilen, 10.250 Zeichen (Quelltext `GUIDE`: 34 Zeilen, 7.338 Zeichen vor dem Einsetzen der URLs).
@@ -41,7 +42,7 @@ Die Anleitung für Browser-Chats ohne `npx` (Weg 1: `docs/llms.txt`, `GUIDE` in 
 - Tests, die den Text binden: `test/guide.test.ts`, `test/site/local-player.test.ts` (≥ 12 Links im Guide, vier Phasen-Überschriften).
 
 ### Vorschläge (aus der Sitzung), Reihenfolge nach Wirkung
-A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wichtigste“ im GUIDE mit harten Zahlen · C YAML-Regel (einfache Anführungszeichen) · D erst prüfen, dann packen; Validator nicht lauffähig → vorher melden · E Abgleich mit dem Material vor der Übergabe · F Hinweise zur Schwierigkeit · G bessere Validator-Meldung (Code, nur falls billig) · H Rückfragen freier, Bundesland nennen.
+A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wichtigste“ im GUIDE mit harten Zahlen · C YAML-Regel (einfache Anführungszeichen) · D erst prüfen, dann packen; Validator nicht lauffähig → vorher melden · E Abgleich mit dem Material vor der Übergabe · F Hinweise zur Schwierigkeit · G bessere Validator-Meldung (Code, nur falls billig) · H Rückfragen freier; kein Bundesland.
 
 ## Explore
 ### Tasks
