@@ -36,18 +36,16 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       assert.match(readFileSync(join(agent, "ablauf.md"), "utf8"), /validate\.mjs/);
       const ablauf = readFileSync(join(agent, "ablauf.md"), "utf8");
-      assert.match(ablauf, /## Phase 1: Explore/);
-      assert.match(ablauf, /## Phase 2: Plan/);
-      assert.match(ablauf, /## Phase 3: Code/);
-      assert.match(ablauf, /## Phase 4:/);
+      assert.match(ablauf, /## Plan \(Explore, Plan, Code\)/);
+      assert.match(ablauf, /## Commit/);
 
       // What a chat session without a shell got wrong, in the first screen of the guide (see docs/evaluation.md)
-      const top = ablauf.slice(0, ablauf.indexOf("## Phase 1"));
+      const top = ablauf.slice(0, ablauf.indexOf("## Plan (Explore"));
       assert.match(top, /Erst prüfen, dann packen/);
       assert.match(top, /einfache Anführungszeichen/);
       assert.match(top, /Nur das Material/);
       // ablauf.md is the index: absolute links (with the preview prefix) to every skill and file it names must resolve inside the kit
-      const named = [...ablauf.matchAll(new RegExp(`\\(https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/((?:skills|minimal)\\/[a-zA-Z0-9_./-]+|validate\\.mjs)\\)`, "g"))].map((m) => m[1]!);
+      const named = [...ablauf.matchAll(new RegExp(`\\(https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/((?:skills|minimal)\\/[a-zA-Z0-9_./-]+|validate\\.mjs|plan\\.md)\\)`, "g"))].map((m) => m[1]!);
       assert.ok(named.length >= 12, `expected files named in ablauf.md, got ${named.length}`);
       for (const rel of named) assert.ok(existsSync(join(agent, rel)), `ablauf.md names missing ${rel}`);
       assert.doesNotMatch(ablauf, /Bundesland/, "the scope comes from the material, not from the federal state");
@@ -78,6 +76,14 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
           assert.ok(existsSync(join(dir, target!)), `skills/${file} links ${target}, which the kit lacks`);
         }
       }
+
+      // plan.md is the plan template without what holds only with a shell, and without its front matter
+      const plan = readFileSync(join(agent, "plan.md"), "utf8");
+      assert.doesNotMatch(plan, /\[shell\]|npx|node_modules|\.agents\/|\.vibe\/|npm run|\bgrep\b|prePushFailures/);
+      for (const heading of ["## Goal", "## Key decisions", "## Notes", "## Explore", "## Plan", "## Code", "### Answers"]) {
+        assert.ok(plan.includes(heading), `plan.md lacks ${heading}`);
+      }
+      assert.ok(!plan.startsWith("---"), "plan.md keeps the front matter");
 
       // Key didactic skills must be present verbatim
       for (const skill of [

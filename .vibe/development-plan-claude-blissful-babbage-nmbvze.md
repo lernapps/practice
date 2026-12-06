@@ -140,3 +140,6 @@ Was nur mit Shell und Projektordner gilt (npx, lernapps check, node_modules, .ag
 ## Iteration 8 (absolute Links)
 - Beide holten das ZIP selbst (WebFetch legt es als Datei ab); Haiku erst nach dem Plan. Beide Apps OK.
 - Offen: llms.txt „Lade zuerst das Kit-ZIP“; ablauf.md „Abbildungen nicht ansehbar“ lockern; Reste in tooling-Skills (Commit/Notes, Anführungszeichen, links).
+
+## KD-15: Plan-Vorlage als einziger Ablauf, Phase Commit
+Phase 4 heißt Commit (Selbsteinschätzung dort). Das Kit enthält alle verlinkten Dateien (map-rules.md, story-characters.svg, components.md als Einzeiler). guidance/plan-template.md trägt jetzt `[shell]` bei allem, was nur mit Shell gilt; der Build schreibt daraus `plan.md` (ohne [shell], ohne Front matter). ablauf.md verweist für Explore/Plan/Code auf plan.md und behält nur Commit (prüfen, packen). llms.txt: erst das Kit-ZIP laden. Bundesland aus der Vorlage entfernt.

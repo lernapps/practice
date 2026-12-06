@@ -9,7 +9,7 @@ export function stripShell(text) {
   let block = [];
   let inFence = false;
   const flush = () => {
-    const first = (block[0] ?? "").replace(/^\s*(?:[-*]|\d+\.)\s+/, "");
+    const first = (block[0] ?? "").replace(/^\s*(?:[-*]|\d+\.)\s+(?:\[[ x]\]\s+)?/, "");
     if (skipLevel === 0 && !first.startsWith("[shell]")) out.push(...block);
     block = [];
   };

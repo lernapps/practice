@@ -166,10 +166,15 @@ mkdirSync(join(agentDir, "minimal"), { recursive: true });
 // that a link resolves wherever the assistant read the page. The same path below /agent/ is the path in the kit ZIP.
 const fill = (file) =>
   readFileSync(join(ROOT, "guidance/agent", file), "utf8")
-    .replace(/\]\(((?:skills|minimal)\/[^)\s]+|validate\.mjs)\)/g, (_, path) => `](${BASE}/${path})`)
+    .replace(/\]\(((?:skills|minimal)\/[^)\s]+|validate\.mjs|plan\.md)\)/g, (_, path) => `](${BASE}/${path})`)
     .replaceAll("{{BASE}}", BASE)
     .replaceAll("{{OPEN_URL}}", OPEN_URL);
 writeFileSync(join(agentDir, "ablauf.md"), fill("ablauf.md"));
+// The plan of the npx path, without what holds only with a shell and without its front matter (read by hooks)
+writeFileSync(
+  join(agentDir, "plan.md"),
+  stripShell(readFileSync(join(ROOT, "guidance/plan-template.md"), "utf8")).replace(/^---\n[\s\S]*?\n---\n+/, ""),
+);
 
 // 2. Self-contained local validator CLI (`node validate.mjs src/ | app.zip`), zero npm/npx dependencies
 const explainerBrowserPath = resolveExplainerBrowser();

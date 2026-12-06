@@ -25,6 +25,7 @@ ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle 
 
 | Phase | Datei | Nutzen |
 | --- | --- | --- |
+| alle | [plan.md](plan.md) | Aufgaben, Checkpoints und Abschnitte des Plans |
 | 1 Explore | [explore](skills/lernapps-practice-explore/SKILL.md) | was du den Creator fragst und was nicht |
 | 1 | [photos](skills/lernapps-practice-photos/SKILL.md) | Fotos lesen, Seitenliste, Datenschutz |
 | 1 | [aufgabentypen](skills/lernapps-practice-photos/references/aufgabentypen.md) | Aufgabenarten im Material erkennen |
@@ -41,28 +42,16 @@ ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle 
 | 3 | [app.yaml](minimal/src/app.yaml), [chapter.yaml](minimal/src/kapitel/chapter.yaml), [seite.yaml](minimal/src/kapitel/seite.yaml) | Muster |
 | 4 Prüfen | [validate.mjs](validate.mjs) | `node validate.mjs src/` |
 
-## Phase 1: Explore (kein YAML)
+## Plan (Explore, Plan, Code)
 
-- lies alle Fotos, dann erst die Seitenliste schreiben
-- frage EINMAL, nur was die Fotos nicht sagen (Anlass, Fach, Klassenstufe 1–13 stehen oft darauf) und was nur der Creator weiß. Frage nicht nach dem Umfang: er ist das Material. Biete keine Themen an, die das Material festlegt
-- Katalog prüfen: `https://lernapps.net/apps/llms.txt`; passt eine App → Link nennen
-- Umfang := Material
+Folge [plan.md](plan.md): Aufgaben je Phase, Checkpoints und die Skills, die du dort lädst. Schreibe den Plan als Datei; kannst du keine Dateien schreiben, führe ihn im Chat. Überschriften und Abschnitte bleiben (Goal, Key decisions, Notes, Answers).
 
-## Phase 2: Plan (kein YAML)
-
-- je Seite: Ziel → Anschauung → Regel → Beispiel → Übung; Aufgabenmix; typische Schülerfehler fürs Feedback; SVGs
-- zeige einen kurzen, gegliederten Vorschlag (Annahmen `(Vorschlag)`, unsichere Fakten) ; nenne, welche Themen des Materials ohne Erklärung bewusst fehlen → **warte auf „Ja“**
-
-## Phase 3: Code
-
-- schreibe `src/app.yaml`, `src/<kapitel>/chapter.yaml`, `<seite>.yaml`, `src/images/<name>.svg`; Namen nur `a-z` `0-9` `-`
-- SVG: `viewBox`; kein `<script>`, `on…=`, `<foreignObject>`, kein externer Link; `source: eigene Zeichnung`, `licence: CC-BY-4.0`
-
-## Phase 4: Commit (prüfen, packen, übergeben)
+## Commit (prüfen, packen, übergeben)
 
 - `selfAssessment` geplant: jetzt schreiben, wenn die Seiten feststehen; in jede `chapter.yaml`, jede Übung höchstens einmal
 - `node validate.mjs src/` ([Kit](validate.mjs)) → jeden `ERROR` beheben → `HINT`s prüfen → `OK:`
 - mit dem Material abgleichen (UMFANG)
-- Abbildungen kannst du nicht ansehen: bitte den Creator, jede auf `/open/` zu prüfen (Beschriftungen, Zahlen, Marker)
+- Sieh dir jede Abbildung an, wenn du sie rendern kannst; sonst bitte den Creator, jede auf `/open/` zu prüfen (Beschriftungen, Zahlen, Marker)
 - erst dann: `src/` als ZIP packen (`src/app.yaml` oben), dem Creator ZIP + **{{OPEN_URL}}** geben
 - `/open/` meldet Fehler oder Hinweise (Kopier-Button) → `src/` korrigieren → neu prüfen → neues ZIP
+- nenne am Ende, wo du raten musstest (Lücken in Anleitung, Skills oder Antworten) und was du gewählt hast: „Where I had to guess“ im Plan
