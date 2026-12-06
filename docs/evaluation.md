@@ -95,15 +95,18 @@ Material: fünf Fotos eines Arbeitsblatts „Fisch-Checker“ (Biologie, Klasse 
 | 2 | Sonnet | ja | 5 Seiten, mit Selbsteinschätzung | OK, nach 2 Fehlern und 1 Hinweis |
 | 3 | Haiku | nein (nach dem Vorschlag; lieferte kein ungeprüftes ZIP) | 4 Seiten, mit Selbsteinschätzung | OK |
 | 3 | Sonnet | nein (nannte nur die Kit-ZIP) | 4 Seiten, ohne Selbsteinschätzung, ZIP ungeprüft übergeben | 9 Fehler bei meiner Prüfung (Felder der `points` erraten) |
+| 4 | Haiku | ja (erste Antwort, Startseite mit Pflichtbitte) | 4 Seiten, 4 SVG, ohne Selbsteinschätzung | OK, ohne Fehler und Hinweise |
+| 4 | Sonnet | ja | 5 Seiten, mit Selbsteinschätzung je Kapitel, Zeichnungen selbst gerendert | OK, ohne Fehler und Hinweise |
 
 Befunde und was daraus wurde:
 
-- **Zusammenfassung.** In allen sechs Läufen kam `guide.md` nur zusammengefasst an (0 von 22 bis 30 Seiten im Wortlaut). Eine Bedingung („wenn du nur eine Zusammenfassung hast …“) überlebt das nicht; der Agent kann sie nicht prüfen. Daraus: `guide.md` ist nur noch eine kurze Startseite, die ohne Bedingung um `starter-kit.md` bittet; der Ablauf steht in `ablauf.md` und am Anfang des Kits. Die neue Startseite ist noch nicht in einem Lauf geprüft.
+- **Zusammenfassung.** In allen sechs Läufen kam `guide.md` nur zusammengefasst an (0 von 22 bis 30 Seiten im Wortlaut). Eine Bedingung („wenn du nur eine Zusammenfassung hast …“) überlebt das nicht; der Agent kann sie nicht prüfen. Daraus: `guide.md` ist nur noch eine kurze Startseite, die ohne Bedingung um `starter-kit.md` bittet; der Ablauf steht in `ablauf.md` und am Anfang des Kits. Die neue Startseite bestand Iteration 4: beide Läufe baten sofort um das Kit.
 - **Mit dem Kit** bestanden alle vier Läufe die Prüfung; die Fehler der ersten Fassungen (Beschriftung `alt`, gleichartige Aufgaben) fing `validate.mjs` vor dem Packen ab.
 - **Das Kit war nicht vollständig:** `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research` und die Fach-Referenzen fehlten in `starter-kit.md`. Behoben, ein Test prüft jetzt, dass jede verlinkte Seite im Kit steht.
 - **Lange Datei:** Sonnet las das Kit nur zu etwa der Hälfte am Stück. Das Kit beginnt jetzt mit dem Hinweis, es abschnittsweise zu lesen.
 - **Fragen:** Alle Läufe fragten nach Umfang, Klasse oder Anlass, obwohl die Fotos sie nannten. Die Regel fragt jetzt nur, was die Fotos nicht sagen.
 - **Abbildungen:** Die Agenten konnten ihre SVGs nicht ansehen. In einer Zeichnung (Haiku, Iteration 3) stehen „A: Forelle“ und „B: Flussbarsch“ unter den Fischen, obwohl die Aufgabe genau diese Zuordnung verlangt (`explainer-figure-hides-answer`). Der Validator meldet das nicht. Offen als Befund für lernapps/tooling.
 - **Falsche Auskunft:** Der `explore`-Skill sagte auch im Chat, die App sei zwei Wochen öffentlich. Behoben.
+- **Iteration 4 (Startseite mit Pflichtbitte, Regeln zu Aufgaben, Falschantworten, Texten, Abbildungen):** Beide Läufe baten schon in der ersten Antwort um das Kit und lieferten geprüfte ZIPs; beide fragten nur nach Termin und Umfang und nannten die weggelassenen Checklisten-Themen im Vorschlag. Didaktisch besser als zuvor: Sonnet nutzt echte Fehlvorstellungen als Falschantworten (Kammerzahl statt Gang, „Druck regelt das von selbst“, Richtung beim Auftauchen) mit Hinweisen, woran man den Fehler erkennt, und die Zeichnungen tragen keine Lösungsbeschriftung. Haiku bleibt bei allgemeinen Optionen („geringer“, „gleich“), und Aufgaben wiederholen teils den Absatz davor; die Zeichnung zum Tiefenwechsel zeigt die Antwort der Auswahlfragen. Haiku konnte seine Abbildungen nicht rendern und sagte das offen; er versprach eine Selbsteinschätzung und lieferte sie nicht. Beides fängt der Validator nicht ab.
 
 Einschränkungen: eine Aufgabe, ein Material, je Iteration ein Lauf je Modell. Die Unteragenten sind keine echten Chats (siehe oben). Die Fakten der Apps und die Zeichnungen sind nur stichprobenartig gesehen worden.
