@@ -2,7 +2,7 @@
 // bundle (scripts/build-agent-bundle.mjs) and local browser player (scripts/build-player.mjs + player/player.ts).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
@@ -61,6 +61,13 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       for (const rel of ["lernapps-practice-explore/SKILL.md", "lernapps-practice-plan/SKILL.md"]) {
         const skill = readFileSync(join(agent, "skills", rel), "utf8");
         assert.doesNotMatch(skill, /\[shell\]|\.vibe\/plans|curl/, `skills/${rel} keeps shell-only text`);
+      }
+
+      // No skill of the kit names a command or a path that a chat does not have
+      const skillsDir = join(agent, "skills");
+      for (const file of readdirSync(skillsDir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".md"))) {
+        const text = readFileSync(join(skillsDir, file), "utf8");
+        assert.doesNotMatch(text, /npx|node_modules|\.agents\/|\.vibe\/|npm run|curl|\[shell\]/, `skills/${file} names something only a shell has`);
       }
 
       // Key didactic skills must be present verbatim
