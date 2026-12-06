@@ -45,45 +45,49 @@ const BASE = `https://lernapps.net${prefix}agent`;
 const OPEN_URL = `https://lernapps.net${prefix}open/`;
 const skillUrl = (path) => `${BASE}/skills/${path}`;
 
-const GUIDE = `# lernapps practice – Phasenplan ohne npx (Browser-Chat)
+const GUIDE = `# lernapps practice – Ablauf ohne npx (Browser-Chat)
 
-Mit diesem Plan baust du aus Arbeitsblättern, Buchseiten oder Notizen eine gültige Lern-App vom Archetyp **\`explainer\` (Format 1)** als ZIP-Datei (\`src/\`) – ohne \`npx\` und ohne GitHub-Konto. Didaktik, Regeln und alle exakten Feldtypen stehen in den verlinkten Markdown-Skills; ein JSON-Schema brauchst du nicht.
+ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des Creators. Kein \`npx\`, kein GitHub-Konto. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 
-## Das Wichtigste (zuerst lesen)
+## Das Wichtigste (Verstoß = nochmal)
 
-1. **Lies im Wortlaut.** Ein Abruf-Werkzeug, das Seiten zusammenfasst, verliert Felder, Regeln und Links. Hast du nur so eines, bitte den Creator jetzt, [starter-kit.md](${BASE}/starter-kit.md) herunterzuladen und dir hochzuladen (eine Datei mit allen Skills und dem Beispiel; als ZIP samt \`validate.mjs\`: [lernapps-practice-kit.zip](${BASE}/lernapps-practice-kit.zip)). Arbeite dann nur mit dieser Datei.
-2. **Erst prüfen, dann packen**, in zwei Schritten: \`node validate.mjs src/\`, jeden \`ERROR\` beheben, erst bei \`OK:\` packen. Kannst du nicht prüfen, sag das dem Creator vor der ersten ZIP-Datei und bitte um das Kit.
-3. **YAML:** Setze Texte in einfache Anführungszeichen (\`'...'\`) oder einen Block-Skalar (\`|\`). Unquotiert brechen \`?\`, \`:\`, \`,\` und \`#\` das YAML, in Flow-Schreibweise (\`{...}\`, \`[...]\`) schon Kommas. Inline-LaTeX (\`$\\frac{...}$\`) nie in doppelten Anführungszeichen (\`\\f\`, \`\\t\` werden dort zu Steuerzeichen).
-4. **Richtwerte:** Etwas zum Anschauen (Abbildung, Formel, Zeitleiste, Zitat) auf mindestens der Hälfte der Seiten. Mindestens 4 Übungen je Seite, weniger als drei Viertel davon Auswahlfragen. Offene Aufgaben nur vereinzelt (höchstens 1–2 je Seite), nie als Ersatz für Zuordnen oder Ordnen. \`number\` nur, wenn das Rechnen etwas erklärt.
-5. **Nur das Material.** Jede Aussage und jede Aufgabe lässt sich auf das Material des Creators zurückführen. Liste vor der Übergabe, was du darüber hinaus ergänzt hast, und streiche es oder kennzeichne es als Vorschlag.
-6. **Format 1:** \`src/app.yaml\` ohne \`format: 2\`, \`strand\`, \`competencies\`; keine \`vue-component\`, kein \`src/components/\`, keine \`.js\`-, \`.html\`-, \`.json\`- oder versteckten Dateien. Wo ein Skill eine \`vue-component\` vorschlägt, nimm die eingebauten Blöcke (\`labelled-figure\`, \`matching\` mit \`distractors\`, \`ordering\`, \`timeline\`, \`open-task\`). Bei Widersprüchen gilt \`lernapps-practice-plan\` („Erst erklären, dann üben“). Die \`selfAssessment\` schreibst du direkt in Phase 3.
-7. **Privat:** Der Creator öffnet dein ZIP unter **${OPEN_URL}**. Dort bleibt alles auf seinem Gerät (erst freiwilliges Einreichen macht es öffentlich), wird gegen Inhalts-, Sicherheits- und Didaktikregeln geprüft und lässt sich als einzelne Offline-HTML-Datei laden.
+- LESEN: Fasst dein Abruf-Werkzeug Seiten nur zusammen, fehlen dir Felder und Regeln. Dann sofort den Creator bitten, [starter-kit.md](${BASE}/starter-kit.md) hochzuladen (alle Skills in einer Datei; [Kit-ZIP](${BASE}/lernapps-practice-kit.zip) enthält zusätzlich \`validate.mjs\`). Danach nur mit dieser Datei arbeiten.
+- ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. \`node validate.mjs src/\` bis \`OK:\`. Geht das nicht: dem Creator vor dem ersten ZIP sagen und um das Kit bitten.
+- YAML: Text immer in einfache Anführungszeichen (\`'...'\`) oder \`|\`. Unquotiert brechen \`?\` \`:\` \`,\` \`#\`; keine Flow-Schreibweise (\`{}\`, \`[]\`) für Text; LaTeX (\`$\\frac{...}$\`) nie in \`"..."\` (\`\\f\`, \`\\t\` werden Steuerzeichen).
+- JE SEITE: ≥ 4 Übungen, < 75 % Auswahlfragen. \`open-task\` ≤ 1–2, nie statt \`matching\`/\`ordering\`. \`number\` nur, wenn das Rechnen etwas erklärt.
+- JE APP: ≥ ½ der Seiten mit Abbildung, Formel, Zeitleiste oder Zitat. Anlass „Arbeit“: \`selfAssessment\` vorn.
+- UMFANG: Nur das Material. Jede Aussage und Aufgabe stammt daraus. Vor der Übergabe: alles Ergänzte auflisten, dann streichen oder mit \`(Vorschlag)\` kennzeichnen.
+- FORMAT 1: \`src/app.yaml\` ohne \`format: 2\`, \`strand\`, \`competencies\`. Kein \`vue-component\`, \`src/components/\`, \`.js\`, \`.html\`, \`.json\`, keine versteckten Dateien. Statt \`vue-component\`: \`labelled-figure\`, \`matching\` mit \`distractors\`, \`ordering\`, \`timeline\`, \`open-task\`. Widerspruch zwischen Skills → \`lernapps-practice-plan\` gewinnt.
+- PRIVAT: Keine Namen, Schule, Klasse, Lehrkraft, Handschrift, keine Fotos in \`src/\`. Unter **${OPEN_URL}** bleibt die App auf dem Gerät des Creators.
 
----
+## Phase 1: Explore (kein YAML)
 
-## Phase 1: Explore (Umfang und Material klären – noch kein YAML)
+- lies [explore](${skillUrl("lernapps-practice-explore/SKILL.md")}), [photos](${skillUrl("lernapps-practice-photos/SKILL.md")}); bei unsicheren Fakten [research](${skillUrl("lernapps-content-research/SKILL.md")})
+- lies alle Fotos, dann erst die Seitenliste schreiben
+- frage EINMAL, nur: Anlass, Fach, Klassenstufe (1–13), Material. Biete keine Themen an, die das Material festlegt
+- Katalog prüfen: \`https://lernapps.net/apps/llms.txt\`; passt eine App → Link nennen
+- Umfang := Material
 
-- [ ] Lies [${skillUrl("lernapps-practice-explore/SKILL.md")}](${skillUrl("lernapps-practice-explore/SKILL.md")}): Frage in **einer** kurzen Nachricht nur, was nur der Creator weiß (Anlass, Fach, Klassenstufe 1–13, Material), und biete keine Themen zur Auswahl an, die das Material schon festlegt. Sage dazu, dass alle Namen und Handschriften draußen bleiben. Prüfe über \`https://lernapps.net/apps/llms.txt\`, ob eine fertige App passt, und bleib beim Umfang des Materials.
-- [ ] Lies [${skillUrl("lernapps-practice-photos/SKILL.md")}](${skillUrl("lernapps-practice-photos/SKILL.md")}): Lies alle Fotos, bevor du die Seitenliste schreibst; keine Handschrift, keine Originalfotos, Abbildungen als eigene SVG-Zeichnungen.
-- [ ] Bei unsicheren Fakten: [${skillUrl("lernapps-content-research/SKILL.md")}](${skillUrl("lernapps-content-research/SKILL.md")}).
+## Phase 2: Plan (kein YAML)
 
-## Phase 2: Plan (Didaktisches Konzept – noch kein YAML)
+- lies [plan](${skillUrl("lernapps-practice-plan/SKILL.md")}), [design](${skillUrl("lernapps-explainer-design/SKILL.md")}), [design-Regeln](${skillUrl("lernapps-explainer-design/references/rules.md")}), [exercise-patterns](${skillUrl("lernapps-exercise-patterns/SKILL.md")}) + Fach-Referenz in \`skills/lernapps-exercise-patterns/references/\` (\`mathematics\`, \`biology-geography\`, \`chemistry\`, \`physics\`, \`history\`, \`computer-science\`; \`foreign-languages\` nur im Kit-ZIP), [aufgabentypen](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")})
+- je Seite: Ziel → Anschauung → Regel → Beispiel → Übung; Aufgabenmix; typische Schülerfehler fürs Feedback; SVGs
+- zeige einen kurzen, gegliederten Vorschlag (Annahmen \`(Vorschlag)\`, unsichere Fakten) → **warte auf „Ja“**
 
-- [ ] Lies [${skillUrl("lernapps-practice-plan/SKILL.md")}](${skillUrl("lernapps-practice-plan/SKILL.md")}) („Erst erklären, dann üben“, Anlass-Tabelle: bei einer Arbeit Selbsteinschätzung vorn) und [${skillUrl("lernapps-explainer-design/SKILL.md")}](${skillUrl("lernapps-explainer-design/SKILL.md")}) mit den Planungsregeln [${skillUrl("lernapps-explainer-design/references/rules.md")}](${skillUrl("lernapps-explainer-design/references/rules.md")}).
-- [ ] Lies [${skillUrl("lernapps-exercise-patterns/SKILL.md")}](${skillUrl("lernapps-exercise-patterns/SKILL.md")}) samt der Fach-Referenz unter \`skills/lernapps-exercise-patterns/references/\` (\`mathematics.md\`, \`biology-geography.md\`, \`chemistry.md\`, \`physics.md\`, \`history.md\`, \`computer-science.md\`; \`foreign-languages.md\` nur im Kit-ZIP) und [${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")}).
-- [ ] Halte dein Konzept fest: Kapitel und Seiten, Aufbau je Seite (Ziel/Anschauung → Regel → Beispiel → Übung), Aufgabenmix, typische Schülerfehler fürs Feedback, SVGs, Selbsteinschätzung.
-- [ ] **Checkpoint:** Zeige dem Creator einen kurzen, gegliederten Vorschlag (Annahmen mit \`(Vorschlag)\` markiert, unsichere Fakten zum Prüfen) und warte auf sein „Ja“, bevor du YAML schreibst.
+## Phase 3: Code
 
-## Phase 3: Code (\`src/\` schreiben)
+- lies [explainer](${skillUrl("lernapps-explainer/SKILL.md")}), [blocks](${skillUrl("lernapps-explainer/references/blocks.md")}), [exercises](${skillUrl("lernapps-explainer/references/exercises.md")}), [rules](${skillUrl("lernapps-explainer/references/rules.md")}), [structure](${skillUrl("lernapps-explainer/references/structure.md")}) (Fremdsprachen auch [language-tasks](${skillUrl("lernapps-explainer/references/language-tasks.md")}), nur im Kit-ZIP), [content-questions](${skillUrl("lernapps-content-questions/SKILL.md")}), [question-types](${skillUrl("lernapps-content-questions/references/question-types.md")})
+- Muster: [app.yaml](${BASE}/minimal/src/app.yaml), [chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml)
+- schreibe \`src/app.yaml\`, \`src/<kapitel>/chapter.yaml\`, \`<seite>.yaml\`, \`src/images/<name>.svg\`; Namen nur \`a-z\` \`0-9\` \`-\`
+- SVG: \`viewBox\`; kein \`<script>\`, \`on…=\`, \`<foreignObject>\`, kein externer Link; \`source: eigene Zeichnung\`, \`licence: CC-BY-4.0\`
+- \`selfAssessment\` geplant → [self-assessment](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}); in jede \`chapter.yaml\`, jede Übung höchstens einmal
 
-- [ ] Lies [${skillUrl("lernapps-explainer/SKILL.md")}](${skillUrl("lernapps-explainer/SKILL.md")}) mit [blocks.md](${skillUrl("lernapps-explainer/references/blocks.md")}), [exercises.md](${skillUrl("lernapps-explainer/references/exercises.md")}), [rules.md](${skillUrl("lernapps-explainer/references/rules.md")}) und [structure.md](${skillUrl("lernapps-explainer/references/structure.md")}) (bei Fremdsprachen auch [language-tasks.md](${skillUrl("lernapps-explainer/references/language-tasks.md")}), nur im Kit-ZIP) sowie [${skillUrl("lernapps-content-questions/SKILL.md")}](${skillUrl("lernapps-content-questions/SKILL.md")}) mit [question-types.md](${skillUrl("lernapps-content-questions/references/question-types.md")}). Als Muster dient das Format-1-Beispiel: [app.yaml](${BASE}/minimal/src/app.yaml), [chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml).
-- [ ] Schreibe \`src/app.yaml\`, \`src/<kapitel>/chapter.yaml\`, die \`<seite>.yaml\` und \`src/images/<name>.svg\` (Dateinamen nur \`a-z\`, \`0-9\`, \`-\`; SVG mit \`viewBox\`, ohne \`<script>\`, \`on…=\`, \`<foreignObject>\`, externe Links; \`source: eigene Zeichnung\`, \`licence: CC-BY-4.0\`).
-- [ ] Bei geplanter Selbsteinschätzung: [${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}); \`selfAssessment\` in jeder \`chapter.yaml\`, jede Übung höchstens einmal.
+## Phase 4: Prüfen, übergeben
 
-## Phase 4: Prüfen und ZIP übergeben
-
-- [ ] Prüfe mit \`node validate.mjs src/\` (aus dem Kit oder von [${BASE}/validate.mjs](${BASE}/validate.mjs)) bis \`OK:\`, prüfe die \`HINT\`s, gleiche die App mit dem Material ab (Punkt 5) – und erst dann: packe \`src/\` als ZIP (oben steht \`src/app.yaml\`) und gib sie dem Creator mit **${OPEN_URL}**.
-- [ ] Meldet \`/practice/open/\` Fehler oder didaktische Hinweise (Kopier-Button), korrigiere \`src/\`, prüfe erneut und erzeuge ein neues ZIP.
+- \`node validate.mjs src/\` ([Kit](${BASE}/validate.mjs)) → jeden \`ERROR\` beheben → \`HINT\`s prüfen → \`OK:\`
+- mit dem Material abgleichen (UMFANG)
+- erst dann: \`src/\` als ZIP packen (\`src/app.yaml\` oben), dem Creator ZIP + **${OPEN_URL}** geben
+- \`/open/\` meldet Fehler oder Hinweise (Kopier-Button) → \`src/\` korrigieren → neu prüfen → neues ZIP
 `;
 
 /** Minimal deterministic ZIP builder (stored/deflate) with zero external dependencies. */

@@ -21,6 +21,7 @@ Die Anleitung für Browser-Chats ohne `npx` (Weg 1: `docs/llms.txt`, `GUIDE` in 
   - G (Meldung „is not allowed here“ bei Kommas in Optionen): kein Teil dieses PR; Issue an lernapps/tooling oder app-templates mit dem Testbeispiel aus dem Export (ohne Material).
   - `docs/evaluation.md` und `docs/en/evaluation.md`: neuer Abschnitt „Weg ohne npx (Chat)“ mit dem Ablauf aus KD-5, den Beobachtungen aus diesem Export (Wie viele Seiten wurden gelesen? Lief die Prüfung vor dem ersten ZIP? Wie viele Rückläufe von `/open/`?) und der Einschränkung, dass der Unteragent kein echtes Chat-Werkzeug ist.
 - KD-8: Das Bundesland wird nicht mehr erfragt; der Umfang kommt allein aus dem Material (Nutzer, 06.12.2026). Der Chat-Agent stellt nur noch Anlass, Fach, Klassenstufe und Material. Gestrichen in `GUIDE` und `lernapps-practice-explore`, das spart Zeichen. Nicht berührt: das Pflichtfeld `federalState` im Formular der Einreichung (`.github/ISSUE_TEMPLATE/submit.yml`, Tests, Link in `lernapps-practice-submit`). Der Creator wählt es dort selbst, falls er einreicht. Ob das Feld entfallen soll, ist eine eigene Frage und nicht Teil dieses PR.
+- KD-9: Der Guide ist für Agenten, nicht für Eltern: Regeln und Ablauf als knappe Stichpunkte im Befehlston (Nutzer, 06.12.2026). `guide.md`: 10.250 → 5.603 Zeichen. Die Eval läuft als höchstens 3 Iterationen mit je 2 Läufen (Haiku, Sonnet) mit dem Testmaterial des Nutzers (5 Fotos, außerhalb des Repos).
 - KD-7: Test der Änderungen: `npm test`, `npm run build`, `npm run check` grün; Länge nach dem Bau gemessen und mit dem Ist-Stand verglichen; danach PR, Vorschau, Eval-Lauf (a) und (b), Ergebnisse in die Tabelle von `evaluation.md`.
 
 ## Notes
@@ -71,6 +72,11 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 
 ### Completed
 *None yet*
+
+### Befunde der Eval (Iteration 1: Haiku und Sonnet, nur Vorschau-Adresse)
+- Beide lasen `guide.md` nur als Zusammenfassung (0 Seiten im Wortlaut). Sonnet bat sofort um das Kit; Haiku erst beim Vorschlag und nannte „ohne Prüfung bauen“ als Möglichkeit.
+- `explore`-Skill sagte „zwei Wochen öffentlich“ auch im Chat: behoben.
+- `starter-kit.md` ohne `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research`, Fach-Referenzen: behoben, Test ergänzt.
 
 ## Commit
 ### Tasks
