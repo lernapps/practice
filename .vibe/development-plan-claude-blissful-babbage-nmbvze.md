@@ -11,6 +11,16 @@ Die Anleitung für Browser-Chats ohne `npx` (Weg 1: `docs/llms.txt`, `GUIDE` in 
 - KD-2: Kürzen vor Ergänzen. Nur Änderungen, die sich kürzend unterbringen lassen. Maßstab: `guide.md` und die vier practice-Skills sind danach insgesamt nicht länger als der Ist-Stand.
 - KD-3: Inhalts-Skills des Tooling (`lernapps-explainer*`, `lernapps-exercise-patterns`, `lernapps-content-questions`) gehören nicht in dieses Repo; Befunde dazu gehen als Issue an lernapps/tooling.
 - KD-4: Gleiche Erkenntnis wie KD-05 im Plan `development-plan.md`: Ein zusammenfassendes Fetch-Werkzeug verfälscht die Anleitung. Im Chat ist das Kit (`starter-kit.md`, ZIP) deshalb der Normalweg, nicht der Notweg.
+- KD-5: Die Eval läuft in dieser Sitzung mit einem Unteragenten (Agent-Tool, `general-purpose`), nicht in einer neuen Sitzung. Er spielt den Chat ohne Shell-Zugang zum Netz: nur `WebFetch` für Webseiten, kein `curl`. Ich spiele den Creator. Zwei Läufe: (a) nur Vorschau-URL, (b) Kit hochgeladen. Der Unteragent führt ein Protokoll seiner Abrufe und Befehle. Vorschau-URL: `https://lernapps.net/practice/pr-preview/pr-<Nummer>/` (Workflow `pr-preview.yml`).
+- KD-6: Umsetzung je Datei (Netto ≤ 0 Zeichen):
+  - `GUIDE` in `scripts/build-agent-bundle.mjs`: neuer Kopf „Das Wichtigste“ (A, B, C, D, E in je 1 bis 2 Zeilen) ersetzt die Aufzählung „Unterschiede zum npx-Weg“ (die LaTeX-Falle geht in die YAML-Regel C auf) und den Punkt „Ohne Node-Sandbox“ in Phase 4 (wiederholt `rules.md`). Phase 2: die drei Leseaufträge zu `exercise-patterns` werden einer (Hauptseite plus Fach-Referenz). Pflichtlinks bleiben mindestens 8; der Test `local-player.test.ts` (≥ 12) wird auf ≥ 8 angepasst.
+  - `docs/llms.txt`: Weg 1 Schritt 1: Kit (`starter-kit.md`, ZIP) ist der Normalweg, wenn nur ein Abruf-Werkzeug da ist; höchstens 25 Zeilen, Pflichtstrings des Tests bleiben.
+  - `lernapps-practice-explore`: H (Fotos legen das Thema fest, keine Auswahl von Themen anbieten; Bundesland immer nennen lassen). Kürzung im Abschnitt „Der Creator hat wenig Zeit“.
+  - `lernapps-practice-plan`: F (Schwierigkeit: Distraktoren aus Fehlvorstellungen des Materials, Anwendungsfälle statt Rechnen ohne Lerneffekt, offene Aufgaben sparsam: höchstens 1 bis 2 je Seite) im Abschnitt „Reichere Formen“; Streichung von „Ideen zum Weiterdenken“ und der doppelten Blockliste, soweit `exercises.md` sie schon enthält.
+  - `lernapps-practice-photos`, `lernapps-practice-submit`: nur anfassen, wenn Platz frei wird; keine Pflicht.
+  - G (Meldung „is not allowed here“ bei Kommas in Optionen): kein Teil dieses PR; Issue an lernapps/tooling oder app-templates mit dem Testbeispiel aus dem Export (ohne Material).
+  - `docs/evaluation.md` und `docs/en/evaluation.md`: neuer Abschnitt „Weg ohne npx (Chat)“ mit dem Ablauf aus KD-5, den Beobachtungen aus diesem Export (Wie viele Seiten wurden gelesen? Lief die Prüfung vor dem ersten ZIP? Wie viele Rückläufe von `/open/`?) und der Einschränkung, dass der Unteragent kein echtes Chat-Werkzeug ist.
+- KD-7: Test der Änderungen: `npm test`, `npm run build`, `npm run check` grün; Länge nach dem Bau gemessen und mit dem Ist-Stand verglichen; danach PR, Vorschau, Eval-Lauf (a) und (b), Ergebnisse in die Tabelle von `evaluation.md`.
 
 ## Notes
 ### Befunde aus dem Export (Auswahl)
@@ -44,15 +54,19 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 
 ## Plan
 ### Tasks
-- [ ] Konkrete Kürzungen und Ergänzungen je Datei festlegen (Netto ≤ 0 Zeichen)
-- [ ] Gliederung der neuen Abschnitte in `docs/evaluation.md` festlegen (no-npx Lauf, Überwachung über die Vorschau-URL)
-
-### Completed
-*None yet*
+- [x] Konkrete Kürzungen und Ergänzungen je Datei festlegen (KD-6)
+- [x] Ablauf der Eval mit Unteragent festlegen (KD-5)
+- [x] Prüfweg festlegen (KD-7)
 
 ## Code
 ### Tasks
-- [ ] *To be added when this phase becomes active*
+- [ ] `GUIDE` überarbeiten, Tests anpassen, Länge messen
+- [ ] `docs/llms.txt`, explore- und plan-Skill anpassen
+- [ ] `npm test`, `npm run build`, `npm run check`
+- [ ] `docs/evaluation.md` und `docs/en/evaluation.md` ergänzen (Abschnitt ohne Ergebnisse)
+- [ ] Commit, Push, PR, Vorschau abwarten
+- [ ] Eval-Läufe (a) und (b) mit Unteragent, Ergebnisse eintragen, Befunde zuordnen
+- [ ] Issue für G (tooling)
 
 ### Completed
 *None yet*
