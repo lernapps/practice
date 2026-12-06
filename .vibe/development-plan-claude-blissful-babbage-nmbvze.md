@@ -124,3 +124,8 @@ llms.txt (Weg 1 und Weg 2, je zwei Sätze) + die Anweisung, jede verlinkte Anlei
 
 ## KD-13: Format 2 für den Browser-Weg
 Die Runtime beruht auf Format 2. Der Browser-Weg schreibt `format: 2` + `strand: none` (nicht auf der Karte; keine competencies/ahead/recap/subject). validate.mjs verlangt das und meldet sonst einen Fehler. Vue-Komponenten gehen auf dem Weg nicht und werden für eine Lernkontrolle kaum gebraucht; ablauf.md sagt es in einem Satz. ZIEL-Zeile ohne npx.
+
+## Iteration 6 (Format 2, ohne Einreichung, Kit als ZIP)
+- Beide Apps OK (Format 2, strand none). Falschantworten besser, bei Sonnet teils Unsinnsoptionen.
+- Befunde aus den tooling-Skills (npx-Befehle, fehlende Dateien im ZIP, links optional/Pflicht, Commit-Phase, biology.json): Issue für lernapps/tooling nur auf Wunsch.
+- Offen: Zeichnungen auf /open/ prüfen (nur ein Mensch), PR-Text aktualisieren.
