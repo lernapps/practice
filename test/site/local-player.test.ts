@@ -2,7 +2,7 @@
 // bundle (scripts/build-agent-bundle.mjs) and local browser player (scripts/build-player.mjs + player/player.ts).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
@@ -72,6 +72,16 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       for (const rel of links) {
         assert.ok(existsSync(join(agent, rel)), `guide.md links missing file: agent/${rel}`);
       }
+
+      // Reading parts: short enough to arrive whole, each ends in its ENDE line, each is named by a phase of ablauf.md
+      const parts = readdirSync(join(agent, "teil")).sort();
+      assert.ok(parts.length >= 6, `expected reading parts, got ${parts.length}`);
+      parts.forEach((file, i) => {
+        const text = readFileSync(join(agent, "teil", file), "utf8");
+        assert.ok(text.length < 20000, `teil/${file} is ${text.length} chars: split it`);
+        assert.match(text.trimEnd().split("\n").pop()!, new RegExp(`^ENDE Teil ${i + 1}\\.`), `teil/${file} must end with its ENDE line`);
+        assert.ok(ablauf.includes(`/teil/${file}`), `ablauf.md never names teil/${file}`);
+      });
 
       // Key didactic skills must be present verbatim
       for (const skill of [
