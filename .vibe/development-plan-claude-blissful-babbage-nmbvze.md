@@ -107,3 +107,6 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 - Haiku und Sonnet baten in der ersten Antwort um das Kit; beide ZIPs bestehen validate.mjs ohne Fehler und Hinweise (Haiku 4 Seiten, Sonnet 5 Seiten).
 - Sonnet: echte Fehlvorstellungen als Falschantworten, Zeichnungen ohne Lösungsbeschriftung, selbst gerendert. Haiku: allgemeine Optionen, Aufgaben wiederholen teils den Absatz, Zeichnung zeigt die Antwort, Selbsteinschätzung versprochen, nicht geliefert.
 - Docs (de, en) aktualisiert. Offen: Issue für lernapps/tooling (nur auf Wunsch), PR-Text.
+
+## KD-10: eine Quelle statt zwei Wege
+Die Teil-Dateien (teil/) wurden zurückgenommen: gleiche Inhalte nicht auf zwei Arten instruieren. guide.md = Ansatz + Link auf das Kit + Umgang + nichts erfinden/nachfragen. Der Ablauf steht einmal als ablauf.md im Kit, Links relativ (skills/...). Die Skills sind einzeln ≤ 11 kB und werden nacheinander gelesen. Nicht geprüft: ob die Agenten das Kit selbst laden können (ohne Shell-Netz nein, dann fragen sie).

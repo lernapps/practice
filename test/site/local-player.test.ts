@@ -52,24 +52,25 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
 
       // What a chat session without a shell got wrong, in the first screen of the guide (see docs/evaluation.md)
       const top = ablauf.slice(0, ablauf.indexOf("## Phase 1"));
-      assert.match(top, /starter-kit\.md/, "ask for the kit when the fetch tool only summarises");
       assert.match(top, /Erst prüfen, dann packen/);
       assert.match(top, /einfache Anführungszeichen/);
       assert.match(top, /Nur das Material/);
-      // The single-file kit holds every skill the guide names, so a chat that only got this file can follow the guide
+      // The single-file kit holds every skill ablauf.md names (relative links: the procedure lives once, in the kit)
       const kit = readFileSync(join(agent, "starter-kit.md"), "utf8");
-      const named = [...ablauf.matchAll(new RegExp(`${escapedPrefix}agent\\/skills\\/([a-zA-Z0-9_./-]+\\.md)`, "g"))].map((m) => m[1]!);
-      for (const rel of named.filter((r) => !r.endsWith("language-tasks.md"))) {
-        assert.ok(kit.includes(`<!-- source: skills/${rel} -->`), `starter-kit.md lacks skills/${rel}, which ablauf.md names`);
+      const named = [...ablauf.matchAll(/\(skills\/([a-zA-Z0-9_./-]+\.md)\)/g)].map((m) => m[1]!);
+      assert.ok(named.length >= 12, `expected skills named in ablauf.md, got ${named.length}`);
+      for (const rel of named) {
+        assert.ok(existsSync(join(agent, "skills", rel)), `ablauf.md names missing skills/${rel}`);
+        if (!rel.endsWith("language-tasks.md")) {
+          assert.ok(kit.includes(`<!-- source: skills/${rel} -->`), `starter-kit.md lacks skills/${rel}, which ablauf.md names`);
+        }
       }
       assert.doesNotMatch(ablauf, /Bundesland/, "the scope comes from the material, not from the federal state");
 
-      // Every linked agent URL in guide.md and ablauf.md must resolve to an emitted file under _site/agent/
-      const links = [
-        ...(guide + ablauf).matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),
-      ].map((m) => m[1]!);
-      assert.ok(links.length >= 12, `expected linked skills in guide.md, got ${links.length}`);
-      for (const rel of links) {
+      // guide.md links the kit; it carries no procedure of its own
+      assert.match(guide, /lernapps-practice-kit\.zip/);
+      assert.match(guide, /erfinde nichts/);
+      for (const rel of [...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g"))].map((m) => m[1]!)) {
         assert.ok(existsSync(join(agent, rel)), `guide.md links missing file: agent/${rel}`);
       }
 

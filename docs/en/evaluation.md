@@ -100,7 +100,7 @@ Material: five photos of a worksheet "Fisch-Checker" (biology, grade 6) with a c
 
 Findings and what came of them:
 
-- **Summary.** In all six runs `guide.md` arrived only summarised (0 of 22 to 30 pages word for word). A condition ("if you only have a summary …") does not survive that; the agent cannot check it. So `guide.md` is now only a short start page that asks for `starter-kit.md` unconditionally; the procedure is in `ablauf.md` and at the head of the kit. The new start page passed iteration 4: both runs asked for the kit at once.
+- **Summary.** In all six runs `guide.md` arrived only summarised (0 of 22 to 30 pages word for word). A condition ("if you only have a summary …") does not survive that; the agent cannot check it. So `guide.md` is now only a short start page: approach, link to the kit, how to use the kit, invent nothing, ask when unable. The procedure exists exactly once, as `ablauf.md` in the kit (and at the head of `starter-kit.md`). The new start page passed iteration 4: both runs asked for the kit at once.
 - **With the kit** all four runs passed the check; `validate.mjs` caught the errors of the first drafts (`alt` labels, similar tasks) before packing.
 - **The kit was incomplete:** `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research` and the subject references were missing from `starter-kit.md`. Fixed; a test now checks that every linked page is in the kit.
 - **Long file:** Sonnet read only about half of the kit in one go. The kit now starts with a note to read it in sections.

@@ -44,27 +44,26 @@ function resolveExplainerBrowser() {
 const prefix = process.env.SITE_PATH_PREFIX ?? "/practice/";
 const BASE = `https://lernapps.net${prefix}agent`;
 const OPEN_URL = `https://lernapps.net${prefix}open/`;
-const skillUrl = (path) => `${BASE}/skills/${path}`;
 
 const BOOT = `# lernapps practice – Start (Browser-Chat ohne npx)
 
-1. **Jetzt** den Creator bitten: [starter-kit.md](${BASE}/starter-kit.md) herunterladen und hochladen. Die Datei enthält den vollständigen Ablauf und alle Regeln. Ohne sie arbeitest du mit Zusammenfassungen und machst Fehler.
-2. Mit der Datei: Lies ihren Anfang („Ablauf ohne npx“) und folge ihm. Die Datei ist lang: lies sie abschnittsweise.
-3. Ohne Datei: [ablauf.md](${BASE}/ablauf.md) ist derselbe Ablauf; die Skills darin musst du einzeln abrufen.
+Ansatz: Material des Creators lesen → Seitenliste vorschlagen → auf „Ja“ warten → \`src/\` (YAML + SVG) schreiben → mit \`validate.mjs\` prüfen → ZIP übergeben.
+
+1. Hole das Kit: [lernapps-practice-kit.zip](${BASE}/lernapps-practice-kit.zip) (\`ablauf.md\`, alle Skills, \`validate.mjs\`). Kannst du keine Dateien laden und entpacken, bitte den Creator, das Kit hochzuladen, oder [starter-kit.md](${BASE}/starter-kit.md) (dieselben Inhalte in einer Datei).
+2. Lies im Kit \`ablauf.md\` ganz und folge ihm Schritt für Schritt. Lies jede Datei, die es nennt, ganz, bevor du die Phase beginnst.
+3. Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Datei laden oder lesen, \`validate.mjs\` ausführen), sage genau was und frage den Creator.
 
 Der Creator öffnet das fertige ZIP unter **${OPEN_URL}**.
 `;
 
 const GUIDE = `# lernapps practice – Ablauf ohne npx (Browser-Chat)
 
-**ZUERST:** Bitte den Creator in deiner ersten Nachricht, [starter-kit.md](${BASE}/starter-kit.md) herunterzuladen und hochzuladen. Ohne diese Datei fehlen dir Regeln.
-
 ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des Creators. Kein \`npx\`, kein GitHub-Konto. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 
 ## Das Wichtigste (Verstoß = nochmal)
 
-- LESEN: Du bekommst diese Seite meist nur zusammengefasst; Felder und Regeln fehlen dann. Darum bittet deine erste Nachricht an den Creator immer um [starter-kit.md](${BASE}/starter-kit.md) (alle Skills in einer Datei; [Kit-ZIP](${BASE}/lernapps-practice-kit.zip) mit \`validate.mjs\`). Danach arbeitest du nur mit dieser Datei.
-- ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. \`node validate.mjs src/\` bis \`OK:\`. Geht das nicht: dem Creator vor dem ersten ZIP sagen und um das Kit bitten.
+- LESEN: Lies jede genannte Datei ganz, nacheinander. Fehlt dir eine oder bekommst du nur eine Zusammenfassung, sage das dem Creator und frage nach.
+- ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. \`node validate.mjs src/\` bis \`OK:\`. Geht das nicht: dem Creator vor dem ersten ZIP sagen.
 - YAML: Text immer in einfache Anführungszeichen (\`'...'\`) oder \`|\`. Unquotiert brechen \`?\` \`:\` \`,\` \`#\`; keine Flow-Schreibweise (\`{}\`, \`[]\`) für Text; LaTeX (\`$\\frac{...}$\`) nie in \`"..."\` (\`\\f\`, \`\\t\` werden Steuerzeichen).
 - JE SEITE: ≥ 4 Übungen, < 75 % Auswahlfragen. \`open-task\` ≤ 1–2, nie statt \`matching\`/\`ordering\`. \`number\` nur, wenn das Rechnen etwas erklärt.
 - AUFGABEN: Jede Seite hat ≥ 1 Aufgabe, die auf einen Fall aus dem Material anwendet oder begründet. Keine zwei Aufgaben zum selben Satz. Die Antwort steht nicht in den zwei Zeilen darüber.
@@ -78,29 +77,29 @@ ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des C
 
 ## Phase 1: Explore (kein YAML)
 
-- lies [explore](${skillUrl("lernapps-practice-explore/SKILL.md")}), [photos](${skillUrl("lernapps-practice-photos/SKILL.md")}); bei unsicheren Fakten [research](${skillUrl("lernapps-content-research/SKILL.md")})
+- lies [explore](skills/lernapps-practice-explore/SKILL.md), [photos](skills/lernapps-practice-photos/SKILL.md); bei unsicheren Fakten [research](skills/lernapps-content-research/SKILL.md)
 - lies alle Fotos, dann erst die Seitenliste schreiben
-- frage EINMAL, nur was die Fotos nicht sagen (Anlass, Fach, Klassenstufe 1–13 stehen oft darauf) und was nur der Creator weiß; plus die Bitte um \`starter-kit.md\`. Frage nicht nach dem Umfang: er ist das Material. Biete keine Themen an, die das Material festlegt
+- frage EINMAL, nur was die Fotos nicht sagen (Anlass, Fach, Klassenstufe 1–13 stehen oft darauf) und was nur der Creator weiß. Frage nicht nach dem Umfang: er ist das Material. Biete keine Themen an, die das Material festlegt
 - Katalog prüfen: \`https://lernapps.net/apps/llms.txt\`; passt eine App → Link nennen
 - Umfang := Material
 
 ## Phase 2: Plan (kein YAML)
 
-- lies [plan](${skillUrl("lernapps-practice-plan/SKILL.md")}), [design](${skillUrl("lernapps-explainer-design/SKILL.md")}), [design-Regeln](${skillUrl("lernapps-explainer-design/references/rules.md")}), [exercise-patterns](${skillUrl("lernapps-exercise-patterns/SKILL.md")}) + Fach-Referenz in \`skills/lernapps-exercise-patterns/references/\` (\`mathematics\`, \`biology-geography\`, \`chemistry\`, \`physics\`, \`history\`, \`computer-science\`; \`foreign-languages\` nur im Kit-ZIP), [aufgabentypen](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")})
+- lies [plan](skills/lernapps-practice-plan/SKILL.md), [design](skills/lernapps-explainer-design/SKILL.md), [design-Regeln](skills/lernapps-explainer-design/references/rules.md), [exercise-patterns](skills/lernapps-exercise-patterns/SKILL.md) + Fach-Referenz in \`skills/lernapps-exercise-patterns/references/\` (\`mathematics\`, \`biology-geography\`, \`chemistry\`, \`physics\`, \`history\`, \`computer-science\`; \`foreign-languages\` nur im Kit-ZIP), [aufgabentypen](skills/lernapps-practice-photos/references/aufgabentypen.md)
 - je Seite: Ziel → Anschauung → Regel → Beispiel → Übung; Aufgabenmix; typische Schülerfehler fürs Feedback; SVGs
 - zeige einen kurzen, gegliederten Vorschlag (Annahmen \`(Vorschlag)\`, unsichere Fakten) ; nenne, welche Themen des Materials ohne Erklärung bewusst fehlen → **warte auf „Ja“**
 
 ## Phase 3: Code
 
-- lies [explainer](${skillUrl("lernapps-explainer/SKILL.md")}), [blocks](${skillUrl("lernapps-explainer/references/blocks.md")}), [exercises](${skillUrl("lernapps-explainer/references/exercises.md")}), [rules](${skillUrl("lernapps-explainer/references/rules.md")}), [structure](${skillUrl("lernapps-explainer/references/structure.md")}) (Fremdsprachen auch [language-tasks](${skillUrl("lernapps-explainer/references/language-tasks.md")}), nur im Kit-ZIP), [content-questions](${skillUrl("lernapps-content-questions/SKILL.md")}), [question-types](${skillUrl("lernapps-content-questions/references/question-types.md")})
-- Muster: [app.yaml](${BASE}/minimal/src/app.yaml), [chapter.yaml](${BASE}/minimal/src/kapitel/chapter.yaml), [seite.yaml](${BASE}/minimal/src/kapitel/seite.yaml)
+- lies [explainer](skills/lernapps-explainer/SKILL.md), [blocks](skills/lernapps-explainer/references/blocks.md), [exercises](skills/lernapps-explainer/references/exercises.md), [rules](skills/lernapps-explainer/references/rules.md), [structure](skills/lernapps-explainer/references/structure.md) (Fremdsprachen auch [language-tasks](skills/lernapps-explainer/references/language-tasks.md), nur im Kit-ZIP), [content-questions](skills/lernapps-content-questions/SKILL.md), [question-types](skills/lernapps-content-questions/references/question-types.md)
+- Muster: [app.yaml](minimal/src/app.yaml), [chapter.yaml](minimal/src/kapitel/chapter.yaml), [seite.yaml](minimal/src/kapitel/seite.yaml)
 - schreibe \`src/app.yaml\`, \`src/<kapitel>/chapter.yaml\`, \`<seite>.yaml\`, \`src/images/<name>.svg\`; Namen nur \`a-z\` \`0-9\` \`-\`
 - SVG: \`viewBox\`; kein \`<script>\`, \`on…=\`, \`<foreignObject>\`, kein externer Link; \`source: eigene Zeichnung\`, \`licence: CC-BY-4.0\`
-- \`selfAssessment\` geplant → [self-assessment](${skillUrl("lernapps-explainer-self-assessment/SKILL.md")}); in jede \`chapter.yaml\`, jede Übung höchstens einmal
+- \`selfAssessment\` geplant → [self-assessment](skills/lernapps-explainer-self-assessment/SKILL.md); in jede \`chapter.yaml\`, jede Übung höchstens einmal
 
 ## Phase 4: Prüfen, übergeben
 
-- \`node validate.mjs src/\` ([Kit](${BASE}/validate.mjs)) → jeden \`ERROR\` beheben → \`HINT\`s prüfen → \`OK:\`
+- \`node validate.mjs src/\` ([Kit](validate.mjs)) → jeden \`ERROR\` beheben → \`HINT\`s prüfen → \`OK:\`
 - mit dem Material abgleichen (UMFANG)
 - Abbildungen kannst du nicht ansehen: bitte den Creator, jede auf \`/open/\` zu prüfen (Beschriftungen, Zahlen, Marker)
 - erst dann: \`src/\` als ZIP packen (\`src/app.yaml\` oben), dem Creator ZIP + **${OPEN_URL}** geben

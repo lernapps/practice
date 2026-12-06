@@ -6,9 +6,8 @@
 
 Nutze diesen Weg, wenn Du keinen Zugang zu einer Shell mit Node 22.18+ und `npx` hast. Du baust einen schemakompatiblen Explainer (Format 1, nur YAML + optional SVG/Bilder unter `src/`, keine Vue-Komponenten) und gibst dem Creator eine ZIP-Datei mit dem Ordner `src/`:
 
-1. Lies die Anleitung `https://lernapps.net/practice/agent/guide.md` im Wortlaut. Fasst Dein Abruf-Werkzeug Seiten nur zusammen, oder hast Du keinen Webzugriff, bitte den Creator, `https://lernapps.net/practice/agent/lernapps-practice-kit.zip` (alle Skills und `validate.mjs`) herunterzuladen und Dir hochzuladen, und arbeite damit.
-2. Folge der Anleitung (Anlass/Material klären → kurzen Vorschlag abnicken → `src/` schreiben → mit `node validate.mjs src/` prüfen → erst dann als ZIP packen).
-3. Gib dem Creator die ZIP-Datei und den Link `https://lernapps.net/practice/open/`: Dort öffnet und prüft der Browser die App lokal, speichert sie auf dem Gerät und bietet einen Ein-Klick-Download als einzelne Offline-HTML-Datei.
+1. Lies `https://lernapps.net/practice/agent/guide.md` und folge ihm genau. Es führt Dich zum Kit mit dem vollständigen Ablauf und allen Regeln.
+2. Gib dem Creator die ZIP-Datei und den Link `https://lernapps.net/practice/open/`: Dort öffnet und prüft der Browser die App lokal, speichert sie auf dem Gerät und bietet einen Ein-Klick-Download als einzelne Offline-HTML-Datei.
 
 ## Weg 2: Coding-Agent mit Shell, Node 22.18+, git und Zugang zur npm-Registry
 

@@ -100,7 +100,7 @@ Material: fünf Fotos eines Arbeitsblatts „Fisch-Checker“ (Biologie, Klasse 
 
 Befunde und was daraus wurde:
 
-- **Zusammenfassung.** In allen sechs Läufen kam `guide.md` nur zusammengefasst an (0 von 22 bis 30 Seiten im Wortlaut). Eine Bedingung („wenn du nur eine Zusammenfassung hast …“) überlebt das nicht; der Agent kann sie nicht prüfen. Daraus: `guide.md` ist nur noch eine kurze Startseite, die ohne Bedingung um `starter-kit.md` bittet; der Ablauf steht in `ablauf.md` und am Anfang des Kits. Die neue Startseite bestand Iteration 4: beide Läufe baten sofort um das Kit.
+- **Zusammenfassung.** In allen sechs Läufen kam `guide.md` nur zusammengefasst an (0 von 22 bis 30 Seiten im Wortlaut). Eine Bedingung („wenn du nur eine Zusammenfassung hast …“) überlebt das nicht; der Agent kann sie nicht prüfen. Daraus: `guide.md` ist nur noch eine kurze Startseite: Ansatz, Link auf das Kit, Umgang mit dem Kit, nichts erfinden, bei Unfähigkeit nachfragen. Der Ablauf steht genau einmal, als `ablauf.md` im Kit (und am Anfang von `starter-kit.md`). Die neue Startseite bestand Iteration 4: beide Läufe baten sofort um das Kit.
 - **Mit dem Kit** bestanden alle vier Läufe die Prüfung; die Fehler der ersten Fassungen (Beschriftung `alt`, gleichartige Aufgaben) fing `validate.mjs` vor dem Packen ab.
 - **Das Kit war nicht vollständig:** `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research` und die Fach-Referenzen fehlten in `starter-kit.md`. Behoben, ein Test prüft jetzt, dass jede verlinkte Seite im Kit steht.
 - **Lange Datei:** Sonnet las das Kit nur zu etwa der Hälfte am Stück. Das Kit beginnt jetzt mit dem Hinweis, es abschnittsweise zu lesen.
