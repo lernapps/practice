@@ -129,3 +129,6 @@ Die Runtime beruht auf Format 2. Der Browser-Weg schreibt `format: 2` + `strand:
 - Beide Apps OK (Format 2, strand none). Falschantworten besser, bei Sonnet teils Unsinnsoptionen.
 - Befunde aus den tooling-Skills (npx-Befehle, fehlende Dateien im ZIP, links optional/Pflicht, Commit-Phase, biology.json): Issue für lernapps/tooling nur auf Wunsch.
 - Offen: Zeichnungen auf /open/ prüfen (nur ein Mensch), PR-Text aktualisieren.
+
+## KD-14: [shell]-Kennzeichen in den Skills
+Was nur mit Shell und Projektordner gilt (npx, lernapps check, node_modules, .agents/, .vibe/, curl, npm run), beginnt mit `[shell]` (Zeile, Listenpunkt, Absatz oder Überschrift). tooling: Kennzeichen in den Skills des Browser-Wegs + test/skills-shell-marker.test.ts (Branch claude/blissful-babbage-nmbvze, ohne Issue, ohne PR). practice: gleiche Kennzeichen in explore/plan, eine Regel in ablauf.md. Wirkt im Kit erst, wenn tooling released und hier aktualisiert ist.

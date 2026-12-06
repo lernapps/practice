@@ -2,6 +2,8 @@
 
 Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Dateien laden oder lesen, `validate.mjs` ausführen), sage genau was und frage den Creator; bitte ihn bei Bedarf, das Kit-ZIP hochzuladen.
 
+Kennzeichen `[shell]` am Anfang einer Zeile, eines Listenpunkts, eines Absatzes oder einer Überschrift: gilt nur mit Shell und Projektordner. Überspringe es (`npx`, `lernapps check`, `node_modules`, `.agents/`, `.vibe/`, `curl`); `validate.mjs` ersetzt die Prüfung.
+
 ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 
 ## Das Wichtigste (Verstoß = nochmal)

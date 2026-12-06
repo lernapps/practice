@@ -151,6 +151,12 @@ describe("the skills", () => {
     assert.ok(!/zwei Wochen|öffentlich|einreich/i.test(explore), "publishing is the business of the last skill, not of Explore");
     assert.match(read("skills/process/lernapps-practice-submit/SKILL.md"), /zwei Wochen öffentlich/);
   });
+  it("mark what applies only with a shell, and ablauf.md says to skip it", () => {
+    for (const skill of ["explore", "plan"]) {
+      assert.match(read(`skills/process/lernapps-practice-${skill}/SKILL.md`), /\[shell\]/);
+    }
+    assert.match(read("guidance/agent/ablauf.md"), /`\[shell\]`/);
+  });
   it("say that the app stores nothing about the learners", () => {
     assert.match(read("skills/process/lernapps-practice-submit/SKILL.md"), /speichert nichts über die Lernenden/);
   });

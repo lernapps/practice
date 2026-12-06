@@ -8,9 +8,10 @@ license: MIT
 
 ## Wann benutzen
 
-- Explore des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`). Der Plan sagt, wann Du
-  diesen Skill lädst und wann Du wartest.
-- Das Ergebnis: Anlass, Lernende und der Umfang aus dem Material, unter „Answers“ und „Notes“ des Plans.
+- [shell] Explore des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`). Der Plan sagt,
+  wann Du diesen Skill lädst und wann Du wartest.
+- Das Ergebnis: Anlass, Lernende und der Umfang aus dem Material. [shell] Sie stehen unter „Answers“ und „Notes“ des
+  Plans.
 
 ## Der Creator hat wenig Zeit
 
@@ -35,8 +36,10 @@ entscheidest Du im Plan selbst.
 
 ## Den Katalog durchsuchen
 
-Lies den Katalog vollständig: https://lernapps.net/apps/llms.txt (mit curl laden, dann lesen). Suche nach Fach, Stufe
-und Thema. Passt eine App zum Anlass, nenne den Link und frage, ob sie reicht. Reicht sie, endet der Plan.
+Lies den Katalog vollständig: https://lernapps.net/apps/llms.txt. Suche nach Fach, Stufe und Thema. Passt eine App zum
+Anlass, nenne den Link und frage, ob sie reicht. Reicht sie, endet der Plan.
+
+[shell] Lade den Katalog mit `curl`, dann lies ihn.
 
 ## Beim Umfang bleiben
 
