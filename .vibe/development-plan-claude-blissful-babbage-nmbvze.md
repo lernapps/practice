@@ -136,3 +136,7 @@ Was nur mit Shell und Projektordner gilt (npx, lernapps check, node_modules, .ag
 ## Iteration 7 (tooling 0.23.0, [shell] im Build entfernt)
 - Beide Apps OK (Format 2). Kein npx/node_modules/.vibe/curl mehr im Kit; Sonnet holte das ZIP selbst, Haiku bat darum.
 - Offen für tooling: labelled-figure ohne Legende verlangt alle Teilnamen im alt (widerspricht „Abbildung verrät die Lösung nicht“); links optional/Pflicht; Commit-Phase; fehlende Dateien im Kit (map-rules.md, story-characters.svg, components.md).
+
+## Iteration 8 (absolute Links)
+- Beide holten das ZIP selbst (WebFetch legt es als Datei ab); Haiku erst nach dem Plan. Beide Apps OK.
+- Offen: llms.txt „Lade zuerst das Kit-ZIP“; ablauf.md „Abbildungen nicht ansehbar“ lockern; Reste in tooling-Skills (Commit/Notes, Anführungszeichen, links).
