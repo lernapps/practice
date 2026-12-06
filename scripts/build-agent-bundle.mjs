@@ -13,6 +13,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
 import { build } from "vite";
+import { stripShell } from "./strip-shell.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = resolve(process.argv[2] ?? join(ROOT, "_site"));
@@ -147,7 +148,7 @@ function copySkill(sourceDir, targetName, exclude = new Set()) {
     if (!file.name.endsWith(".md") || exclude.has(file.name)) continue;
     const out = join(destDir, file.name);
     mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, file.data);
+    writeFileSync(out, stripShell(file.data.toString("utf8")));
   }
 }
 

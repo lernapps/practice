@@ -10,8 +10,8 @@ license: MIT
 
 - [shell] Explore des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`). Der Plan sagt,
   wann Du diesen Skill lädst und wann Du wartest.
-- Das Ergebnis: Anlass, Lernende und der Umfang aus dem Material. [shell] Sie stehen unter „Answers“ und „Notes“ des
-  Plans.
+- Das Ergebnis: Anlass, Lernende und der Umfang aus dem Material.
+- [shell] Sie stehen unter „Answers“ und „Notes“ des Plans.
 
 ## Der Creator hat wenig Zeit
 
