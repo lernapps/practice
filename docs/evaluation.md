@@ -82,3 +82,28 @@ Der Unteragent ist kein Chat: Er hat Werkzeuge, die ein Chat nicht hat, und sein
 | 3 bis 5 | Frische Sitzung mit Shell als Unteragent, nur die Anleitung | Fotos | je 1 Lauf, ohne Meldung | ohne Befund | Eingereicht über `zip_url` statt des Formulars. Die Befunde betrafen die Anleitung und flossen in die Skills. |
 
 Die Durchläufe 1 und 2 galten der früheren Anleitung für einen Chat ohne Shell. Offen: ein Lauf mit dem Formular im Browser statt `zip_url`.
+
+### Chat ohne Shell (Unteragent, Vorschau von PR 135, 06.12.2026)
+
+Material: fünf Fotos eines Arbeitsblatts „Fisch-Checker“ (Biologie, Klasse 6) mit Handschrift eines Kindes, außerhalb des Repos. Je Iteration ein frischer Lauf mit Haiku und mit Sonnet, nur die Adresse der Vorschau; das Kit gab ich erst heraus, wenn der Assistent darum bat.
+
+| Iteration | Modell | Bat in der ersten Antwort um das Kit | Ergebnis | `validate.mjs` |
+| --- | --- | --- | --- | --- |
+| 1 | Haiku | nein (erst nach dem Vorschlag, mit „oder ohne Prüfung bauen“) | 4 Seiten, 1 offene Aufgabe | OK |
+| 1 | Sonnet | ja | 5 Seiten, mit Selbsteinschätzung | OK |
+| 2 | Haiku | nein | Lauf nach der ersten Rückfrage beendet | – |
+| 2 | Sonnet | ja | 5 Seiten, mit Selbsteinschätzung | OK, nach 2 Fehlern und 1 Hinweis |
+| 3 | Haiku | nein (nach dem Vorschlag; lieferte kein ungeprüftes ZIP) | 4 Seiten, mit Selbsteinschätzung | OK |
+| 3 | Sonnet | nein (nannte nur die Kit-ZIP) | 4 Seiten, ohne Selbsteinschätzung, ZIP ungeprüft übergeben | 9 Fehler bei meiner Prüfung (Felder der `points` erraten) |
+
+Befunde und was daraus wurde:
+
+- **Zusammenfassung.** In allen sechs Läufen kam `guide.md` nur zusammengefasst an (0 von 22 bis 30 Seiten im Wortlaut). Eine Bedingung („wenn du nur eine Zusammenfassung hast …“) überlebt das nicht; der Agent kann sie nicht prüfen. Daraus: `guide.md` ist nur noch eine kurze Startseite, die ohne Bedingung um `starter-kit.md` bittet; der Ablauf steht in `ablauf.md` und am Anfang des Kits. Die neue Startseite ist noch nicht in einem Lauf geprüft.
+- **Mit dem Kit** bestanden alle vier Läufe die Prüfung; die Fehler der ersten Fassungen (Beschriftung `alt`, gleichartige Aufgaben) fing `validate.mjs` vor dem Packen ab.
+- **Das Kit war nicht vollständig:** `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research` und die Fach-Referenzen fehlten in `starter-kit.md`. Behoben, ein Test prüft jetzt, dass jede verlinkte Seite im Kit steht.
+- **Lange Datei:** Sonnet las das Kit nur zu etwa der Hälfte am Stück. Das Kit beginnt jetzt mit dem Hinweis, es abschnittsweise zu lesen.
+- **Fragen:** Alle Läufe fragten nach Umfang, Klasse oder Anlass, obwohl die Fotos sie nannten. Die Regel fragt jetzt nur, was die Fotos nicht sagen.
+- **Abbildungen:** Die Agenten konnten ihre SVGs nicht ansehen. In einer Zeichnung (Haiku, Iteration 3) stehen „A: Forelle“ und „B: Flussbarsch“ unter den Fischen, obwohl die Aufgabe genau diese Zuordnung verlangt (`explainer-figure-hides-answer`). Der Validator meldet das nicht. Offen als Befund für lernapps/tooling.
+- **Falsche Auskunft:** Der `explore`-Skill sagte auch im Chat, die App sei zwei Wochen öffentlich. Behoben.
+
+Einschränkungen: eine Aufgabe, ein Material, je Iteration ein Lauf je Modell. Die Unteragenten sind keine echten Chats (siehe oben). Die Fakten der Apps und die Zeichnungen sind nur stichprobenartig gesehen worden.

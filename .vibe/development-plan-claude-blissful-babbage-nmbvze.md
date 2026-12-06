@@ -66,9 +66,9 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 - [x] `docs/llms.txt`, explore- und plan-Skill anpassen
 - [x] `npm test`, `npm run build`, `npm run check`
 - [x] `docs/evaluation.md` und `docs/en/evaluation.md` ergänzen (Abschnitt ohne Ergebnisse)
-- [ ] Commit, Push, PR, Vorschau abwarten
-- [ ] Eval-Läufe (a) und (b) mit Unteragent, Ergebnisse eintragen, Befunde zuordnen
-- [ ] Issue für G (tooling)
+- [x] Commit, Push, PR, Vorschau abwarten
+- [x] Eval-Läufe (a) und (b) mit Unteragent, Ergebnisse eintragen, Befunde zuordnen
+- [ ] Issue für G (tooling): Meldung „is not allowed here“ bei Kommas in Optionen; Meldung „source is missing“ bei erratenen `points` der `open-task`; Abbildung verrät die Lösung wird nicht erkannt. Nicht angelegt: Der Nutzer hat es nicht verlangt.
 
 ### Completed
 *None yet*
@@ -81,6 +81,10 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 ### Iteration 2 (neuer Guide: Regeln und Schritte als Stichpunkte; Haiku und Sonnet, nur Vorschau-Adresse)
 - Sonnet bat in der ersten Antwort um das Kit, las es aber nur in Teilen (Zeilen 1–1044 von 2166; die Explainer-Skills kamen später). Haiku bat wieder nicht um das Kit, obwohl der Guide es verlangte: Die Regel stand in der Mitte der Zusammenfassung, nicht am Anfang. Beide fragten außerdem nach dem Umfang, obwohl er das Material ist.
 - Änderung: Der erste Satz des Guides bittet unbedingt um `starter-kit.md` (ohne Bedingung „wenn du nur eine Zusammenfassung hast“, die ein Agent nicht prüfen kann). Das Kit beginnt mit einem Hinweis, es abschnittsweise zu lesen.
+
+### Iteration 3 und Ergebnis
+- Beide Agenten lasen den Guide wieder nur als Zusammenfassung und baten nicht in der ersten Antwort um das Kit; Sonnet lieferte ein ungeprüftes ZIP (9 Fehler bei meiner Prüfung). Daher: `guide.md` ist nur noch eine Startseite (654 Zeichen), der Ablauf steht in `ablauf.md` und am Anfang des Kits. Diese Änderung ist nicht mehr in einem Lauf geprüft (Limit 3 × 2 erreicht).
+- Ergebnisse stehen in `docs/evaluation.md` (de, en).
 
 ## Commit
 ### Tasks

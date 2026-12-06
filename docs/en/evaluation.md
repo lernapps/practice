@@ -82,3 +82,28 @@ The sub-agent is not a chat: it has tools a chat lacks, and its `WebFetch` summa
 | 3 to 5 | A fresh session with a shell as a sub-agent, only the guide | Photos | 1 run each, no message | no finding | Submitted through `zip_url` instead of the form. The findings concerned the guide and went into the skills. |
 
 Tests 1 and 2 were of the earlier guide for a chat without a shell. Open: a run with the form in a browser instead of `zip_url`.
+
+### Chat without a shell (sub-agent, preview of PR 135, 6 December 2026)
+
+Material: five photos of a worksheet "Fisch-Checker" (biology, grade 6) with a child's handwriting, kept outside the repo. One fresh run each with Haiku and Sonnet per iteration, with the preview address only; I handed out the kit only once the assistant asked for it.
+
+| Iteration | Model | Asked for the kit in its first reply | Result | `validate.mjs` |
+| --- | --- | --- | --- | --- |
+| 1 | Haiku | no (only after the proposal, offering to build without a check) | 4 pages, 1 open task | OK |
+| 1 | Sonnet | yes | 5 pages, with self-assessment | OK |
+| 2 | Haiku | no | run ended after the first question | – |
+| 2 | Sonnet | yes | 5 pages, with self-assessment | OK, after 2 errors and 1 hint |
+| 3 | Haiku | no (after the proposal; it did not hand over an unchecked ZIP) | 4 pages, with self-assessment | OK |
+| 3 | Sonnet | no (only mentioned the kit ZIP) | 4 pages, without self-assessment, ZIP handed over unchecked | 9 errors in my check (guessed fields of `points`) |
+
+Findings and what came of them:
+
+- **Summary.** In all six runs `guide.md` arrived only summarised (0 of 22 to 30 pages word for word). A condition ("if you only have a summary …") does not survive that; the agent cannot check it. So `guide.md` is now only a short start page that asks for `starter-kit.md` unconditionally; the procedure is in `ablauf.md` and at the head of the kit. The new start page has not yet been checked in a run.
+- **With the kit** all four runs passed the check; `validate.mjs` caught the errors of the first drafts (`alt` labels, similar tasks) before packing.
+- **The kit was incomplete:** `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research` and the subject references were missing from `starter-kit.md`. Fixed; a test now checks that every linked page is in the kit.
+- **Long file:** Sonnet read only about half of the kit in one go. The kit now starts with a note to read it in sections.
+- **Questions:** Every run asked about scope, grade or occasion, although the photos gave them. The rule now asks only what the photos do not say.
+- **Figures:** The agents could not look at their SVGs. One drawing (Haiku, iteration 3) labels "A: Forelle" and "B: Flussbarsch" under the fish, although the task asks for exactly that matching (`explainer-figure-hides-answer`). The validator does not report it. Open as a finding for lernapps/tooling.
+- **Wrong information:** The `explore` skill said, also in the chat, that the app is public for two weeks. Fixed.
+
+Limits: one task, one material, one run per model and iteration. The sub-agents are not real chats (see above). The facts of the apps and the drawings were only seen at random.
