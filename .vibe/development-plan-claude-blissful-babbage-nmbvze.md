@@ -86,6 +86,11 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 - Beide Agenten lasen den Guide wieder nur als Zusammenfassung und baten nicht in der ersten Antwort um das Kit; Sonnet lieferte ein ungeprüftes ZIP (9 Fehler bei meiner Prüfung). Daher: `guide.md` ist nur noch eine Startseite (654 Zeichen), der Ablauf steht in `ablauf.md` und am Anfang des Kits. Diese Änderung ist nicht mehr in einem Lauf geprüft (Limit 3 × 2 erreicht).
 - Ergebnisse stehen in `docs/evaluation.md` (de, en).
 
+### Didaktische Durchsicht der Apps und Folge (Nutzer: Falschantworten wichtig)
+- Befunde: Aufgaben prüfen oft nur das Lesen des Absatzes darüber; Texte fast wörtlich aus dem Material; Abbildungen mit Beschriftung, die die Lösung verrät (zwei Modelle); abstrakte Kiemenzeichnung ohne Beschriftung; dünne Erklärung (Haiku, etwa 60 Wörter); Falschantworten teils unsinnig.
+- Änderung: Regeln AUFGABEN, FALSCHANTWORTEN (übliche Missverständnisse oder plausible Verwechslungen), TEXT, ABBILDUNG im Ablauf; `plan`-Skill entsprechend. `llms.txt` der Vorschau verweist jetzt auf die Vorschau (sed in `build.sh`), damit Agenten dort einsteigen können.
+- Iteration 4 (Nutzer verlangt): Einstieg über `llms.txt` der Vorschau, Haiku und Sonnet, frisch.
+
 ## Commit
 ### Tasks
 - [ ] *To be added when this phase becomes active*

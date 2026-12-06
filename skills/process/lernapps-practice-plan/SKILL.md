@@ -74,7 +74,9 @@ Reichhaltige Blöcke des Explainers (wie, sagt der Skill `lernapps-explainer`):
 
 Mehr Schwierigkeit kommt aus dem Stoff des Materials, nicht aus der Form:
 
-- Falsche Optionen sind Verwechslungen, die der Stoff nahelegt, kein offensichtlicher Unsinn.
+- Falsche Optionen sind übliche Missverständnisse des Stoffs oder halbwegs plausible Verwechslungen, die ein Kind wirklich
+  wählen würde (das Material nennt sie oder legt sie nahe), kein offensichtlicher Unsinn. Die Rückmeldung zeigt, woran man
+  den Irrtum erkennt.
 - Steigere in Stufen: Wissen, dann ein Fall aus dem Material, dann begründen („Prüfe die Aussage und erkläre“).
 - `matching` mit `distractors` oder `ordering` statt der vierten Auswahlfrage.
 - Rechnen nur, wenn die Zahl etwas zeigt. „Um wie viele Sekunden schneller?“ prüft nur das Rechnen.
