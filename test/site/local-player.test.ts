@@ -2,7 +2,7 @@
 // bundle (scripts/build-agent-bundle.mjs) and local browser player (scripts/build-player.mjs + player/player.ts).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
@@ -18,14 +18,12 @@ function makeTempDir(prefix: string): string {
 }
 
 describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
-  it("generates phase checklist guide, standalone validate.mjs, verbatim skills, minimal example, starter-kit.md and kit ZIP without raw JSON schemas", () => {
+  it("generates phase checklist guide, standalone validate.mjs, verbatim skills, minimal example and kit ZIP without raw JSON schemas", () => {
     const out = makeTempDir("practice-agent");
     try {
       execFileSync(process.execPath, [join(root, "scripts/build-agent-bundle.mjs"), out], { stdio: "pipe" });
       const agent = join(out, "agent");
-      assert.ok(existsSync(join(agent, "guide.md")));
-      assert.ok(existsSync(join(agent, "starter-kit.md")));
-      assert.ok(existsSync(join(agent, "validate.mjs")));
+            assert.ok(existsSync(join(agent, "validate.mjs")));
       assert.ok(existsSync(join(agent, "minimal/src/app.yaml")));
       assert.ok(existsSync(join(agent, "lernapps-practice-kit.zip")));
 
@@ -36,23 +34,57 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
 
       const prefix = process.env.SITE_PATH_PREFIX ?? "/practice/";
       const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const guide = readFileSync(join(agent, "guide.md"), "utf8");
-      assert.match(guide, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
-      assert.match(guide, /validate\.mjs/);
-      assert.doesNotMatch(guide, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
-      assert.match(guide, /## Phase 1: Explore/);
-      assert.match(guide, /## Phase 2: Plan/);
-      assert.match(guide, /## Phase 3: Code/);
-      assert.match(guide, /## Phase 4:/);
+      assert.match(readFileSync(join(agent, "ablauf.md"), "utf8"), /validate\.mjs/);
+      const ablauf = readFileSync(join(agent, "ablauf.md"), "utf8");
+      assert.match(ablauf, /## Plan \(Explore, Plan, Code\)/);
+      assert.match(ablauf, /## Commit/);
 
-      // Every linked agent URL in guide.md must resolve to an emitted file under _site/agent/
-      const links = [
-        ...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),
-      ].map((m) => m[1]!);
-      assert.ok(links.length >= 12, `expected linked skills in guide.md, got ${links.length}`);
-      for (const rel of links) {
-        assert.ok(existsSync(join(agent, rel)), `guide.md links missing file: agent/${rel}`);
+      // What a chat session without a shell got wrong, in the first screen of the guide (see docs/evaluation.md)
+      const top = ablauf.slice(0, ablauf.indexOf("## Plan (Explore"));
+      assert.match(top, /Erst prüfen, dann packen/);
+      assert.match(top, /einfache Anführungszeichen/);
+      assert.match(top, /Nur das Material/);
+      // ablauf.md is the index: absolute links (with the preview prefix) to every skill and file it names must resolve inside the kit
+      const named = [...ablauf.matchAll(new RegExp(`\\(https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/((?:skills|minimal)\\/[a-zA-Z0-9_./-]+|validate\\.mjs|plan\\.md)\\)`, "g"))].map((m) => m[1]!);
+      assert.ok(named.length >= 12, `expected files named in ablauf.md, got ${named.length}`);
+      for (const rel of named) assert.ok(existsSync(join(agent, rel)), `ablauf.md names missing ${rel}`);
+      assert.doesNotMatch(ablauf, /Bundesland/, "the scope comes from the material, not from the federal state");
+
+      // ablauf.md carries the rule not to deviate or invent, and the address where the creator opens the ZIP
+      assert.match(ablauf, /erfinde nichts/);
+      assert.match(ablauf, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
+      assert.doesNotMatch(ablauf, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
+
+      // What a skill marks with [coding-agent] (only with a shell and a project folder) is not in the kit
+      for (const rel of ["lernapps-practice-explore/SKILL.md", "lernapps-practice-plan/SKILL.md"]) {
+        const skill = readFileSync(join(agent, "skills", rel), "utf8");
+        assert.doesNotMatch(skill, /\[shell\]|\.vibe\/plans|curl/, `skills/${rel} keeps shell-only text`);
       }
+
+      // No skill of the kit names a command or a path that a chat does not have
+      const skillsDir = join(agent, "skills");
+      for (const file of readdirSync(skillsDir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".md"))) {
+        const text = readFileSync(join(skillsDir, file), "utf8");
+        assert.doesNotMatch(text, /npx|node_modules|\.agents\/|\.vibe\/|npm run|curl|\[shell\]/, `skills/${file} names something only a shell has`);
+      }
+
+      // Every relative link of a kit skill leads to a file of the kit
+      for (const file of readdirSync(skillsDir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".md"))) {
+        const dir = join(skillsDir, file, "..");
+        for (const [, target] of readFileSync(join(skillsDir, file), "utf8").matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
+          if (/^[a-z]+:/.test(target!)) continue;
+          assert.ok(existsSync(join(dir, target!)), `skills/${file} links ${target}, which the kit lacks`);
+        }
+      }
+
+      // plan.md is the plan template without what holds only with a shell, and without its front matter
+      const plan = readFileSync(join(agent, "plan.md"), "utf8");
+      assert.doesNotMatch(plan, /\[shell\]|npx|node_modules|\.agents\/|\.vibe\/|npm run|\bgrep\b|prePushFailures/);
+      for (const heading of ["## Goal", "## Key decisions", "## Notes", "## Explore", "## Plan", "## Code", "### Answers"]) {
+        assert.ok(plan.includes(heading), `plan.md lacks ${heading}`);
+      }
+      assert.ok(!plan.startsWith("---"), "plan.md keeps the front matter");
+      assert.equal(plan.split("<!--").length, plan.split("-->").length, "plan.md has an HTML comment that is not closed");
 
       // Key didactic skills must be present verbatim
       for (const skill of [
@@ -76,6 +108,22 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
         encoding: "utf8",
       });
       assert.match(okOut, /^OK:/);
+      assert.match(okOut, /Format 2 valid/);
+      assert.match(ablauf, /`format: 2`[^\n]*`strand: none`/, "ablauf.md names the format of src/app.yaml");
+
+      // An app without format: 2 and strand: none is rejected with a clear message
+      const oldFormat = makeTempDir("practice-format1");
+      try {
+        cpSync(join(agent, "minimal/src"), join(oldFormat, "src"), { recursive: true });
+        const appYaml = join(oldFormat, "src/app.yaml");
+        writeFileSync(appYaml, readFileSync(appYaml, "utf8").replace(/^format: 2\nstrand: none\n/, ""));
+        assert.throws(
+          () => execFileSync(process.execPath, [join(agent, "validate.mjs"), join(oldFormat, "src")], { encoding: "utf8", stdio: "pipe" }),
+          /format: 2/,
+        );
+      } finally {
+        rmSync(oldFormat, { recursive: true, force: true });
+      }
 
       // And fails cleanly with actionable ERROR lines on invalid YAML content
       const brokenDir = makeTempDir("practice-broken");

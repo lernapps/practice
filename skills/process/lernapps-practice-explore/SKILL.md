@@ -1,6 +1,6 @@
 ---
 name: lernapps-practice-explore
-description: Use in Explore of a lernapps practice plan when someone needs a learning app for an occasion - a class test, a cover lesson, finding out where a class stands, missed work - even if they only say "Klassenarbeit", "Vertretung" or "für die Arbeit üben". Ask once what only the creator knows, search the catalog, say what the preview means for privacy, set the scope from the material and stick to it, then move on to Plan without asking.
+description: Use in Explore of a lernapps practice plan when someone needs a learning app for an occasion - a class test, a cover lesson, finding out where a class stands, missed work - even if they only say "Klassenarbeit", "Vertretung" or "für die Arbeit üben". Ask once what only the creator knows, search the catalog, say what stays out of the app, set the scope from the material and stick to it, then move on to Plan without asking.
 license: MIT
 ---
 
@@ -8,23 +8,25 @@ license: MIT
 
 ## Wann benutzen
 
-- Explore des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`). Der Plan sagt, wann Du
-  diesen Skill lädst und wann Du wartest.
-- Das Ergebnis: Anlass, Lernende und der Umfang aus dem Material, unter „Answers“ und „Notes“ des Plans.
+- [coding-agent] Explore des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`). Der Plan sagt,
+  wann Du diesen Skill lädst und wann Du wartest.
+- Das Ergebnis: Anlass, Lernende und der Umfang aus dem Material.
+- [coding-agent] Sie stehen unter „Answers“ und „Notes“ des Plans.
 
 ## Der Creator hat wenig Zeit
 
 Eltern haben keine Zeit für viele Rückfragen. Frage nur, was nur der Creator weiß, in einer Nachricht:
 
 - wofür die App gebraucht wird (der Anlass),
-- Fach, Klassenstufe (1 bis 13), Bundesland; bei Religion die Konfession, denn Zählweisen (Bücher der Bibel, Gebote)
-  hängen davon ab,
+- Fach, Klassenstufe (1 bis 13); bei Religion die Konfession, denn Zählweisen (Bücher der Bibel, Gebote) hängen davon
+  ab,
 - nach dem Material (Fotos von Arbeitsblättern, Buchseiten, Selbsttests).
+
+Das Thema und der Umfang kommen aus dem Material, nicht aus Deiner Frage: Bietest Du Themen zur Auswahl an, schränkst
+Du ein, was die Fotos schon festlegen. Nach dem Bundesland fragst Du nicht.
 
 Sage in derselben Nachricht, was der Creator vorher wissen muss:
 
-- Die App ist zwei Wochen lang öffentlich erreichbar, unter einer Adresse mit Nummer. Das Issue, in dem sie
-  eingereicht wird, ist ebenfalls öffentlich.
 - Namen, Schule, Klasse, Lehrkraft und die Handschrift des Kindes kommen nicht in die App.
 - Am meisten hilft die App, wenn das Kind vorher selbst sein Material durchsieht. Das ist ein Tipp; Du wartest nicht
   darauf.
@@ -34,8 +36,10 @@ entscheidest Du im Plan selbst.
 
 ## Den Katalog durchsuchen
 
-Lies den Katalog vollständig: https://lernapps.net/apps/llms.txt (mit curl laden, dann lesen). Suche nach Fach, Stufe
-und Thema. Passt eine App zum Anlass, nenne den Link und frage, ob sie reicht. Reicht sie, endet der Plan.
+Lies den Katalog vollständig: https://lernapps.net/apps/llms.txt. Suche nach Fach, Stufe und Thema. Passt eine App zum
+Anlass, nenne den Link und frage, ob sie reicht. Reicht sie, endet der Plan.
+
+[coding-agent] Lade den Katalog mit `curl`, dann lies ihn.
 
 ## Beim Umfang bleiben
 

@@ -18,7 +18,8 @@ rm -rf _site
 mkdir -p _site
 cp site/404.html site/style.css site/open.css site/spa.css _site/
 cp -r site/example _site/
-cp docs/llms.txt _site/llms.txt
+# A preview points its assistant to the preview (the addresses of this site), not to the live site.
+sed "s#https://lernapps.net/practice/#https://lernapps.net${PREFIX}#g" docs/llms.txt > _site/llms.txt
 
 # Markdown to pages (scripts/pages.mjs), German and English.
 node scripts/pages.mjs docs _site

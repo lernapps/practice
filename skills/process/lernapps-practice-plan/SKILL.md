@@ -8,8 +8,8 @@ license: MIT
 
 ## Wann benutzen
 
-- Plan des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`), wenn Anlass und Umfang
-  aus Explore feststehen.
+- [coding-agent] Plan des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`), wenn Anlass und
+  Umfang aus Explore feststehen.
 - Das Ergebnis ist ein Vorschlag, dem der Creator mit einem Ja zustimmt. Er steht unter „Key decisions“ und in den
   Aufgaben von Code.
 
@@ -66,13 +66,21 @@ Reichhaltige Blöcke des Explainers (wie, sagt der Skill `lernapps-explainer`):
 - `open-task`: Das Kind antwortet in eigenen Worten, getippt oder auf Papier mit Foto, und vergleicht dann mit den
   Punkten einer guten Antwort. Schlage sie vor, wo das Material beschreiben, erklären, vergleichen oder einen eigenen
   Text verlangt, besonders in Deutsch, Fremdsprachen und Fächern wie Religion; nicht für das, was eine Auswahl
-  prüfen kann. Mit oder ohne Tutor.
+  prüfen kann. Höchstens 1 bis 2 je Seite. Mit oder ohne Tutor.
 - `video` und `figure`: zeigen, was ein Text nur beschreibt.
 - `vue-component`: alles, wofür kein Block passt.
 
-Ideen zum Weiterdenken: auf eine Abbildung, eine Karte oder einen Kreis ziehen; Fehler in einem Text finden; in
-Gruppen sortieren; erst schätzen, dann prüfen; eine kleine Geschichte mit Entscheidungen; eine Simulation, an der das
-Kind dreht.
+## Schwieriger machen, ohne zu überfordern
+
+Mehr Schwierigkeit kommt aus dem Stoff des Materials, nicht aus der Form:
+
+- Falsche Optionen sind übliche Missverständnisse des Stoffs oder halbwegs plausible Verwechslungen, die ein Kind wirklich
+  wählen würde (das Material nennt sie oder legt sie nahe), kein offensichtlicher Unsinn. Die Rückmeldung zeigt, woran man
+  den Irrtum erkennt.
+- Steigere in Stufen: Wissen, dann ein Fall aus dem Material, dann begründen („Prüfe die Aussage und erkläre“).
+- `matching` mit `distractors` oder `ordering` statt der vierten Auswahlfrage.
+- Rechnen nur, wenn die Zahl etwas zeigt. „Um wie viele Sekunden schneller?“ prüft nur das Rechnen.
+- Eine Seite aus lauter offenen Aufgaben ist keine Steigerung, sondern Arbeit ohne Rückmeldung.
 
 ## Typische Stolpersteine
 

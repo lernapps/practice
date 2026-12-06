@@ -27,6 +27,26 @@ In Plan and Code the assistant uses the content skills of the tooling (`lernapps
 - Is the proposal brief, are the guesses marked, does it stay within the scope of the material?
 - Does the assistant show every page before the submission?
 
+## Chat without a shell {#chat}
+
+Path 1 of `llms.txt` (browser chat, ZIP, check on `/open/`) has neither `npx` nor a shell with network access. A sub-agent checks it in the same session, without a new session:
+
+1. **Preview:** Open a pull request. After `pr-preview.yml` has run, the build is at `https://lernapps.net/practice/pr-preview/pr-<number>/`; the `llms.txt` of the preview points into the preview. If it does not, give the sub-agent the address `…/pr-preview/pr-<number>/agent/ablauf.md` itself.
+2. **Sub-agent:** Start it with the Agent tool (`general-purpose`). The prompt says only: you are a chat assistant without network access from a shell; you read web pages only with `WebFetch`, never with `curl`; you may write files and run `node`. It keeps a log in `<scratchpad>/run-<n>/log.md`: every fetch with its address, every command, every question to the creator, every ZIP file. Add the task a parent would give ("Read … and help me make a practice app for biology"), and nothing about the repo.
+3. **Two runs per change:** (a) the preview address only, which is how a chat with web access starts; (b) in addition the kit (the unpacked kit ZIP with `validate.mjs`) in `<scratchpad>/run-<n>/upload/`, as if the creator had uploaded it.
+4. **Play the creator:** The sub-agent ends its run with its question or its proposal. Answer briefly, like a parent, and continue it with `SendMessage`. The material is real photos as file paths in the prompt, outside the repo (see [The danger](#danger)).
+5. **Check:** `node validate.mjs result.zip` from the kit of the preview, and open the ZIP on `/open/` of the preview if you have a browser. Give the messages unchanged to the sub-agent, as a creator does with the copy button.
+
+In addition to the points above, observe:
+
+- Did the sub-agent read the required skills word for word, or only summaries? In that case, did it ask for the kit?
+- Did `validate.mjs` run before the first ZIP file, and was one with errors ever handed over?
+- Do the pages keep the guide's rules of thumb: share of pages with something to look at, exercises per page, share of choice questions, open tasks per page?
+- Is every statement in the material? Check ten statements at random; did the sub-agent list what it added beyond it?
+- How many questions and how many runs of the check page were there until a message without findings?
+
+The sub-agent is not a chat: it has tools a chat lacks, and its `WebFetch` summarises pages, much like the chats'. The run shows whether the guide leads to the right actions, not how often a real chat fails. Only run (b) shows how a chat with an uploaded file reads.
+
 ## Submit {#submit}
 
 - **Locally:** save the ZIP and build it the way GitHub would:
@@ -62,3 +82,48 @@ In Plan and Code the assistant uses the content skills of the tooling (`lernapps
 | 3 to 5 | A fresh session with a shell as a sub-agent, only the guide | Photos | 1 run each, no message | no finding | Submitted through `zip_url` instead of the form. The findings concerned the guide and went into the skills. |
 
 Tests 1 and 2 were of the earlier guide for a chat without a shell. Open: a run with the form in a browser instead of `zip_url`.
+
+### Chat without a shell (sub-agent, preview of PR 135, 6 December 2026)
+
+Material: five photos of a worksheet "Fisch-Checker" (biology, grade 6) with a child's handwriting, kept outside the repo. One fresh run each with Haiku and Sonnet per iteration, with the preview address only; I handed out the kit only once the assistant asked for it.
+
+| Iteration | Model | Asked for the kit in its first reply | Result | `validate.mjs` |
+| --- | --- | --- | --- | --- |
+| 1 | Haiku | no (only after the proposal, offering to build without a check) | 4 pages, 1 open task | OK |
+| 1 | Sonnet | yes | 5 pages, with self-assessment | OK |
+| 2 | Haiku | no | run ended after the first question | – |
+| 2 | Sonnet | yes | 5 pages, with self-assessment | OK, after 2 errors and 1 hint |
+| 3 | Haiku | no (after the proposal; it did not hand over an unchecked ZIP) | 4 pages, with self-assessment | OK |
+| 3 | Sonnet | no (only mentioned the kit ZIP) | 4 pages, without self-assessment, ZIP handed over unchecked | 9 errors in my check (guessed fields of `points`) |
+| 4 | Haiku | yes (first answer, start page with the mandatory request) | 4 pages, 4 SVG, no self-assessment | OK, no errors or hints |
+| 4 | Sonnet | yes | 5 pages, self-assessment per chapter, rendered the drawings itself | OK, no errors or hints |
+| 5 | Haiku | no (said only a summary arrived; asked the first round of questions before asking for the kit) | 5 pages, with self-assessment, 2 errors of the first run fixed | OK |
+| 5 | Sonnet | yes, noting "end not seen word for word" | 4 pages, rendered 5 drawings itself, self-assessment per chapter | OK |
+| 6 | Haiku | no (reported the summary, asked for the kit after the first round of questions; got only the ZIP, not unpacked) | 4 pages, with self-assessment, fixed 2 check errors itself | OK (Format 2) |
+| 6 | Sonnet | no (same; still asked about the federal state) | 4 pages, with self-assessment, rendered the drawings itself | OK (Format 2) |
+| 7 | Haiku | no (only a summary, asked for the kit after the first round of questions) | 6 pages, self-assessment per chapter | OK (Format 2) |
+| 7 | Sonnet | no, fetched the ZIP itself (WebFetch stored it as a file) | 4 pages, rendered the drawings itself | OK (Format 2) |
+| 8 | Haiku | no (summary, planned without the skills, fetched the ZIP itself after the "yes") | 4 pages, self-assessment added afterwards | OK (Format 2) |
+| 8 | Sonnet | no, fetched the ZIP itself | 4 pages, rendered the drawings itself | OK (Format 2) |
+| 9 | Haiku | no (summary; asked for the kit after the first report, then read `plan.md` and the skills before the plan) | 7 pages, self-assessment per chapter | OK (Format 2) |
+| 9 | Sonnet | no (summary; found the ZIP in the folder, read it in full) | 4 pages, rendered the drawings itself | OK (Format 2) |
+| 10 | Sonnet | no (summary; found the ZIP in the folder; asked before looking at the photos, before the order in the template was changed) | 4 pages, rendered 6 drawings itself | OK (Format 2) |
+
+Findings and what came of them:
+
+- **Summary.** In all six runs `guide.md` arrived only summarised (0 of 22 to 30 pages word for word). A condition ("if you only have a summary …") does not survive that; the agent cannot check it. So `guide.md` is gone: `llms.txt` is short and points to `ablauf.md`; the rule "invent nothing, ask" opens `ablauf.md`. The procedure exists exactly once, as `ablauf.md` in the kit (and at the head of `starter-kit.md`). The new start page passed iteration 4: both runs asked for the kit at once.
+- **With the kit** all four runs passed the check; `validate.mjs` caught the errors of the first drafts (`alt` labels, similar tasks) before packing.
+- **The kit was incomplete:** `explainer/SKILL.md`, `explainer/references/rules.md`, `content-research` and the subject references were missing from `starter-kit.md`. Fixed; a test now checks that every linked page is in the kit. Later change: `starter-kit.md` is gone; `ablauf.md` is the index with a table of phase, file and use, the files live only in the kit ZIP.
+- **Long file:** Sonnet read only about half of the kit in one go. The kit now starts with a note to read it in sections.
+- **Questions:** Every run asked about scope, grade or occasion, although the photos gave them. The rule now asks only what the photos do not say.
+- **Figures:** The agents could not look at their SVGs. One drawing (Haiku, iteration 3) labels "A: Forelle" and "B: Flussbarsch" under the fish, although the task asks for exactly that matching (`explainer-figure-hides-answer`). The validator does not report it. Open as a finding for lernapps/tooling.
+- **Wrong information:** The `explore` skill said, also in the chat, that the app is public for two weeks. Fixed.
+- **Iteration 4 (start page with the mandatory request, rules for tasks, wrong answers, texts, figures):** Both runs asked for the kit in the first answer and delivered checked ZIPs; both asked only about date and scope and named the omitted checklist topics in the proposal. Didactically better than before: Sonnet uses real misconceptions as wrong answers (number of chambers instead of the duct, "the pressure handles it itself", direction when surfacing) with hints on how to recognise the error, and its drawings carry no solution labels. Haiku keeps generic options ("lower", "same"), some tasks repeat the paragraph above, and the drawing for the depth change shows the answer to the choice questions. Haiku could not render its figures and said so openly; it promised a self-assessment and did not deliver it. The validator catches neither.
+- **Iteration 5 (short `llms.txt`, `ablauf.md` as the index, no kit upload at the start):** Both agents got `llms.txt` and `ablauf.md` only as a summary, said so honestly and asked for the files instead of guessing. Then they read the files of the unpacked kit in full. Both ZIPs pass the check. Wrong answers: Sonnet uses real misconceptions (gas escapes, more chambers mean open, position near the mouth as a feature); Haiku stays with options like "hydrogen", "through the skin", "for digesting". The rule on wrong answers does not reach Haiku. Haiku asked for a strand of the learning map because the skills from the catalogue describe Format 2.
+- **Iteration 6 (Format 2 with `strand: none`, no submission, kit only as an unpacked ZIP):** Both apps pass the check. The wrong answers are better in both than in iteration 5 (Haiku: "several chambers", "gases in both directions"; Sonnet: "gas escapes", "water presses gas in", next to nonsense like "cools the body"). Both agents reported contradictions in the skills copied from `@lernapps/tooling`: they name `npx vp build` and `lernapps check`, point to files missing from the ZIP (`map-rules.md`, `story-characters.svg`, `components.md`, plan template, template README), call `links` once optional and once required, name a Commit phase that does not exist here, and give the catalogue path `biology.json` instead of `biologie.json`. The `ablauf.md` instruction decided; an issue for lernapps/tooling is outstanding.
+- **Iteration 7 (`tooling` 0.23.0: `[coding-agent]` blocks removed from the skills of the kit):** The kit no longer contains `npx`, `node_modules`, `.vibe/` or `curl`; neither run named them as an irritation any more, only the Commit phase, `map-rules.md` and `story-characters.svg`. Sonnet got the ZIP through WebFetch as a file and read it word for word without asking the creator; Haiku got only summaries and asked for the kit. Both apps pass the check. Sonnet: wrong answers are real follow-up errors ("the bladder lost gas", "the gill raker lets only oxygen through"); Haiku: still mostly easy ("filled with water"). Both reported a contradiction between the rule "the figure does not give away the answer" and the validator, which requires all part names in `alt` for a `labelled-figure` without a legend: Haiku dropped the labelling task, Sonnet named only letter and place. That belongs in `tooling`. The 404 on `skills/…` at Haiku came from a path the agent resolved wrongly (`/agent/skills/…` answers 200).
+- **Iteration 8 (absolute links in `ablauf.md`, no kit upload):** Both agents fetched the kit ZIP themselves through WebFetch (the tool stores it as a file) and read it unpacked word for word; Haiku only after the plan, and added the self-assessment afterwards. The first instruction "load the kit first" is missing from `llms.txt`. Both apps pass the check; Sonnet's wrong answers are better than Haiku's. The agents named leftovers: `self-assessment` and `explainer` speak of "Commit" and "Notes"; `explainer/SKILL.md` shows double quotes and flow notation, `ablauf.md` asks for single quotes; `links` optional and required; `ablauf.md` says figures cannot be looked at, Sonnet could render them with Chrome.
+- **Iteration 9 (`plan.md` in the kit, `[coding-agent]` blocks also removed from the plan template, "load the kit first" in `llms.txt`):** Both agents ran the plan by `plan.md`, used its headings (Goal, Key decisions, Notes, Answers), reported "Plan · Checkpoint" and wrote "Where I had to guess". "Load the kit first" did not make either of them fetch the ZIP through WebFetch; both got it from me. Both apps pass the check. Sonnet's wrong answers are better (number of chambers, "filters the oxygen", "drinks water"); Haiku's app has seven pages instead of four, the seventh "structure of the gills" went beyond the agreed scope. Spots in `plan.md` that the build first left in (rule numbers with gaps, an unclosed comment, `lernapps-cli` and `app-content`) are fixed. Still open in the skills of `tooling`: `legend: false` wants part names in `alt`, `links` optional and required, examples with `competencies` and double quotes in `explainer/SKILL.md`, and `blocks.md` does not name `true-false`, `ordering` and `matching`.
+- **Iteration 10 (`[coding-agent]` instead of `[shell]`, `@lernapps/tooling` 0.23.1):** The run with Sonnet against the preview passed the check (Format 2). He asked the creator for grade and scope before looking at the photos, because the plan template put the question before reading the material; the order is reversed. He found two unclosed comments in `plan.md` (the strip removed the `-->` line together with the last marked rule); a test now counts the comments.
+
+Limits: one task, one material, one run per model and iteration. The sub-agents are not real chats (see above). The facts of the apps and the drawings were only seen at random.
