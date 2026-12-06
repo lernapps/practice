@@ -75,12 +75,13 @@ open questions. Never the material itself, never a name. -->
 - [ ] [coding-agent] The skills of the phases are in `.agents/skills/` (`npx --yes @lernapps/practice init <short name>` put
       them there and wrote this plan). `.agents/skills/lernapps-practice-explore` missing → stop and tell the creator
       the folder was not started with `init`.
-- [ ] Load skill `lernapps-practice-explore`. In one message, as it says: ask the occasion, subject and school year
-      and what the material is; say what the creator must know before. Wait for the answer.
-- [ ] Search the catalog as the skill says. An app fits → give the creator its link and ask whether it is enough;
-      yes → the plan ends here.
 - [ ] Load skill `lernapps-practice-photos`. Read the material as it says. Under "Notes": the topics, page by page;
       each figure of the material and how you redraw it.
+- [ ] Load skill `lernapps-practice-explore`. In one message, as it says: ask only what the material does not say (the
+      occasion, the subject and the school year are often printed on it) and what only the creator knows; say what the
+      creator must know before. Wait for the answer.
+- [ ] Search the catalog as the skill says. An app fits → give the creator its link and ask whether it is enough;
+      yes → the plan ends here.
 - [ ] Load skill `lernapps-content-research`. Every fact you are not sure of (numbers, dates, names, ways of
       counting): a source you opened, under "Notes". Open it now, not later. Only what no source you opened settles
       goes to the creator to check. Research only what explains the material; nothing beyond it.
@@ -149,6 +150,7 @@ checks and cannot. Becomes the content guide in Code. -->
 - Creator asks for a change → first say your reading in one sentence; never narrow it silently.
 - Skills: `lernapps-explainer`, `lernapps-content-questions`, `lernapps-practice-photos` (the figures).
 - [coding-agent] Also `lernapps-cli` and the app's content guide `app-content`.
+
 -->
 
 ### Tasks

@@ -84,6 +84,7 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
         assert.ok(plan.includes(heading), `plan.md lacks ${heading}`);
       }
       assert.ok(!plan.startsWith("---"), "plan.md keeps the front matter");
+      assert.equal(plan.split("<!--").length, plan.split("-->").length, "plan.md has an HTML comment that is not closed");
 
       // Key didactic skills must be present verbatim
       for (const skill of [
