@@ -1,3 +1,5 @@
+format: 2
+strand: none
 title: Probe
 intro: Eine kleine App, die nur prüft, ob der Bau auf GitHub läuft.
 languages: [de]

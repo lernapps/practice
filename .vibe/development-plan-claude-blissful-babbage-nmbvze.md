@@ -121,3 +121,6 @@ llms.txt (Weg 1 und Weg 2, je zwei Sätze) + die Anweisung, jede verlinkte Anlei
 - Beide: llms.txt/ablauf.md nur als Zusammenfassung, gemeldet, gezielt nachgefragt, dann Kit-Dateien ganz gelesen; beide ZIPs OK.
 - Sonnet: echte Fehlvorstellungen in den Falschantworten. Haiku: Unsinnsoptionen (Wasserstoff, Haut, Verdauen).
 - Befund: Format 2/strand-Verwirrung aus den tooling-Skills (structure.md); Kürzung ZIEL/FORMAT 1 in ablauf.md vorgeschlagen, nicht umgesetzt.
+
+## KD-13: Format 2 für den Browser-Weg
+Die Runtime beruht auf Format 2. Der Browser-Weg schreibt `format: 2` + `strand: none` (nicht auf der Karte; keine competencies/ahead/recap/subject). validate.mjs verlangt das und meldet sonst einen Fehler. Vue-Komponenten gehen auf dem Weg nicht und werden für eine Lernkontrolle kaum gebraucht; ablauf.md sagt es in einem Satz. ZIEL-Zeile ohne npx.

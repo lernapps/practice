@@ -2,7 +2,7 @@
 // practice assistants that have a local Node.js sandbox (no npm/npx, no network, no raw JSON Schema files).
 // Validates a `src/` directory or `.zip` archive with the exact same checks as `/practice/open/`:
 //   1. ZIP / path / extension / SVG safety rules (actions/lib/zip-core.ts, actions/lib/svg.ts)
-//   2. Format 1 explainer schema, content, expression and 200-seed checks (@lernapps/app-templates/explainer/browser)
+//   2. Format 2 explainer schema, content, expression and 200-seed checks (@lernapps/app-templates/explainer/browser)
 //   3. Didactic structure hints (player/didactics.ts)
 //
 //   node validate.mjs src/
@@ -107,9 +107,10 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  if (result.format !== 1) {
+  const app = result.site.app as { strand?: unknown; subject?: unknown };
+  if (result.format !== 2 || app.strand !== "none" || app.subject !== undefined) {
     process.stderr.write(
-      "ERROR: src/app.yaml: Practice no-npx apps must use Format 1 (remove format: 2, strand/subject and competencies).\n",
+      "ERROR: src/app.yaml: Practice apps must start with `format: 2` and `strand: none` (no subject, no competencies).\n",
     );
     process.exit(1);
   }
@@ -117,7 +118,7 @@ async function main(): Promise<void> {
   const pageCount = result.site.chapters.reduce((sum, ch) => sum + ch.pages.length, 0);
   const title =
     typeof result.site.app.title === "string" ? result.site.app.title : (result.site.app.title["de"] ?? "App");
-  process.stdout.write(`OK: "${title}" (${pageCount} page${pageCount === 1 ? "" : "s"}, Format 1 valid)\n`);
+  process.stdout.write(`OK: "${title}" (${pageCount} page${pageCount === 1 ? "" : "s"}, Format 2 valid)\n`);
 
   const hints = checkDidactics(result.site, "de");
   for (const h of hints) {

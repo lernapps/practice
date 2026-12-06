@@ -2,7 +2,7 @@
 
 Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Dateien laden oder lesen, `validate.mjs` ausführen), sage genau was und frage den Creator; bitte ihn bei Bedarf, das Kit-ZIP hochzuladen.
 
-ZIEL: ZIP mit `src/` (Archetyp `explainer`, Format 1) aus dem Material des Creators. Kein `npx`, kein GitHub-Konto. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
+ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 
 ## Das Wichtigste (Verstoß = nochmal)
 
@@ -16,7 +16,7 @@ ZIEL: ZIP mit `src/` (Archetyp `explainer`, Format 1) aus dem Material des Creat
 - ABBILDUNG: Eine Beschriftung, die die Lösung der Seite verrät, gehört nicht ins Bild (`labelled-figure` mit Markern). Kein Text über Linien. Zeichne nur, was du erklären kannst.
 - JE APP: ≥ ½ der Seiten mit Abbildung, Formel, Zeitleiste oder Zitat. Anlass „Arbeit“: `selfAssessment` vorn.
 - UMFANG: Nur das Material. Jede Aussage und Aufgabe stammt daraus. Vor der Übergabe: alles Ergänzte auflisten, dann streichen oder mit `(Vorschlag)` kennzeichnen.
-- FORMAT 1: `src/app.yaml` ohne `format: 2`, `strand`, `competencies`. Kein `vue-component`, `src/components/`, `.js`, `.html`, `.json`, keine versteckten Dateien. Statt `vue-component`: `labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `open-task`. Widerspruch zwischen Skills → `lernapps-practice-plan` gewinnt.
+- FORMAT: `src/app.yaml` beginnt mit `format: 2` und `strand: none`; kein `subject`, `competencies`, `ahead`, `recap` (überspringe die Karten-Abschnitte der Skills). Nur YAML und SVG in `src/`. Vue-Komponenten (`vue-component`, `src/components/`) gehen auf diesem Weg nicht; für eine Lernkontrolle braucht man sie kaum: nimm `labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `open-task`. Widerspruch zwischen Skills → `lernapps-practice-plan` gewinnt.
 - PRIVAT: Keine Namen, Schule, Klasse, Lehrkraft, Handschrift, keine Fotos in `src/`. Unter **{{OPEN_URL}}** bleibt die App auf dem Gerät des Creators.
 
 ## Dateien (lies in dieser Reihenfolge, jede ganz, bevor du die Phase beginnst)

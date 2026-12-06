@@ -79,6 +79,22 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
         encoding: "utf8",
       });
       assert.match(okOut, /^OK:/);
+      assert.match(okOut, /Format 2 valid/);
+      assert.match(ablauf, /`format: 2`[^\n]*`strand: none`/, "ablauf.md names the format of src/app.yaml");
+
+      // An app without format: 2 and strand: none is rejected with a clear message
+      const oldFormat = makeTempDir("practice-format1");
+      try {
+        cpSync(join(agent, "minimal/src"), join(oldFormat, "src"), { recursive: true });
+        const appYaml = join(oldFormat, "src/app.yaml");
+        writeFileSync(appYaml, readFileSync(appYaml, "utf8").replace(/^format: 2\nstrand: none\n/, ""));
+        assert.throws(
+          () => execFileSync(process.execPath, [join(agent, "validate.mjs"), join(oldFormat, "src")], { encoding: "utf8", stdio: "pipe" }),
+          /format: 2/,
+        );
+      } finally {
+        rmSync(oldFormat, { recursive: true, force: true });
+      }
 
       // And fails cleanly with actionable ERROR lines on invalid YAML content
       const brokenDir = makeTempDir("practice-broken");
