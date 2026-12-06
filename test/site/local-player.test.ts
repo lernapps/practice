@@ -38,30 +38,35 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const guide = readFileSync(join(agent, "guide.md"), "utf8");
       assert.match(guide, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
-      assert.match(guide, /validate\.mjs/);
+      assert.match(readFileSync(join(agent, "ablauf.md"), "utf8"), /validate\.mjs/);
       assert.doesNotMatch(guide, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
-      assert.match(guide, /## Phase 1: Explore/);
-      assert.match(guide, /## Phase 2: Plan/);
-      assert.match(guide, /## Phase 3: Code/);
-      assert.match(guide, /## Phase 4:/);
+      // guide.md is the start page (a fetch tool summarises longer pages); ablauf.md is the whole procedure
+      assert.match(guide, /starter-kit\.md/);
+      assert.match(guide, /ablauf\.md/);
+      assert.ok(guide.length < 1500, `guide.md should stay short, ${guide.length} characters`);
+      const ablauf = readFileSync(join(agent, "ablauf.md"), "utf8");
+      assert.match(ablauf, /## Phase 1: Explore/);
+      assert.match(ablauf, /## Phase 2: Plan/);
+      assert.match(ablauf, /## Phase 3: Code/);
+      assert.match(ablauf, /## Phase 4:/);
 
       // What a chat session without a shell got wrong, in the first screen of the guide (see docs/evaluation.md)
-      const top = guide.slice(0, guide.indexOf("## Phase 1"));
+      const top = ablauf.slice(0, ablauf.indexOf("## Phase 1"));
       assert.match(top, /starter-kit\.md/, "ask for the kit when the fetch tool only summarises");
       assert.match(top, /Erst prüfen, dann packen/);
       assert.match(top, /einfache Anführungszeichen/);
       assert.match(top, /Nur das Material/);
       // The single-file kit holds every skill the guide names, so a chat that only got this file can follow the guide
       const kit = readFileSync(join(agent, "starter-kit.md"), "utf8");
-      const named = [...guide.matchAll(new RegExp(`${escapedPrefix}agent\\/skills\\/([a-zA-Z0-9_./-]+\\.md)`, "g"))].map((m) => m[1]!);
+      const named = [...ablauf.matchAll(new RegExp(`${escapedPrefix}agent\\/skills\\/([a-zA-Z0-9_./-]+\\.md)`, "g"))].map((m) => m[1]!);
       for (const rel of named.filter((r) => !r.endsWith("language-tasks.md"))) {
-        assert.ok(kit.includes(`<!-- source: skills/${rel} -->`), `starter-kit.md lacks skills/${rel}, which guide.md names`);
+        assert.ok(kit.includes(`<!-- source: skills/${rel} -->`), `starter-kit.md lacks skills/${rel}, which ablauf.md names`);
       }
-      assert.doesNotMatch(guide, /Bundesland/, "the scope comes from the material, not from the federal state");
+      assert.doesNotMatch(ablauf, /Bundesland/, "the scope comes from the material, not from the federal state");
 
-      // Every linked agent URL in guide.md must resolve to an emitted file under _site/agent/
+      // Every linked agent URL in guide.md and ablauf.md must resolve to an emitted file under _site/agent/
       const links = [
-        ...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),
+        ...(guide + ablauf).matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g")),
       ].map((m) => m[1]!);
       assert.ok(links.length >= 12, `expected linked skills in guide.md, got ${links.length}`);
       for (const rel of links) {

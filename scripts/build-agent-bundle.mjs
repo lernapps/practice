@@ -1,6 +1,7 @@
 // Generates the static no-npx agent bundle under `_site/agent/` from the installed @lernapps/tooling,
 // @lernapps/app-templates and this repository's own skills and minimal fixture (single source of truth, no duplication):
-//   - _site/agent/guide.md                    phase-driven checklist linking every skill for browser chats without npx
+//   - _site/agent/guide.md                    the start page: ask the creator for starter-kit.md (a fetch tool summarises longer pages)
+//   - _site/agent/ablauf.md                   the whole phase-driven procedure linking every skill (also the head of starter-kit.md)
 //   - _site/agent/validate.mjs                self-contained local validator CLI (node validate.mjs src/ | app.zip)
 //   - _site/agent/skills/<name>/...           verbatim skills & references from practice + @lernapps/tooling
 //   - _site/agent/minimal/src/...             working minimal explainer example
@@ -45,6 +46,15 @@ const BASE = `https://lernapps.net${prefix}agent`;
 const OPEN_URL = `https://lernapps.net${prefix}open/`;
 const skillUrl = (path) => `${BASE}/skills/${path}`;
 
+const BOOT = `# lernapps practice – Start (Browser-Chat ohne npx)
+
+1. **Jetzt** den Creator bitten: [starter-kit.md](${BASE}/starter-kit.md) herunterladen und hochladen. Die Datei enthält den vollständigen Ablauf und alle Regeln. Ohne sie arbeitest du mit Zusammenfassungen und machst Fehler.
+2. Mit der Datei: Lies ihren Anfang („Ablauf ohne npx“) und folge ihm. Die Datei ist lang: lies sie abschnittsweise.
+3. Ohne Datei: [ablauf.md](${BASE}/ablauf.md) ist derselbe Ablauf; die Skills darin musst du einzeln abrufen.
+
+Der Creator öffnet das fertige ZIP unter **${OPEN_URL}**.
+`;
+
 const GUIDE = `# lernapps practice – Ablauf ohne npx (Browser-Chat)
 
 **ZUERST:** Bitte den Creator in deiner ersten Nachricht, [starter-kit.md](${BASE}/starter-kit.md) herunterzuladen und hochzuladen. Ohne diese Datei fehlen dir Regeln.
@@ -66,7 +76,7 @@ ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des C
 
 - lies [explore](${skillUrl("lernapps-practice-explore/SKILL.md")}), [photos](${skillUrl("lernapps-practice-photos/SKILL.md")}); bei unsicheren Fakten [research](${skillUrl("lernapps-content-research/SKILL.md")})
 - lies alle Fotos, dann erst die Seitenliste schreiben
-- frage EINMAL, nur: Anlass, Fach, Klassenstufe (1–13), Material (plus die Bitte um \`starter-kit.md\`). Frage nicht nach dem Umfang: er ist das Material. Biete keine Themen an, die das Material festlegt
+- frage EINMAL, nur was die Fotos nicht sagen (Anlass, Fach, Klassenstufe 1–13 stehen oft darauf) und was nur der Creator weiß; plus die Bitte um \`starter-kit.md\`. Frage nicht nach dem Umfang: er ist das Material. Biete keine Themen an, die das Material festlegt
 - Katalog prüfen: \`https://lernapps.net/apps/llms.txt\`; passt eine App → Link nennen
 - Umfang := Material
 
@@ -74,7 +84,7 @@ ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des C
 
 - lies [plan](${skillUrl("lernapps-practice-plan/SKILL.md")}), [design](${skillUrl("lernapps-explainer-design/SKILL.md")}), [design-Regeln](${skillUrl("lernapps-explainer-design/references/rules.md")}), [exercise-patterns](${skillUrl("lernapps-exercise-patterns/SKILL.md")}) + Fach-Referenz in \`skills/lernapps-exercise-patterns/references/\` (\`mathematics\`, \`biology-geography\`, \`chemistry\`, \`physics\`, \`history\`, \`computer-science\`; \`foreign-languages\` nur im Kit-ZIP), [aufgabentypen](${skillUrl("lernapps-practice-photos/references/aufgabentypen.md")})
 - je Seite: Ziel → Anschauung → Regel → Beispiel → Übung; Aufgabenmix; typische Schülerfehler fürs Feedback; SVGs
-- zeige einen kurzen, gegliederten Vorschlag (Annahmen \`(Vorschlag)\`, unsichere Fakten) → **warte auf „Ja“**
+- zeige einen kurzen, gegliederten Vorschlag (Annahmen \`(Vorschlag)\`, unsichere Fakten) ; nenne, welche Themen des Materials ohne Erklärung bewusst fehlen → **warte auf „Ja“**
 
 ## Phase 3: Code
 
@@ -88,6 +98,7 @@ ZIEL: ZIP mit \`src/\` (Archetyp \`explainer\`, Format 1) aus dem Material des C
 
 - \`node validate.mjs src/\` ([Kit](${BASE}/validate.mjs)) → jeden \`ERROR\` beheben → \`HINT\`s prüfen → \`OK:\`
 - mit dem Material abgleichen (UMFANG)
+- Abbildungen kannst du nicht ansehen: bitte den Creator, jede auf \`/open/\` zu prüfen (Beschriftungen, Zahlen, Marker)
 - erst dann: \`src/\` als ZIP packen (\`src/app.yaml\` oben), dem Creator ZIP + **${OPEN_URL}** geben
 - \`/open/\` meldet Fehler oder Hinweise (Kopier-Button) → \`src/\` korrigieren → neu prüfen → neues ZIP
 `;
@@ -202,7 +213,8 @@ mkdirSync(join(agentDir, "skills"), { recursive: true });
 mkdirSync(join(agentDir, "minimal"), { recursive: true });
 
 // 1. Guide (phase-driven checklist linking the individual skills)
-writeFileSync(join(agentDir, "guide.md"), GUIDE);
+writeFileSync(join(agentDir, "guide.md"), BOOT);
+writeFileSync(join(agentDir, "ablauf.md"), GUIDE);
 
 // 2. Self-contained local validator CLI (`node validate.mjs src/ | app.zip`), zero npm/npx dependencies
 const explainerBrowserPath = resolveExplainerBrowser();

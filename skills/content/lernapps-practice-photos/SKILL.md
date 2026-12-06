@@ -19,8 +19,8 @@ license: MIT
 
 ### Reihenfolge
 
-- Die Reihenfolge ist die der Dateinamen oder der Aufnahmezeit, nicht die der Nachricht. Lies erst alle Fotos, dann
-  schreibe die Seitenliste.
+- Die Reihenfolge ist die der Nummern auf den Blättern (Mission, Seite), sonst die der Dateinamen oder der Aufnahmezeit,
+  nicht die der Nachricht. Lies erst alle Fotos, dann schreibe die Seitenliste.
 
 ### Seiten gliedern
 
