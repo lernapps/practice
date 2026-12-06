@@ -20,22 +20,18 @@ interface Strings {
   copyFailed: string;
   copyPromptHeader: string;
   copyPromptFooter: string;
+  hintsBadge: (n: number) => string;
   hintsSummary: (n: number) => string;
   hintsIntro: string;
   copyHints: string;
   pagesCount: (n: number) => string;
-  downloadHtml: string;
-  downloadZip: string;
-  fullscreen: string;
-  exitFullscreen: string;
-  closeApp: string;
-  sharePrompt: string;
-  shareLink: string;
   savedHeading: string;
   savedEmpty: string;
   savedNotice: string;
   savedLocalOk: string;
   savedLocalOff: string;
+  barSavedOk: string;
+  barSavedOff: string;
   openBtn: string;
   exportHtmlBtn: string;
   deleteBtn: string;
@@ -57,23 +53,19 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     copyFailed: "Kopieren hat nicht geklappt. Markiere den Text im Feld unten selbst.",
     copyPromptHeader: "Die lokale Prüfung auf lernapps.net/practice/open/ hat folgende Fehler in meinem ZIP gemeldet. Bitte korrigiere sie in src/ und erzeuge eine neue ZIP-Datei:",
     copyPromptFooter: "Achte auf die Feldtypen in den Markdown-Referenzen (lernapps-explainer) und lass alle vorhandenen Inhalte vollständig erhalten.",
+    hintsBadge: (n) => (n === 1 ? "1 Hinweis" : `${n} Hinweise`),
     hintsSummary: (n) =>
       n === 1 ? "1 Didaktik-Hinweis für deinen Assistenten" : `${n} Didaktik-Hinweise für deinen Assistenten`,
     hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
     copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
     pagesCount: (n) => (n === 1 ? "1 Seite" : `${n} Seiten`),
-    downloadHtml: "Als einzelne HTML-Datei speichern",
-    downloadZip: "ZIP speichern",
-    fullscreen: "Vollbild",
-    exitFullscreen: "Vollbild beenden",
-    closeApp: "Andere App öffnen",
-    sharePrompt: "Hat diese App gut geholfen?",
-    shareLink: "Für andere auf lernapps.net vorschlagen →",
     savedHeading: "Auf diesem Gerät gespeichert",
     savedEmpty: "Noch keine Übungs-Apps gespeichert. Sobald du ein gültiges ZIP öffnest, bleibt es hier griffbereit.",
     savedNotice: "Alles bleibt privat in deinem Browser. Manche Browser (z. B. Safari) löschen lokale Daten nach längerer Pause – lade wichtige Apps als einzelne HTML-Datei herunter.",
     savedLocalOk: "Lokal im Browser gespeichert.",
     savedLocalOff: "Dein Browser erlaubt kein lokales Speichern – nutze „Als einzelne HTML-Datei speichern“, um die App zu behalten.",
+    barSavedOk: "Lokal gespeichert",
+    barSavedOff: "Nicht gespeichert",
     openBtn: "Öffnen",
     exportHtmlBtn: "Als HTML",
     deleteBtn: "Löschen",
@@ -93,23 +85,19 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     copyFailed: "Could not copy automatically. Please select the text below.",
     copyPromptHeader: "The local check on lernapps.net/practice/open/ found these problems in my ZIP. Please fix them in src/ and create a new ZIP file:",
     copyPromptFooter: "Follow the field types in the Markdown references (lernapps-explainer) and keep all existing content intact.",
+    hintsBadge: (n) => (n === 1 ? "1 hint" : `${n} hints`),
     hintsSummary: (n) =>
       n === 1 ? "1 didactic hint for your assistant" : `${n} didactic hints for your assistant`,
     hintsIntro: "Your app works already — your assistant can use these points to make the explanations and exercises richer.",
     copyHints: "Copy improvement prompt for your assistant",
     pagesCount: (n) => (n === 1 ? "1 page" : `${n} pages`),
-    downloadHtml: "Save as single HTML file",
-    downloadZip: "Save ZIP",
-    fullscreen: "Fullscreen",
-    exitFullscreen: "Exit fullscreen",
-    closeApp: "Open another app",
-    sharePrompt: "Did this app help?",
-    shareLink: "Suggest it for others on lernapps.net →",
     savedHeading: "Saved on this device",
     savedEmpty: "No practice apps saved yet. As soon as you open a valid ZIP, it stays ready here.",
     savedNotice: "Everything stays private in your browser. Some browsers (such as Safari) may clear local data after inactivity — download important apps as a single HTML file.",
     savedLocalOk: "Saved locally in your browser.",
     savedLocalOff: "Your browser blocks local storage — use “Save as single HTML file” to keep the app.",
+    barSavedOk: "Saved locally",
+    barSavedOff: "Not saved",
     openBtn: "Open",
     exportHtmlBtn: "Save HTML",
     deleteBtn: "Delete",
@@ -118,6 +106,24 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     iframeTitle: (title) => `Learning app: ${title}`,
   },
 };
+
+const FRAME_SCROLL_MSG = "lernapps-player-scroll";
+
+const FRAME_HEAD_STYLE = `<style id="lernapps-player-pad">body{padding-top:44px!important;}</style>`;
+const FRAME_SCROLL_SCRIPT = `<script>(function(){var y=window.scrollY||0;function send(n,dy){try{window.parent.postMessage({type:"${FRAME_SCROLL_MSG}",y:n,dy:dy},"*");}catch(e){}}window.addEventListener("scroll",function(){var n=window.scrollY||0;var dy=n-y;y=n;send(n,dy);},{passive:true});window.addEventListener("hashchange",function(){y=0;send(0,-999);});})();</script>`;
+
+/**
+ * Adds top spacing for the 44 px player bar and a one-way scroll reporter to iframe `srcdoc` HTML only.
+ * The downloadable offline HTML (`active.html`) is never modified.
+ */
+export function decorateFrameHtml(html: string): string {
+  const withPad = html.includes("</head>")
+    ? html.replace("</head>", `${FRAME_HEAD_STYLE}</head>`)
+    : `${FRAME_HEAD_STYLE}${html}`;
+  return withPad.includes("</body>")
+    ? withPad.replace("</body>", `${FRAME_SCROLL_SCRIPT}</body>`)
+    : `${withPad}${FRAME_SCROLL_SCRIPT}`;
+}
 
 function titleOf(site: Site, lang: "de" | "en"): string {
   const { title } = site.app;
@@ -206,7 +212,13 @@ function startPlayer(): void {
   const viewer = root.querySelector<HTMLElement>("[data-viewer]");
   const viewerTitle = root.querySelector<HTMLElement>("[data-viewer-title]");
   const viewerMeta = root.querySelector<HTMLElement>("[data-viewer-meta]");
-  const hintsBox = root.querySelector<HTMLDetailsElement>("[data-hints]");
+  const playerBar = root.querySelector<HTMLElement>("[data-player-bar]");
+  const barSavedEl = root.querySelector<HTMLElement>("[data-bar-saved]");
+  const menuToggleBtn = root.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menuPanel = root.querySelector<HTMLElement>("[data-menu]");
+  const hintsToggleBtn = root.querySelector<HTMLButtonElement>("[data-hints-toggle]");
+  const hintsBox = root.querySelector<HTMLElement>("[data-hints]");
+  const hintsCloseBtn = root.querySelector<HTMLButtonElement>("[data-hints-close]");
   const hintsSummaryEl = root.querySelector<HTMLElement>("[data-hints-summary]");
   const hintsList = root.querySelector<HTMLElement>("[data-hints-list]");
   const hintsCopyArea = root.querySelector<HTMLTextAreaElement>("[data-hints-copy-text]");
@@ -214,7 +226,7 @@ function startPlayer(): void {
   const copyHintsStatus = root.querySelector<HTMLElement>("[data-copy-hints-status]");
   const downloadHtmlBtn = root.querySelector<HTMLButtonElement>("[data-download-html]");
   const downloadZipBtn = root.querySelector<HTMLButtonElement>("[data-download-zip]");
-  const fullscreenBtn = root.querySelector<HTMLButtonElement>("[data-fullscreen]");
+  const openNewBtn = root.querySelector<HTMLButtonElement>("[data-open-new]");
   const closeBtn = root.querySelector<HTMLButtonElement>("[data-close]");
   const frameHost = root.querySelector<HTMLElement>("[data-frame-host]");
   const shareLink = root.querySelector<HTMLAnchorElement>("[data-share-link]");
@@ -225,12 +237,42 @@ function startPlayer(): void {
   if (shareLink) shareLink.href = submitHref;
 
   let active: { title: string; slug: string; html: string; zipBytes: Uint8Array } | undefined;
+  let activeIframe: HTMLIFrameElement | undefined;
 
   const announce = (text: string) => {
     if (statusEl) statusEl.textContent = text;
   };
 
+  const setMenuOpen = (open: boolean) => {
+    if (menuPanel) menuPanel.hidden = !open;
+    if (menuToggleBtn) menuToggleBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      setHintsOpen(false);
+      playerBar?.classList.remove("is-hidden");
+    }
+  };
+
+  const setHintsOpen = (open: boolean) => {
+    if (hintsBox) hintsBox.hidden = !open;
+    if (hintsToggleBtn) hintsToggleBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      if (menuPanel) menuPanel.hidden = true;
+      if (menuToggleBtn) menuToggleBtn.setAttribute("aria-expanded", "false");
+      playerBar?.classList.remove("is-hidden");
+    }
+  };
+
+  const closeOverlays = () => {
+    setMenuOpen(false);
+    setHintsOpen(false);
+  };
+
   const showErrors = (problems: readonly string[]) => {
+    closeOverlays();
+    active = undefined;
+    activeIframe = undefined;
+    document.body.classList.remove("is-playing");
+    if (frameHost) frameHost.replaceChildren();
     if (viewer) viewer.hidden = true;
     if (dropzone) dropzone.hidden = false;
     if (!errorBox || !errorList || !errorCopyArea) return;
@@ -255,12 +297,19 @@ function startPlayer(): void {
 
   const renderHints = (hints: readonly DidacticHint[]) => {
     if (!hintsBox || !hintsSummaryEl || !hintsList || !hintsCopyArea) return;
+    setHintsOpen(false);
     if (hints.length === 0) {
-      hintsBox.hidden = true;
-      hintsBox.open = false;
+      if (hintsToggleBtn) {
+        hintsToggleBtn.hidden = true;
+        hintsToggleBtn.textContent = "";
+      }
       hintsList.replaceChildren();
       hintsCopyArea.value = "";
       return;
+    }
+    if (hintsToggleBtn) {
+      hintsToggleBtn.textContent = t.hintsBadge(hints.length);
+      hintsToggleBtn.hidden = false;
     }
     hintsSummaryEl.textContent = t.hintsSummary(hints.length);
     hintsList.replaceChildren(
@@ -274,8 +323,6 @@ function startPlayer(): void {
     );
     hintsCopyArea.value = formatDidacticPrompt(hints, lang);
     if (copyHintsStatus) copyHintsStatus.textContent = "";
-    hintsBox.open = false;
-    hintsBox.hidden = false;
   };
 
   const showViewer = (
@@ -290,11 +337,15 @@ function startPlayer(): void {
     savedOk: boolean,
   ) => {
     active = item;
+    closeOverlays();
     if (errorBox) errorBox.hidden = true;
     if (dropzone) dropzone.hidden = true;
     if (viewerTitle) viewerTitle.textContent = item.title;
     if (viewerMeta) {
       viewerMeta.textContent = `${t.pagesCount(item.pageCount)} · ${savedOk ? t.savedLocalOk : t.savedLocalOff}`;
+    }
+    if (barSavedEl) {
+      barSavedEl.textContent = savedOk ? t.barSavedOk : t.barSavedOff;
     }
     renderHints(item.hints);
     if (frameHost) {
@@ -304,14 +355,13 @@ function startPlayer(): void {
       // allow-forms is required so question <form> submit events reach client JS; no allow-same-origin keeps the iframe opaque.
       iframe.setAttribute("sandbox", "allow-scripts allow-forms");
       iframe.setAttribute("referrerpolicy", "no-referrer");
-      iframe.srcdoc = item.html;
+      iframe.srcdoc = decorateFrameHtml(item.html);
       frameHost.replaceChildren(iframe);
+      activeIframe = iframe;
     }
-    if (viewer) {
-      viewer.hidden = false;
-      viewer.classList.remove("is-fullscreen");
-    }
-    if (fullscreenBtn) fullscreenBtn.textContent = t.fullscreen;
+    playerBar?.classList.remove("is-hidden");
+    if (viewer) viewer.hidden = false;
+    document.body.classList.add("is-playing");
     announce(`${item.title} (${t.pagesCount(item.pageCount)})`);
   };
 
@@ -459,32 +509,82 @@ function startPlayer(): void {
     }
   });
 
+  menuToggleBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setMenuOpen(menuPanel ? menuPanel.hidden : false);
+  });
+
+  hintsToggleBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setHintsOpen(hintsBox ? hintsBox.hidden : false);
+  });
+
+  hintsCloseBtn?.addEventListener("click", () => {
+    setHintsOpen(false);
+    hintsToggleBtn?.focus();
+  });
+
   downloadHtmlBtn?.addEventListener("click", () => {
     if (!active) return;
+    closeOverlays();
     triggerDownload(`${active.slug}.html`, active.html, "text/html;charset=utf-8");
   });
 
   downloadZipBtn?.addEventListener("click", () => {
     if (!active) return;
+    closeOverlays();
     triggerDownload(`${active.slug}.zip`, new Uint8Array(active.zipBytes), "application/zip");
   });
 
-  fullscreenBtn?.addEventListener("click", () => {
-    if (!viewer || !fullscreenBtn) return;
-    const next = !viewer.classList.contains("is-fullscreen");
-    viewer.classList.toggle("is-fullscreen", next);
-    fullscreenBtn.textContent = next ? t.exitFullscreen : t.fullscreen;
+  openNewBtn?.addEventListener("click", () => {
+    closeOverlays();
+    fileInput?.click();
   });
 
   closeBtn?.addEventListener("click", () => {
+    closeOverlays();
     active = undefined;
+    activeIframe = undefined;
+    document.body.classList.remove("is-playing");
     if (frameHost) frameHost.replaceChildren();
-    if (viewer) {
-      viewer.hidden = true;
-      viewer.classList.remove("is-fullscreen");
-    }
+    if (viewer) viewer.hidden = true;
     if (dropzone) dropzone.hidden = false;
     announce("");
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node | null;
+    if (menuPanel && !menuPanel.hidden && target && !menuPanel.contains(target) && target !== menuToggleBtn) {
+      setMenuOpen(false);
+    }
+    if (hintsBox && !hintsBox.hidden && target && !hintsBox.contains(target) && target !== hintsToggleBtn) {
+      setHintsOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (menuPanel && !menuPanel.hidden) {
+      setMenuOpen(false);
+      menuToggleBtn?.focus();
+    } else if (hintsBox && !hintsBox.hidden) {
+      setHintsOpen(false);
+      hintsToggleBtn?.focus();
+    }
+  });
+
+  window.addEventListener("message", (event) => {
+    if (!activeIframe || event.source !== activeIframe.contentWindow) return;
+    const data = event.data as { type?: unknown; y?: unknown; dy?: unknown } | null;
+    if (!data || typeof data !== "object" || data.type !== FRAME_SCROLL_MSG) return;
+    if (typeof data.y !== "number" || typeof data.dy !== "number") return;
+    const overlayOpen = (menuPanel && !menuPanel.hidden) || (hintsBox && !hintsBox.hidden);
+    if (overlayOpen) return;
+    if (data.y < 24 || data.dy < -6) {
+      playerBar?.classList.remove("is-hidden");
+    } else if (data.dy > 6) {
+      playerBar?.classList.add("is-hidden");
+    }
   });
 
   void renderLibrary();

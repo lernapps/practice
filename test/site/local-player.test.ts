@@ -133,16 +133,25 @@ describe("local browser player (scripts/build-player.mjs)", () => {
       const deHtml = readFileSync(join(out, "open/index.html"), "utf8");
       assert.match(deHtml, /lang="de"/);
       assert.match(deHtml, /data-dropzone/);
+      assert.match(deHtml, /data-player-bar/);
+      assert.match(deHtml, /data-menu-toggle/);
+      assert.match(deHtml, /data-menu/);
+      assert.match(deHtml, /data-open-new/);
+      assert.match(deHtml, /data-hints-toggle/);
       assert.match(deHtml, /data-hints/);
       assert.match(deHtml, /data-copy-hints/);
       assert.match(deHtml, /data-download-html/);
       assert.match(deHtml, /data-library-list/);
+      assert.doesNotMatch(deHtml, /data-fullscreen/);
 
       const enHtml = readFileSync(join(out, "en/open/index.html"), "utf8");
       assert.match(enHtml, /lang="en"/);
+      assert.match(enHtml, /data-player-bar/);
+      assert.match(enHtml, /data-menu-toggle/);
       assert.match(enHtml, /data-hints/);
 
       const mod = (await import(join(out, "open/player.js"))) as {
+        decorateFrameHtml: (html: string) => string;
         processZip: (
           bytes: Uint8Array,
           lang?: "de" | "en",
@@ -169,6 +178,10 @@ describe("local browser player (scripts/build-player.mjs)", () => {
       assert.match(minimalResult.html, /<!DOCTYPE html>/);
       assert.match(minimalResult.html, /connect-src 'none'/);
       assert.match(minimalResult.html, /explainer-single-pages/);
+      assert.doesNotMatch(minimalResult.html, /lernapps-player-scroll/, "offline HTML must not include iframe scroll bridge");
+      const decorated = mod.decorateFrameHtml(minimalResult.html);
+      assert.match(decorated, /lernapps-player-pad/);
+      assert.match(decorated, /lernapps-player-scroll/);
       assert.ok(
         minimalResult.hints.some((h) => h.rule === "explainer-interaction"),
         "1-exercise page should trigger explainer-interaction hint",
