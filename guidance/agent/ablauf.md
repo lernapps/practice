@@ -1,5 +1,7 @@
 # lernapps practice – Ablauf ohne npx (Browser-Chat)
 
+Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Dateien laden oder lesen, `validate.mjs` ausführen), sage genau was und frage den Creator; bitte ihn bei Bedarf, das Kit-ZIP hochzuladen.
+
 ZIEL: ZIP mit `src/` (Archetyp `explainer`, Format 1) aus dem Material des Creators. Kein `npx`, kein GitHub-Konto. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 
 ## Das Wichtigste (Verstoß = nochmal)

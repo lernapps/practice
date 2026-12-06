@@ -113,3 +113,6 @@ Die Teil-Dateien (teil/) wurden zurückgenommen: gleiche Inhalte nicht auf zwei 
 
 ## KD-11: starter-kit.md entfällt
 ablauf.md ist der einzige Index: Regeln, Tabelle Phase/Datei/Nutzen mit relativen Links, Phasen. Das Kit-ZIP behält die Struktur; keine zusammengesetzte Einzeldatei mehr. Ohne Dateiladen ruft der Agent ablauf.md und die Links einzeln ab oder bittet um das ZIP. Offen: ob Chats ein hochgeladenes ZIP öffnen können.
+
+## KD-12: guide.md entfällt
+llms.txt (Weg 1 und Weg 2, je zwei Sätze) + die Anweisung, jede verlinkte Anleitung wörtlich bis zum Ende zu lesen. guide.md und der String im Build sind weg; ablauf.md (guidance/agent/) enthält „nichts erfinden, nachfragen“. Runde 5 testet diese Struktur (Vorschau, ohne Kit-Upload, dann bei Bedarf mit ZIP).

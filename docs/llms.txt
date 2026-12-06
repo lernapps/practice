@@ -2,23 +2,12 @@
 
 > Eine App zum Üben nach Maß für einen Anlass (eine Arbeit, eine Vertretungsstunde, verpasster Stoff), aus dem Material des Creators – direkt im Browser nutzbar oder optional zwei Wochen öffentlich. Zum Lernen ohne Anlass gibt es den Katalog von lernapps.net.
 
+Lies jede verlinkte Anleitung wörtlich bis zum Ende, nicht als Zusammenfassung.
+
 ## Weg 1 (Standard): Browser-Chat ohne `npx` (ChatGPT, Claude.ai, Gemini)
 
-Nutze diesen Weg, wenn Du keinen Zugang zu einer Shell mit Node 22.18+ und `npx` hast. Du baust einen schemakompatiblen Explainer (Format 1, nur YAML + optional SVG/Bilder unter `src/`, keine Vue-Komponenten) und gibst dem Creator eine ZIP-Datei mit dem Ordner `src/`:
-
-1. Lies `https://lernapps.net/practice/agent/guide.md` und folge ihm genau. Es führt Dich zum Kit mit dem vollständigen Ablauf und allen Regeln.
-2. Gib dem Creator die ZIP-Datei und den Link `https://lernapps.net/practice/open/`: Dort öffnet und prüft der Browser die App lokal, speichert sie auf dem Gerät und bietet einen Ein-Klick-Download als einzelne Offline-HTML-Datei.
+Ohne Shell mit Node 22.18+ und `npx`: Lies `https://lernapps.net/practice/agent/ablauf.md`. Alle Dateien daraus liegen im Kit `https://lernapps.net/practice/agent/lernapps-practice-kit.zip` (mit `validate.mjs`). Der Creator öffnet das fertige ZIP unter `https://lernapps.net/practice/open/`.
 
 ## Weg 2: Coding-Agent mit Shell, Node 22.18+, git und Zugang zur npm-Registry
 
-Wenn Du ein Coding-Agent bist und `npx` in einer Shell mit Node 22.18+, `git` und Zugang zur npm-Registry ausführen kannst, nimm diesen zweiten Weg:
-
-1. Lege einen neuen, leeren Ordner für die App an und wechsle hinein (in einem Codespace aus `lernapps/start` bist Du schon in diesem Ordner).
-2. Starte die App dort mit einem Befehl:
-
-   ```sh
-   npx --yes @lernapps/practice init <anlass>
-   ```
-
-   Für `<anlass>` nimm einen kurzen Namen aus Kleinbuchstaben, Ziffern und Bindestrichen, zum Beispiel `mathe-arbeit-bruchrechnen`. Er schreibt die Plan-Vorlage vollständig als `.vibe/plans/01-<anlass>.md` und legt alle Skills ins Projekt.
-3. Lies die Plan-Vorlage vollständig und folge ihr Aufgabe für Aufgabe.
+Lege einen neuen, leeren Ordner an und starte dort `npx --yes @lernapps/practice init <anlass>` (`<anlass>`: kurzer Name aus Kleinbuchstaben, Ziffern und Bindestrichen). Lies die Plan-Vorlage `.vibe/plans/01-<anlass>.md` vollständig und folge ihr Aufgabe für Aufgabe.

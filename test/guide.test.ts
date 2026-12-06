@@ -35,14 +35,15 @@ describe("docs/llms.txt", () => {
     assert.ok(existsSync(join(root, TEMPLATE)));
   });
   it("routes browser chats without npx first, ahead of the npx coding-agent path, without directing them to raw JSON schemas", () => {
-    assert.ok(guide.includes("https://lernapps.net/practice/agent/guide.md"));
+    assert.ok(guide.includes("https://lernapps.net/practice/agent/ablauf.md"));
     assert.ok(guide.includes("https://lernapps.net/practice/agent/lernapps-practice-kit.zip"));
     assert.ok(guide.includes("https://lernapps.net/practice/open/"));
     assert.ok(guide.includes("validate.mjs"));
+    assert.match(guide, /wörtlich bis zum Ende/);
     assert.ok(!/explainer\.v[12]\.schema\.json/.test(guide));
     assert.ok(!/curl/.test(guide));
     assert.ok(
-      guide.indexOf("https://lernapps.net/practice/agent/guide.md") <
+      guide.indexOf("https://lernapps.net/practice/agent/ablauf.md") <
         guide.indexOf("npx --yes @lernapps/practice init <anlass>"),
       "no-npx path should appear before npx path",
     );

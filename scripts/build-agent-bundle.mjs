@@ -1,6 +1,5 @@
 // Generates the static no-npx agent bundle under `_site/agent/` from the installed @lernapps/tooling,
 // @lernapps/app-templates and this repository's own skills and minimal fixture (single source of truth, no duplication):
-//   - _site/agent/guide.md                    the start page: approach, link to the kit, how to use it, invent nothing
 //   - _site/agent/ablauf.md                   the one procedure: rules, a table of files per phase (relative links), the phases
 //   - _site/agent/validate.mjs                self-contained local validator CLI (node validate.mjs src/ | app.zip)
 //   - _site/agent/skills/<name>/...           verbatim skills & references from practice + @lernapps/tooling
@@ -158,7 +157,6 @@ mkdirSync(join(agentDir, "minimal"), { recursive: true });
 // 1. Guide (phase-driven checklist linking the individual skills)
 const fill = (file) =>
   readFileSync(join(ROOT, "guidance/agent", file), "utf8").replaceAll("{{BASE}}", BASE).replaceAll("{{OPEN_URL}}", OPEN_URL);
-writeFileSync(join(agentDir, "guide.md"), fill("guide.md"));
 writeFileSync(join(agentDir, "ablauf.md"), fill("ablauf.md"));
 
 // 2. Self-contained local validator CLI (`node validate.mjs src/ | app.zip`), zero npm/npx dependencies

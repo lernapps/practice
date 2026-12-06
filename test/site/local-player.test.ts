@@ -23,7 +23,6 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
     try {
       execFileSync(process.execPath, [join(root, "scripts/build-agent-bundle.mjs"), out], { stdio: "pipe" });
       const agent = join(out, "agent");
-      assert.ok(existsSync(join(agent, "guide.md")));
             assert.ok(existsSync(join(agent, "validate.mjs")));
       assert.ok(existsSync(join(agent, "minimal/src/app.yaml")));
       assert.ok(existsSync(join(agent, "lernapps-practice-kit.zip")));
@@ -35,13 +34,7 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
 
       const prefix = process.env.SITE_PATH_PREFIX ?? "/practice/";
       const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const guide = readFileSync(join(agent, "guide.md"), "utf8");
-      assert.match(guide, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
       assert.match(readFileSync(join(agent, "ablauf.md"), "utf8"), /validate\.mjs/);
-      assert.doesNotMatch(guide, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
-      // guide.md is the start page (a fetch tool summarises longer pages); ablauf.md is the whole procedure
-      assert.match(guide, /ablauf\.md/);
-      assert.ok(guide.length < 1500, `guide.md should stay short, ${guide.length} characters`);
       const ablauf = readFileSync(join(agent, "ablauf.md"), "utf8");
       assert.match(ablauf, /## Phase 1: Explore/);
       assert.match(ablauf, /## Phase 2: Plan/);
@@ -59,12 +52,10 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       for (const rel of named) assert.ok(existsSync(join(agent, rel)), `ablauf.md names missing ${rel}`);
       assert.doesNotMatch(ablauf, /Bundesland/, "the scope comes from the material, not from the federal state");
 
-      // guide.md links the kit; it carries no procedure of its own
-      assert.match(guide, /lernapps-practice-kit\.zip/);
-      assert.match(guide, /erfinde nichts/);
-      for (const rel of [...guide.matchAll(new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}agent\\/([a-zA-Z0-9_./-]+)`, "g"))].map((m) => m[1]!)) {
-        assert.ok(existsSync(join(agent, rel)), `guide.md links missing file: agent/${rel}`);
-      }
+      // ablauf.md carries the rule not to deviate or invent, and the address where the creator opens the ZIP
+      assert.match(ablauf, /erfinde nichts/);
+      assert.match(ablauf, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
+      assert.doesNotMatch(ablauf, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
 
       // Key didactic skills must be present verbatim
       for (const skill of [
