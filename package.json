@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@doctc/arc42": "0.38.0",
-    "@lernapps/site": "github:lernapps/lernapps.github.io#1b90e3ff64b619123d13d700b1a85fa2f8c38197",
+    "@lernapps/site": "github:lernapps/lernapps.github.io#c3eb3a3bd2d659eb1240d662d7b31c6fad7a701f",
     "marked": "18.4.0"
   },
   "dependencies": {
