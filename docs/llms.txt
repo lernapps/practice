@@ -1,6 +1,6 @@
 # lernapps practice
 
-> Eine App zum Üben nach Maß für einen Anlass (eine Arbeit, eine Vertretungsstunde, verpasster Stoff), aus dem Material des Creators – direkt im Browser nutzbar oder optional zwei Wochen öffentlich. Zum Lernen ohne Anlass gibt es den Katalog von lernapps.net.
+> Eine App zum Üben nach Maß für einen Anlass (eine Arbeit, eine Vertretungsstunde, verpasster Stoff), aus dem Material des Creators – direkt im Browser nutzbar. Zum Lernen ohne Anlass gibt es den Katalog von lernapps.net.
 
 Lies jede verlinkte Anleitung wörtlich bis zum Ende, nicht als Zusammenfassung.
 
