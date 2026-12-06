@@ -150,3 +150,6 @@ Phase 4 heißt Commit (Selbsteinschätzung dort). Das Kit enthält alle verlinkt
 
 ## KD-16: [coding-agent] statt [shell]
 Das Kennzeichen bedeutet „gilt nur für einen Coding-Agenten mit Shell und Projektordner“. tooling #374 (0.23.1) und practice (Vorlage, Skills, scripts/strip-coding-agent.mjs, Tests) benennen es um; @lernapps/tooling auf 0.23.1.
+
+## Iteration 10 (Sonnet, no-npx, tooling 0.23.1)
+- Prüfung OK (Format 2). Plan-Reihenfolge (Material vor Frage) und offene Kommentare in plan.md behoben; Test zählt Kommentare. Nächster Schritt: Merge, Release, npx-Lauf.
