@@ -41,6 +41,7 @@ one, they hold for you. A chat assistant without them leaves them out.
     "**Plan · Checkpoint**", "**Code**". The creator always knows where you are.
 - [coding-agent] You need a shell with Node 22.18 or newer, git and the network (registry.npmjs.org). Blocked → ask the
     creator to allow it, then run again.
+
 -->
 
 *Explore, Plan, Code, Commit.*
