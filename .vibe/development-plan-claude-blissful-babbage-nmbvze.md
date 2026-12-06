@@ -147,3 +147,6 @@ Phase 4 heißt Commit (Selbsteinschätzung dort). Das Kit enthält alle verlinkt
 ## Iteration 9 (plan.md im Kit)
 - Beide führten den Plan nach plan.md; beide Apps OK (Format 2). Haiku 7 Seiten (eine über den Umfang), Sonnet 4.
 - plan.md-Reste behoben. npx-Weg: erst nach Merge und Release manuell prüfen (Entscheidung des Maintainers).
+
+## KD-16: [coding-agent] statt [shell]
+Das Kennzeichen bedeutet „gilt nur für einen Coding-Agenten mit Shell und Projektordner“. tooling #374 (0.23.1) und practice (Vorlage, Skills, scripts/strip-coding-agent.mjs, Tests) benennen es um; @lernapps/tooling auf 0.23.1.

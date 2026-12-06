@@ -55,7 +55,7 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       assert.match(ablauf, new RegExp(`https:\\/\\/lernapps\\.net${escapedPrefix}open\\/`));
       assert.doesNotMatch(ablauf, /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json/);
 
-      // What a skill marks with [shell] (only with a shell and a project folder) is not in the kit
+      // What a skill marks with [coding-agent] (only with a shell and a project folder) is not in the kit
       for (const rel of ["lernapps-practice-explore/SKILL.md", "lernapps-practice-plan/SKILL.md"]) {
         const skill = readFileSync(join(agent, "skills", rel), "utf8");
         assert.doesNotMatch(skill, /\[shell\]|\.vibe\/plans|curl/, `skills/${rel} keeps shell-only text`);

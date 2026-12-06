@@ -13,7 +13,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
 import { build } from "vite";
-import { stripShell } from "./strip-shell.mjs";
+import { stripCodingAgent } from "./strip-coding-agent.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = resolve(process.argv[2] ?? join(ROOT, "_site"));
@@ -152,8 +152,8 @@ function copySkill(sourceDir, targetName) {
       writeFileSync(out, file.data);
       continue;
     }
-    // a file that is shell-only as a whole stays as a stub, so that no link of a skill leads nowhere
-    const text = stripShell(file.data.toString("utf8"));
+    // a file that is for a coding agent only as a whole stays as a stub, so that no link of a skill leads nowhere
+    const text = stripCodingAgent(file.data.toString("utf8"));
     writeFileSync(out, text.trim() === "" ? "Gilt nur mit Shell und Projektordner, auf diesem Weg nicht.\n" : text);
   }
 }
@@ -170,10 +170,10 @@ const fill = (file) =>
     .replaceAll("{{BASE}}", BASE)
     .replaceAll("{{OPEN_URL}}", OPEN_URL);
 writeFileSync(join(agentDir, "ablauf.md"), fill("ablauf.md"));
-// The plan of the npx path, without what holds only with a shell and without its front matter (read by hooks)
+// The plan of the npx path, without what holds only for a coding agent and without its front matter (read by hooks)
 writeFileSync(
   join(agentDir, "plan.md"),
-  stripShell(readFileSync(join(ROOT, "guidance/plan-template.md"), "utf8")).replace(/^---\n[\s\S]*?\n---\n+/, ""),
+  stripCodingAgent(readFileSync(join(ROOT, "guidance/plan-template.md"), "utf8")).replace(/^---\n[\s\S]*?\n---\n+/, ""),
 );
 
 // 2. Self-contained local validator CLI (`node validate.mjs src/ | app.zip`), zero npm/npx dependencies

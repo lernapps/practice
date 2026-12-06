@@ -8,7 +8,7 @@ license: MIT
 
 ## Wann benutzen
 
-- [shell] Plan des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`), wenn Anlass und
+- [coding-agent] Plan des Plans aus der Plan-Vorlage von lernapps practice (`.vibe/plans/01-<anlass>.md`), wenn Anlass und
   Umfang aus Explore feststehen.
 - Das Ergebnis ist ein Vorschlag, dem der Creator mit einem Ja zustimmt. Er steht unter „Key decisions“ und in den
   Aufgaben von Code.

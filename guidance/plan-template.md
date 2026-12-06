@@ -17,29 +17,29 @@ failedChecks: {}
 For you, the assistant. lernapps practice: the creator has an occasion (a class test, a cover lesson, …) and no app
 of the catalog fits. You make a small explainer for it.
 
-[shell] The creator submits its src/ as a ZIP file in an issue of lernapps/practice, and GitHub serves it for two
+[coding-agent] The creator submits its src/ as a ZIP file in an issue of lernapps/practice, and GitHub serves it for two
 weeks at https://lernapps.net/practice/i/<number>/.
 
-[shell] Lines that start with `[shell]` hold for a computer with a shell: you have one, they hold for you. A chat
-without a shell leaves them out.
+[coding-agent] Lines that start with `[coding-agent]` hold for a coding agent that has a shell and this folder: you are
+one, they hold for you. A chat assistant without them leaves them out.
 
-- [shell] Path: `.vibe/plans/01-<occasion>.md`, in a new, empty folder. A correction after the submission is no new
+- [coding-agent] Path: `.vibe/plans/01-<occasion>.md`, in a new, empty folder. A correction after the submission is no new
    plan: it is a task of Commit.
 - Read this plan before each step. One phase at a time, tasks in order.
 - Task done → tick `[x]` at once and move it to "Completed" of its phase. An unticked box counts as not done.
 - New task found → add it.
 - Each phase names its skills. Load a skill when its task comes, not before. Read it in full, from its file.
-   - [shell] They are in `.agents/skills/` (`init` put them there). Install no other skill: this app is not published
+   - [coding-agent] They are in `.agents/skills/` (`init` put them there). Install no other skill: this app is not published
      through GitHub and not listed.
 - Checkpoint: stop, ask, wait for the creator's answer. A message sent before the question is no yes.
    Only a checkpoint waits. A phase's last box → set the next phase and go on in the same message.
 - At most 2 questions per message, one topic each. No questions inside drafts or lists.
-- [shell] Work locally, in this folder. Push nothing, create no repository, list nothing: the submission is the ZIP
+- [coding-agent] Work locally, in this folder. Push nothing, create no repository, list nothing: the submission is the ZIP
    file.
 - Plan in the creator's language. Keep headings and front matter keys. Delete a comment once its part is filled.
 - Begin each reply to the creator with the phase in `phase:`, and at a checkpoint the word checkpoint:
     "**Plan · Checkpoint**", "**Code**". The creator always knows where you are.
-- [shell] You need a shell with Node 22.18 or newer, git and the network (registry.npmjs.org). Blocked → ask the
+- [coding-agent] You need a shell with Node 22.18 or newer, git and the network (registry.npmjs.org). Blocked → ask the
     creator to allow it, then run again.
 -->
 
@@ -72,7 +72,7 @@ open questions. Never the material itself, never a name. -->
 
 ### Tasks
 
-- [ ] [shell] The skills of the phases are in `.agents/skills/` (`npx --yes @lernapps/practice init <short name>` put
+- [ ] [coding-agent] The skills of the phases are in `.agents/skills/` (`npx --yes @lernapps/practice init <short name>` put
       them there and wrote this plan). `.agents/skills/lernapps-practice-explore` missing → stop and tell the creator
       the folder was not started with `init`.
 - [ ] Load skill `lernapps-practice-explore`. In one message, as it says: ask the occasion, subject and school year
@@ -85,7 +85,7 @@ open questions. Never the material itself, never a name. -->
       counting): a source you opened, under "Notes". Open it now, not later. Only what no source you opened settles
       goes to the creator to check. Research only what explains the material; nothing beyond it.
 - [ ] Write the answers under "Answers" and the scope under "Notes": the topics of the material, nothing else.
-- [ ] [shell] Set `archetype: explainer` and `phase: plan`: change the value lines (`grep -E '^(archetype|phase):'`
+- [ ] [coding-agent] Set `archetype: explainer` and `phase: plan`: change the value lines (`grep -E '^(archetype|phase):'`
       prints `archetype: explainer` and `phase: plan`).
 - [ ] Tell the creator in one sentence that you now prepare the proposal; do not ask. Go on in the same message.
 
@@ -113,8 +113,8 @@ open questions. Never the material itself, never a name. -->
 
 ### Tasks
 
-- [ ] [shell] `grep '^phase:'` prints `phase: plan`; else set it.
-- [ ] [shell] Install the skills of the archetype: `npx --no -- lernapps skills --archetype explainer`.
+- [ ] [coding-agent] `grep '^phase:'` prints `phase: plan`; else set it.
+- [ ] [coding-agent] Install the skills of the archetype: `npx --no -- lernapps skills --archetype explainer`.
 - [ ] Load skills `lernapps-practice-plan`, `lernapps-exercise-patterns` and `lernapps-explainer-design`. Map the
       content as skill `lernapps-explainer-design` says: chapters and pages, with the pages skill
       `lernapps-practice-plan` names for the occasion.
@@ -131,7 +131,7 @@ open questions. Never the material itself, never a name. -->
       or conceptual, not page by page; your guesses ("(Vorschlag)") highlighted; the facts the creator should check.
       Ask for one yes or for changes. Stop and wait. Changes → change, write them under "Answers", show
       only what changed. No `create` before the yes.
-- [ ] [shell] Set `phase: code`: change the value line (`grep '^phase:'` prints `phase: code`).
+- [ ] [coding-agent] Set `phase: code`: change the value line (`grep '^phase:'` prints `phase: code`).
 
 ### Content method
 
@@ -144,36 +144,36 @@ checks and cannot. Becomes the content guide in Code. -->
 
 <!--
 - Build the app from the explainer and the confirmed plan, in this folder. Work on your own.
-- [shell] A check fails → skill `lernapps-cli`. Fix from the message; never bypass a check.
+- [coding-agent] A check fails → skill `lernapps-cli`. Fix from the message; never bypass a check.
 - Undecidable → choose, mark "(Vorschlag)" under "Key decisions", go on.
 - Creator asks for a change → first say your reading in one sentence; never narrow it silently.
 - Skills: `lernapps-explainer`, `lernapps-content-questions`, `lernapps-practice-photos` (the figures).
-- [shell] Also `lernapps-cli` and the app's content guide `app-content`.
+- [coding-agent] Also `lernapps-cli` and the app's content guide `app-content`.
 -->
 
 ### Tasks
 
-- [ ] [shell] `grep '^phase:'` prints `phase: code`; else set it.
-- [ ] [shell] Load skill `lernapps-cli`. Create the app in this folder as it says, with
+- [ ] [coding-agent] `grep '^phase:'` prints `phase: code`; else set it.
+- [ ] [coding-agent] Load skill `lernapps-cli`. Create the app in this folder as it says, with
       `npx --no -- lernapps create --archetype explainer`; then `git init`, `npm install`, the
       first commit. `create` keeps this plan and the skills. Never write the app by hand.
-- [ ] [shell] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method". Add under
+- [ ] [coding-agent] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method". Add under
       "Rules learned from mistakes" the line: "Diese App wird über lernapps/practice eingereicht: eine Änderung ist
       ein neues ZIP im Issue; kein Push, kein Listing." `grep -c "FILL IN" .agents/skills/app-content/SKILL.md`
       prints 0.
 - [ ] Load skill `lernapps-explainer`. Questions with options and feedback: also skill `lernapps-content-questions`.
-- [ ] [shell] Load the content guide `.agents/skills/app-content/SKILL.md`.
-- [ ] [shell] Replace the example chapter "Prozent" and the example component `ProzentFeld` with the planned content.
+- [ ] [coding-agent] Load the content guide `.agents/skills/app-content/SKILL.md`.
+- [ ] [coding-agent] Replace the example chapter "Prozent" and the example component `ProzentFeld` with the planned content.
 - [ ] <the tasks written in Plan; each: write it in `src/`>
-- [ ] [shell] After each page: `npm run build`.
+- [ ] [coding-agent] After each page: `npm run build`.
 - [ ] The figures: as skill `lernapps-practice-photos` says, in `src/images/`, with `source` and `licence`.
 - [ ] The scope, once the pages stand: `scope:` in each page, what it teaches from the material in your own words, as
       prose; and `scope: { text, out }` in `src/app.yaml`, what the app is about and what does not belong to it (skill
       `lernapps-explainer`, `runtime.md`). The tutor judges open answers by it.
-- [ ] [shell] `npm run build` and `npm run check` pass.
-- [ ] [shell] The content guide matches what was built.
+- [ ] [coding-agent] `npm run build` and `npm run check` pass.
+- [ ] [coding-agent] The content guide matches what was built.
 - [ ] Every box of Explore, Plan and Code ticked.
-- [ ] [shell] Set `phase: commit`: change the value line (`grep '^phase:'` prints `phase: commit`).
+- [ ] [coding-agent] Set `phase: commit`: change the value line (`grep '^phase:'` prints `phase: commit`).
 - [ ] No checkpoint here: start Commit in the same message.
 
 ### Completed
@@ -181,30 +181,30 @@ checks and cannot. Becomes the content guide in Code. -->
 ## Commit
 
 <!--
-- [shell] Hand the app over: the creator submits the ZIP file of `src/` through the form of lernapps/practice. GitHub checks
+- [coding-agent] Hand the app over: the creator submits the ZIP file of `src/` through the form of lernapps/practice. GitHub checks
   it, builds it and comments the address.
-- [shell] Skill: `lernapps-practice-submit`.
+- [coding-agent] Skill: `lernapps-practice-submit`.
 
 -->
 
 ### Tasks
 
-- [ ] [shell] `grep '^phase:'` prints `phase: commit`; else set it.
-- [ ] [shell] Load skill `lernapps-practice-submit`. Show the creator every page of the built app as it says.
-- [ ] [shell] **Checkpoint:** pages, and the declarations. The creator has seen every page; highlight what you decided in Code
+- [ ] [coding-agent] `grep '^phase:'` prints `phase: commit`; else set it.
+- [ ] [coding-agent] Load skill `lernapps-practice-submit`. Show the creator every page of the built app as it says.
+- [ ] [coding-agent] **Checkpoint:** pages, and the declarations. The creator has seen every page; highlight what you decided in Code
       ("(Vorschlag)" under "Key decisions"); go through the three declarations of the form with them, as the skill
       says. Stop and wait for a yes. Changes → change, build, check,
       show the changed pages again.
-- [ ] [shell] Make the ZIP file of `src/` as the skill says.
-- [ ] [shell] **Checkpoint:** submit. Give the creator the ZIP file and the link to the form as the skill says; wait for the
+- [ ] [coding-agent] Make the ZIP file of `src/` as the skill says.
+- [ ] [coding-agent] **Checkpoint:** submit. Give the creator the ZIP file and the link to the form as the skill says; wait for the
       bot's comment.
-- [ ] [shell] The comment names problems → correct them in `src/`, `npm run build` and `npm run check`, a new ZIP file; the
+- [ ] [coding-agent] The comment names problems → correct them in `src/`, `npm run build` and `npm run check`, a new ZIP file; the
       creator attaches it as a comment of the issue. Repeat until the comment gives the address.
-- [ ] [shell] The creator asks for a change after the address → add a task here; change, build, check and attach as above.
+- [ ] [coding-agent] The creator asks for a change after the address → add a task here; change, build, check and attach as above.
       Done only when the bot's new comment is there and the preview shows the change.
-- [ ] [shell] **Checkpoint:** address. The comment gives the address: open it, confirm the app shows, give the creator the
+- [ ] [coding-agent] **Checkpoint:** address. The comment gives the address: open it, confirm the app shows, give the creator the
       address and what the skill says about two weeks and the 👍.
-- [ ] [shell] Fill the retrospective.
+- [ ] [coding-agent] Fill the retrospective.
 
 ### Completed
 
