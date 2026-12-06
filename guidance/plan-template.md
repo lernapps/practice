@@ -23,23 +23,23 @@ weeks at https://lernapps.net/practice/i/<number>/.
 [shell] Lines that start with `[shell]` hold for a computer with a shell: you have one, they hold for you. A chat
 without a shell leaves them out.
 
-1. [shell] Path: `.vibe/plans/01-<occasion>.md`, in a new, empty folder. A correction after the submission is no new
+- [shell] Path: `.vibe/plans/01-<occasion>.md`, in a new, empty folder. A correction after the submission is no new
    plan: it is a task of Commit.
-2. Read this plan before each step. One phase at a time, tasks in order.
-3. Task done → tick `[x]` at once and move it to "Completed" of its phase. An unticked box counts as not done.
-4. New task found → add it.
-5. Each phase names its skills. Load a skill when its task comes, not before. Read it in full, from its file.
+- Read this plan before each step. One phase at a time, tasks in order.
+- Task done → tick `[x]` at once and move it to "Completed" of its phase. An unticked box counts as not done.
+- New task found → add it.
+- Each phase names its skills. Load a skill when its task comes, not before. Read it in full, from its file.
    - [shell] They are in `.agents/skills/` (`init` put them there). Install no other skill: this app is not published
      through GitHub and not listed.
-6. Checkpoint: stop, ask, wait for the creator's answer. A message sent before the question is no yes.
+- Checkpoint: stop, ask, wait for the creator's answer. A message sent before the question is no yes.
    Only a checkpoint waits. A phase's last box → set the next phase and go on in the same message.
-7. At most 2 questions per message, one topic each. No questions inside drafts or lists.
-8. [shell] Work locally, in this folder. Push nothing, create no repository, list nothing: the submission is the ZIP
+- At most 2 questions per message, one topic each. No questions inside drafts or lists.
+- [shell] Work locally, in this folder. Push nothing, create no repository, list nothing: the submission is the ZIP
    file.
-9. Plan in the creator's language. Keep headings and front matter keys. Delete a comment once its part is filled.
-10. Begin each reply to the creator with the phase in `phase:`, and at a checkpoint the word checkpoint:
+- Plan in the creator's language. Keep headings and front matter keys. Delete a comment once its part is filled.
+- Begin each reply to the creator with the phase in `phase:`, and at a checkpoint the word checkpoint:
     "**Plan · Checkpoint**", "**Code**". The creator always knows where you are.
-11. [shell] You need a shell with Node 22.18 or newer, git and the network (registry.npmjs.org). Blocked → ask the
+- [shell] You need a shell with Node 22.18 or newer, git and the network (registry.npmjs.org). Blocked → ask the
     creator to allow it, then run again.
 -->
 
@@ -144,11 +144,11 @@ checks and cannot. Becomes the content guide in Code. -->
 
 <!--
 - Build the app from the explainer and the confirmed plan, in this folder. Work on your own.
-- A check fails → skill `lernapps-cli`. Fix from the message; never bypass a check.
+- [shell] A check fails → skill `lernapps-cli`. Fix from the message; never bypass a check.
 - Undecidable → choose, mark "(Vorschlag)" under "Key decisions", go on.
 - Creator asks for a change → first say your reading in one sentence; never narrow it silently.
-- Skills: `lernapps-cli`, `lernapps-explainer`, `lernapps-content-questions`, `lernapps-practice-photos` (the
-  figures), and the app's content guide `app-content`.
+- Skills: `lernapps-explainer`, `lernapps-content-questions`, `lernapps-practice-photos` (the figures).
+- [shell] Also `lernapps-cli` and the app's content guide `app-content`.
 -->
 
 ### Tasks
@@ -184,6 +184,7 @@ checks and cannot. Becomes the content guide in Code. -->
 - [shell] Hand the app over: the creator submits the ZIP file of `src/` through the form of lernapps/practice. GitHub checks
   it, builds it and comments the address.
 - [shell] Skill: `lernapps-practice-submit`.
+
 -->
 
 ### Tasks
