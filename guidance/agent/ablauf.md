@@ -27,7 +27,7 @@ Wo ein Skill etwas anderes sagt, gilt hier dies:
 - YAML (die Beispiele der Skills zeigen auch doppelte Anführungszeichen): Text immer in einfache Anführungszeichen (`'...'`) oder `|`. Unquotiert brechen `?` `:` `,` `#`; keine Flow-Schreibweise (`{}`, `[]`) für Text; LaTeX (`$\frac{...}$`) nie in `"..."` (`\f`, `\t` werden Steuerzeichen).
 - Widerspruch zwischen Skills → `lernapps-practice-plan` gewinnt.
 
-## Dateien (lies in dieser Reihenfolge, jede ganz, bevor du die Phase beginnst)
+## Dateien (jede ganz lesen, wenn der Plan sie nennt)
 
 | Phase | Datei | Nutzen |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Folge [plan.md](plan.md): Aufgaben je Phase, Checkpoints und die Skills, die du 
 - `selfAssessment` geplant: jetzt schreiben, wenn die Seiten feststehen; in jede `chapter.yaml`, jede Übung höchstens einmal
 - `node validate.mjs src/` ([Kit](validate.mjs)) → jeden `ERROR` beheben → `HINT`s prüfen → `OK:`
 - mit dem Material abgleichen (UMFANG)
-- Sieh dir jede Abbildung an, wenn du sie rendern kannst; sonst bitte den Creator, jede auf `/open/` zu prüfen (Beschriftungen, Zahlen, Marker)
-- erst dann: `src/` als ZIP packen (`src/app.yaml` oben), dem Creator ZIP + **{{OPEN_URL}}** geben
+- Sieh dir jede Abbildung an, wenn du sie rendern kannst (zum Beispiel mit einem Browser ohne Oberfläche); sonst bitte den Creator, jede auf `/open/` zu prüfen (Beschriftungen, Zahlen, Marker)
+- erst dann: den Ordner `src/` als ZIP packen (im ZIP liegt `src/app.yaml`), dem Creator ZIP + **{{OPEN_URL}}** geben
 - `/open/` meldet Fehler oder Hinweise (Kopier-Button) → `src/` korrigieren → neu prüfen → neues ZIP
 - nenne am Ende, wo du raten musstest (Lücken in Anleitung, Skills oder Antworten) und was du gewählt hast: „Where I had to guess“ im Plan

@@ -319,7 +319,7 @@ export function formatDidacticPrompt(hints: readonly DidacticHint[], lang: "de" 
       "",
       ...hints.map((h) => `- [${h.rule}] ${h.where}: ${h.found} -> ${h.fix}`),
       "",
-      "Please improve src/ following https://lernapps.net/practice/agent/guide.md (especially lernapps-practice-plan and lernapps-explainer-design/references/rules.md), keep all existing facts and create an updated ZIP file.",
+      "Please improve src/ following https://lernapps.net/practice/agent/ablauf.md (especially lernapps-practice-plan and lernapps-explainer-design/references/rules.md), keep all existing facts and create an updated ZIP file.",
     ].join("\n");
   }
   return [
@@ -327,6 +327,6 @@ export function formatDidacticPrompt(hints: readonly DidacticHint[], lang: "de" 
     "",
     ...hints.map((h) => `- [${h.rule}] ${h.where}: ${h.found} → ${h.fix}`),
     "",
-    "Bitte überarbeite src/ anhand von https://lernapps.net/practice/agent/guide.md (insbesondere lernapps-practice-plan und lernapps-explainer-design/references/rules.md), behalte alle vorhandenen Themen bei und erzeuge eine neue ZIP-Datei.",
+    "Bitte überarbeite src/ anhand von https://lernapps.net/practice/agent/ablauf.md (insbesondere lernapps-practice-plan und lernapps-explainer-design/references/rules.md), behalte alle vorhandenen Themen bei und erzeuge eine neue ZIP-Datei.",
   ].join("\n");
 }
