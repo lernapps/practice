@@ -102,3 +102,8 @@ A Kit zuerst hochladen lassen, wenn nur `WebFetch` da ist · B Kopf „Das Wicht
 
 ---
 *This plan is maintained by the LLM. Tool responses provide guidance on which section to focus on and what tasks to work on.*
+
+## Iteration 4 (Startseite mit Pflichtbitte, neue Regeln)
+- Haiku und Sonnet baten in der ersten Antwort um das Kit; beide ZIPs bestehen validate.mjs ohne Fehler und Hinweise (Haiku 4 Seiten, Sonnet 5 Seiten).
+- Sonnet: echte Fehlvorstellungen als Falschantworten, Zeichnungen ohne Lösungsbeschriftung, selbst gerendert. Haiku: allgemeine Optionen, Aufgaben wiederholen teils den Absatz, Zeichnung zeigt die Antwort, Selbsteinschätzung versprochen, nicht geliefert.
+- Docs (de, en) aktualisiert. Offen: Issue für lernapps/tooling (nur auf Wunsch), PR-Text.
