@@ -33,7 +33,6 @@ one, they hold for you. A chat assistant without them leaves them out.
      through GitHub and not listed.
 - Checkpoint: stop, ask, wait for the creator's answer. A message sent before the question is no yes.
    Only a checkpoint waits. A phase's last box → set the next phase and go on in the same message.
-- At most 2 questions per message, one topic each. No questions inside drafts or lists.
 - [coding-agent] Work locally, in this folder. Push nothing, create no repository, list nothing: the submission is the ZIP
    file.
 - Plan in the creator's language. Keep headings and front matter keys. Delete a comment once its part is filled.
@@ -63,10 +62,10 @@ open questions. Never the material itself, never a name. -->
 ## Explore
 
 <!--
-- Find out the occasion, whether an app exists and what the material holds: that is the scope. Ask only what only the
-  creator knows, in one message; decide the rest yourself and propose it in Plan.
+- Find out the occasion, whether an app exists and what the material holds: that is the scope. Decide the rest yourself
+  and propose it in Plan.
 - Stick to the scope: research only to explain the material and to check facts, never to find more to ask.
-- Write no code, run no `create`.
+- Write no code.
 - An answer counts only in the creator's words under "Answers". What you decided is a proposal, marked "(Vorschlag)".
 - Skills: `lernapps-practice-explore`, `lernapps-practice-photos`, `lernapps-content-research`.
 -->
@@ -78,9 +77,7 @@ open questions. Never the material itself, never a name. -->
       the folder was not started with `init`.
 - [ ] Load skill `lernapps-practice-photos`. Read the material as it says. Under "Notes": the topics, page by page;
       each figure of the material and how you redraw it.
-- [ ] Load skill `lernapps-practice-explore`. In one message, as it says: ask only what the material does not say (the
-      occasion, the subject and the school year are often printed on it) and what only the creator knows; say what the
-      creator must know before. Wait for the answer.
+- [ ] Load skill `lernapps-practice-explore` and do what it says: one message to the creator. Wait for the answer.
 - [ ] Search the catalog as the skill says. An app fits → give the creator its link and ask whether it is enough;
       yes → the plan ends here.
 - [ ] Load skill `lernapps-content-research`. Every fact you are not sure of (numbers, dates, names, ways of
@@ -129,10 +126,8 @@ open questions. Never the material itself, never a name. -->
       reason, your own choices marked "(Vorschlag)".
 - [ ] The facts to check: each with its source (skill `lernapps-content-research`), or marked for the creator.
 - [ ] Write the Code tasks under "Code": one per page or component, with its content and exercises.
-- [ ] **Checkpoint:** proposal. Brief and structured, as skill `lernapps-practice-plan` says: only what is special
-      or conceptual, not page by page; your guesses ("(Vorschlag)") highlighted; the facts the creator should check.
-      Ask for one yes or for changes. Stop and wait. Changes → change, write them under "Answers", show
-      only what changed. No `create` before the yes.
+- [ ] **Checkpoint:** proposal, as skill `lernapps-practice-plan` says. Ask for one yes or for changes. Stop and wait.
+      Changes → change, write them under "Answers", show only what changed. No code before the yes.
 - [ ] [coding-agent] Set `phase: code`: change the value line (`grep '^phase:'` prints `phase: code`).
 
 ### Content method
@@ -170,9 +165,7 @@ checks and cannot. Becomes the content guide in Code. -->
 - [ ] <the tasks written in Plan; each: write it in `src/`>
 - [ ] [coding-agent] After each page: `npm run build`.
 - [ ] The figures: as skill `lernapps-practice-photos` says, in `src/images/`, with `source` and `licence`.
-- [ ] The scope, once the pages stand: `scope:` in each page, what it teaches from the material in your own words, as
-      prose; and `scope: { text, out }` in `src/app.yaml`, what the app is about and what does not belong to it (skill
-      `lernapps-explainer`, `runtime.md`). The tutor judges open answers by it.
+- [ ] The scope, once the pages stand, as skill `lernapps-explainer` says (`runtime.md`).
 - [ ] [coding-agent] `npm run build` and `npm run check` pass.
 - [ ] [coding-agent] The content guide matches what was built.
 - [ ] Every box of Explore, Plan and Code ticked.

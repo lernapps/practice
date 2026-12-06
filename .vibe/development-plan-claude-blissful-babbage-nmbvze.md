@@ -153,3 +153,6 @@ Das Kennzeichen bedeutet „gilt nur für einen Coding-Agenten mit Shell und Pro
 
 ## Iteration 10 (Sonnet, no-npx, tooling 0.23.1)
 - Prüfung OK (Format 2). Plan-Reihenfolge (Material vor Frage) und offene Kommentare in plan.md behoben; Test zählt Kommentare. Nächster Schritt: Merge, Release, npx-Lauf.
+
+## KD-17: Plan ohne Skill-Inhalte, Abweichungen benannt
+Die Plan-Vorlage verweist auf die Skills statt deren Regeln zu wiederholen (keine Fragenzahl, keine Form des Vorschlags, kein Wortlaut zum Scope). ablauf.md führt „Bewusste Abweichungen von den Skills“ (Format 2 mit strand none, einfache Anführungszeichen).

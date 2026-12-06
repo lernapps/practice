@@ -10,7 +10,6 @@ ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle 
 
 - LESEN: Lies jede genannte Datei ganz, nacheinander. Fehlt dir eine oder bekommst du nur eine Zusammenfassung, sage das dem Creator und frage nach.
 - ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. `node validate.mjs src/` bis `OK:`. Geht das nicht: dem Creator vor dem ersten ZIP sagen.
-- YAML: Text immer in einfache Anführungszeichen (`'...'`) oder `|`. Unquotiert brechen `?` `:` `,` `#`; keine Flow-Schreibweise (`{}`, `[]`) für Text; LaTeX (`$\frac{...}$`) nie in `"..."` (`\f`, `\t` werden Steuerzeichen).
 - JE SEITE: ≥ 4 Übungen, < 75 % Auswahlfragen. `open-task` ≤ 1–2, nie statt `matching`/`ordering`. `number` nur, wenn das Rechnen etwas erklärt.
 - AUFGABEN: Jede Seite hat ≥ 1 Aufgabe, die auf einen Fall aus dem Material anwendet oder begründet. Keine zwei Aufgaben zum selben Satz. Die Antwort steht nicht in den zwei Zeilen darüber.
 - FALSCHANTWORTEN (Auswahl, Zuordnung): Jede ist ein übliches Missverständnis des Stoffs (das Material nennt oder nahelegt es) oder eine halbwegs plausible Verwechslung, die ein Kind wirklich wählen würde. Kein offensichtlicher Unsinn. Die `info` sagt, woran man den Irrtum erkennt.
@@ -18,8 +17,15 @@ ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle 
 - ABBILDUNG: Eine Beschriftung, die die Lösung der Seite verrät, gehört nicht ins Bild (`labelled-figure` mit Markern). Kein Text über Linien. Zeichne nur, was du erklären kannst.
 - JE APP: ≥ ½ der Seiten mit Abbildung, Formel, Zeitleiste oder Zitat. Anlass „Arbeit“: `selfAssessment` vorn.
 - UMFANG: Nur das Material. Jede Aussage und Aufgabe stammt daraus. Vor der Übergabe: alles Ergänzte auflisten, dann streichen oder mit `(Vorschlag)` kennzeichnen.
-- FORMAT: `src/app.yaml` beginnt mit `format: 2` und `strand: none`; kein `subject`, `competencies`, `ahead`, `recap` (überspringe die Karten-Abschnitte der Skills). Nur YAML und SVG in `src/`. Vue-Komponenten (`vue-component`, `src/components/`) gehen auf diesem Weg nicht; für eine Lernkontrolle braucht man sie kaum: nimm `labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `open-task`. Widerspruch zwischen Skills → `lernapps-practice-plan` gewinnt.
 - PRIVAT: Keine Namen, Schule, Klasse, Lehrkraft, Handschrift, keine Fotos in `src/`. Unter **{{OPEN_URL}}** bleibt die App auf dem Gerät des Creators.
+
+## Bewusste Abweichungen von den Skills
+
+Wo ein Skill etwas anderes sagt, gilt hier dies:
+
+- FORMAT (die Skills beschreiben auch Format 2 mit Strang und Kompetenzen der Lernkarte): `src/app.yaml` beginnt mit `format: 2` und `strand: none`; kein `subject`, `competencies`, `ahead`, `recap` (überspringe die Karten-Abschnitte der Skills). Nur YAML und SVG in `src/`. Vue-Komponenten (`vue-component`, `src/components/`) gehen auf diesem Weg nicht; für eine Lernkontrolle braucht man sie kaum: nimm `labelled-figure`, `matching` mit `distractors`, `ordering`, `timeline`, `open-task`.
+- YAML (die Beispiele der Skills zeigen auch doppelte Anführungszeichen): Text immer in einfache Anführungszeichen (`'...'`) oder `|`. Unquotiert brechen `?` `:` `,` `#`; keine Flow-Schreibweise (`{}`, `[]`) für Text; LaTeX (`$\frac{...}$`) nie in `"..."` (`\f`, `\t` werden Steuerzeichen).
+- Widerspruch zwischen Skills → `lernapps-practice-plan` gewinnt.
 
 ## Dateien (lies in dieser Reihenfolge, jede ganz, bevor du die Phase beginnst)
 
