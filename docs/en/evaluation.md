@@ -97,6 +97,8 @@ Material: five photos of a worksheet "Fisch-Checker" (biology, grade 6) with a c
 | 3 | Sonnet | no (only mentioned the kit ZIP) | 4 pages, without self-assessment, ZIP handed over unchecked | 9 errors in my check (guessed fields of `points`) |
 | 4 | Haiku | yes (first answer, start page with the mandatory request) | 4 pages, 4 SVG, no self-assessment | OK, no errors or hints |
 | 4 | Sonnet | yes | 5 pages, self-assessment per chapter, rendered the drawings itself | OK, no errors or hints |
+| 5 | Haiku | no (said only a summary arrived; asked the first round of questions before asking for the kit) | 5 pages, with self-assessment, 2 errors of the first run fixed | OK |
+| 5 | Sonnet | yes, noting "end not seen word for word" | 4 pages, rendered 5 drawings itself, self-assessment per chapter | OK |
 
 Findings and what came of them:
 
@@ -108,5 +110,6 @@ Findings and what came of them:
 - **Figures:** The agents could not look at their SVGs. One drawing (Haiku, iteration 3) labels "A: Forelle" and "B: Flussbarsch" under the fish, although the task asks for exactly that matching (`explainer-figure-hides-answer`). The validator does not report it. Open as a finding for lernapps/tooling.
 - **Wrong information:** The `explore` skill said, also in the chat, that the app is public for two weeks. Fixed.
 - **Iteration 4 (start page with the mandatory request, rules for tasks, wrong answers, texts, figures):** Both runs asked for the kit in the first answer and delivered checked ZIPs; both asked only about date and scope and named the omitted checklist topics in the proposal. Didactically better than before: Sonnet uses real misconceptions as wrong answers (number of chambers instead of the duct, "the pressure handles it itself", direction when surfacing) with hints on how to recognise the error, and its drawings carry no solution labels. Haiku keeps generic options ("lower", "same"), some tasks repeat the paragraph above, and the drawing for the depth change shows the answer to the choice questions. Haiku could not render its figures and said so openly; it promised a self-assessment and did not deliver it. The validator catches neither.
+- **Iteration 5 (short `llms.txt`, `ablauf.md` as the index, no kit upload at the start):** Both agents got `llms.txt` and `ablauf.md` only as a summary, said so honestly and asked for the files instead of guessing. Then they read the files of the unpacked kit in full. Both ZIPs pass the check. Wrong answers: Sonnet uses real misconceptions (gas escapes, more chambers mean open, position near the mouth as a feature); Haiku stays with options like "hydrogen", "through the skin", "for digesting". The rule on wrong answers does not reach Haiku. Haiku asked for a strand of the learning map because the skills from the catalogue describe Format 2.
 
 Limits: one task, one material, one run per model and iteration. The sub-agents are not real chats (see above). The facts of the apps and the drawings were only seen at random.

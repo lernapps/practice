@@ -116,3 +116,8 @@ ablauf.md ist der einzige Index: Regeln, Tabelle Phase/Datei/Nutzen mit relative
 
 ## KD-12: guide.md entfällt
 llms.txt (Weg 1 und Weg 2, je zwei Sätze) + die Anweisung, jede verlinkte Anleitung wörtlich bis zum Ende zu lesen. guide.md und der String im Build sind weg; ablauf.md (guidance/agent/) enthält „nichts erfinden, nachfragen“. Runde 5 testet diese Struktur (Vorschau, ohne Kit-Upload, dann bei Bedarf mit ZIP).
+
+## Iteration 5 (llms.txt kurz, ablauf.md Index, Kit nur auf Bitte)
+- Beide: llms.txt/ablauf.md nur als Zusammenfassung, gemeldet, gezielt nachgefragt, dann Kit-Dateien ganz gelesen; beide ZIPs OK.
+- Sonnet: echte Fehlvorstellungen in den Falschantworten. Haiku: Unsinnsoptionen (Wasserstoff, Haut, Verdauen).
+- Befund: Format 2/strand-Verwirrung aus den tooling-Skills (structure.md); Kürzung ZIEL/FORMAT 1 in ablauf.md vorgeschlagen, nicht umgesetzt.
