@@ -2,7 +2,7 @@
 
 Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Dateien laden oder lesen, `validate.mjs` ausführen), sage genau was und frage den Creator; bitte ihn bei Bedarf, das Kit-ZIP hochzuladen.
 
-Die Dateien unten liegen auch im Kit-ZIP, mit demselben Pfad hinter `/agent/`; hast du das ZIP entpackt, lies sie dort.
+Die Dateien unten liegen auch im Kit-ZIP, im Ordner `agent/` mit demselben Pfad wie in der Adresse ab `/agent/`; hast du das ZIP entpackt, lies sie dort.
 
 ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 

@@ -162,3 +162,6 @@ Die Plan-Vorlage verweist auf die Skills statt deren Regeln zu wiederholen (kein
 
 ## KD-18: Archetyp-Slot und Ort für plan add (Regression von 0.8.1)
 0.8.1 löschte die Handaufgabe „Archetyp setzen“, aber die Vorlage hatte keinen Slot `<!-- archetype: … -->`: `lernapps skills` ließ `archetype: null`, `lernapps create` verweigerte. Behoben: Slot `content-method` und Ort `tasks: pages`; mit der echten CLI geprüft (archetype: explainer, plan add --at pages).
+
+## Iteration 12/13 und Kit-Ordner
+- 0.8.1 brach den npx-Weg (kein Archetyp-Slot); 0.8.2 behebt es. Kit-ZIP legt die Dateien jetzt unter agent/ (Pfad wie in der Adresse). Offen: Skill lernapps-practice-submit (Entscheidung des Maintainers).

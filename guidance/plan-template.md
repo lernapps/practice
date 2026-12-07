@@ -160,7 +160,7 @@ checks and cannot. Becomes the content guide in Code. -->
       prints 0.
 - [ ] Load skill `lernapps-explainer`. Questions with options and feedback: also skill `lernapps-content-questions`.
 - [ ] [coding-agent] Load the content guide `.agents/skills/app-content/SKILL.md`.
-- [ ] [coding-agent] Replace the example chapter "Prozent" and the example component `ProzentFeld` with the planned content.
+- [ ] [coding-agent] Replace the placeholder chapter that `create` wrote with the planned content.
 <!-- tasks: pages: one task per page or component of the plan -->
 - [ ] [coding-agent] After each page: `npm run build`.
 - [ ] The figures: as skill `lernapps-practice-photos` says, in `src/images/`, with `source` and `licence`.
