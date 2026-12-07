@@ -155,8 +155,8 @@ checks and cannot. Becomes the content guide in Code. -->
       `npx --no -- lernapps create --archetype explainer`; then `git init`, `npm install`, the
       first commit. `create` keeps this plan and the skills. Never write the app by hand.
 - [ ] [coding-agent] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method". Add under
-      "Rules learned from mistakes" the line: "Diese App wird als ZIP-Datei von `src/` übergeben: eine Änderung ist
-      ein neues ZIP; kein Push, kein Listing." `grep -c "FILL IN" .agents/skills/app-content/SKILL.md`
+      "Rules learned from mistakes" the line: "Diese App wird als App-ZIP von `src/` übergeben: eine Änderung ist
+      ein neues App-ZIP; kein Push, kein Listing." `grep -c "FILL IN" .agents/skills/app-content/SKILL.md`
       prints 0.
 - [ ] Load skill `lernapps-explainer`. Questions with options and feedback: also skill `lernapps-content-questions`.
 - [ ] [coding-agent] Load the content guide `.agents/skills/app-content/SKILL.md`.
@@ -175,7 +175,7 @@ checks and cannot. Becomes the content guide in Code. -->
 ## Commit
 
 <!--
-- Hand the app over: the creator gets the ZIP file of `src/` and opens it in the browser at
+- Hand the app over: the creator gets the app ZIP of `src/` and opens it in the browser at
   https://lernapps.net/practice/open/.
 -->
 
@@ -184,8 +184,8 @@ checks and cannot. Becomes the content guide in Code. -->
 - [ ] **Checkpoint:** pages. Show the creator every page of the built app. Highlight what you decided in Code
       ("(Vorschlag)" under "Key decisions"). Stop and wait for a yes. Changes → change, check, show the changed pages
       again.
-- [ ] Make the ZIP file of `src/` (`src/app.yaml` inside the ZIP).
-- [ ] Give the creator the ZIP file and the link https://lernapps.net/practice/open/.
+- [ ] Make the app ZIP of `src/` (`src/app.yaml` inside it).
+- [ ] Give the creator the app ZIP and the link https://lernapps.net/practice/open/.
 - [ ] Fill the retrospective.
 
 ### Completed

@@ -64,6 +64,25 @@ describe("docs/llms.txt", () => {
   });
 });
 
+describe("the names of the two ZIP files", () => {
+  it("calls the input the starter kit (Starter-Paket) and the output the app ZIP (App-ZIP), on the start pages and in the guide", () => {
+    for (const file of ["docs/index.md", "docs/agent.md"]) {
+      const text = read(file);
+      assert.match(text, /Starter-Paket/, file);
+      assert.match(text, /App-ZIP/, file);
+    }
+    for (const file of ["docs/en/index.md", "docs/en/agent.md"]) {
+      const text = read(file);
+      assert.match(text, /starter kit/, file);
+      assert.match(text, /app ZIP/, file);
+    }
+    assert.match(read("docs/llms.txt"), /Starter-Paket/);
+    assert.match(read("docs/llms.txt"), /App-ZIP/);
+    assert.match(read("guidance/agent/ablauf.md"), /Starter-Paket/);
+    assert.doesNotMatch(read("guidance/agent/ablauf.md"), /Kit-ZIP/);
+  });
+});
+
 describe("the plan template", () => {
   const front = /^---\n([\s\S]*?)\n---\n/.exec(plan)?.[1] ?? "";
   const values = Object.fromEntries(
@@ -115,11 +134,11 @@ describe("the plan template", () => {
     assert.match(phase("Explore"), /Load skill `lernapps-practice-explore`/);
     assert.match(phase("Code"), /Load skill `lernapps-cli`/);
     assert.match(phase("Code"), /app-content/);
-    assert.match(phase("Commit"), /ZIP file of `src\/`/);
+    assert.match(phase("Commit"), /app ZIP of `src\/`/);
   });
   it("creates the explainer with the tooling's create and adds the rule of a practice app to the content guide", () => {
     assert.ok(plan.includes("npx --no -- lernapps create --archetype explainer"));
-    assert.ok(plan.includes("Diese App wird als ZIP-Datei von `src/` übergeben: eine Änderung ist\n      ein neues ZIP; kein Push, kein Listing."));
+    assert.ok(plan.includes("Diese App wird als App-ZIP von `src/` übergeben: eine Änderung ist\n      ein neues App-ZIP; kein Push, kein Listing."));
     assert.ok(plan.includes("`npm run build` and `npm run check` pass"));
   });
   it("names no day and no deadline", () => {

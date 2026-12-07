@@ -1,15 +1,15 @@
 # lernapps practice – Ablauf ohne npx (Browser-Chat)
 
-Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Dateien laden oder lesen, `validate.mjs` ausführen), sage genau was und frage den Creator; bitte ihn bei Bedarf, das Kit-ZIP hochzuladen.
+Weiche nicht ab und erfinde nichts. Kannst du etwas nicht (Dateien laden oder lesen, `validate.mjs` ausführen), sage genau was und frage den Creator; bitte ihn bei Bedarf, das Starter-Paket (ZIP) hochzuladen.
 
-Die Dateien unten liegen auch im Kit-ZIP, im Ordner `agent/` mit demselben Pfad wie in der Adresse ab `/agent/`; hast du das ZIP entpackt, lies sie dort.
+Die Dateien unten liegen auch im Starter-Paket, im Ordner `agent/` mit demselben Pfad wie in der Adresse ab `/agent/`; hast du das Starter-Paket entpackt, lies sie dort.
 
-ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
+ZIEL: App-ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle Feldtypen und Regeln stehen in den verlinkten Skills; kein JSON-Schema laden.
 
 ## Das Wichtigste (Verstoß = nochmal)
 
 - LESEN: Lies jede genannte Datei ganz, nacheinander. Fehlt dir eine oder bekommst du nur eine Zusammenfassung, sage das dem Creator und frage nach.
-- ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. `node validate.mjs src/` bis `OK:`. Geht das nicht: dem Creator vor dem ersten ZIP sagen.
+- ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. `node validate.mjs src/` bis `OK:`. Geht das nicht: dem Creator vor dem ersten App-ZIP sagen.
 - JE SEITE: ≥ 4 Übungen, < 75 % Auswahlfragen. `open-task` ≤ 1–2, nie statt `matching`/`ordering`. `number` nur, wenn das Rechnen etwas erklärt.
 - AUFGABEN: Jede Seite hat ≥ 1 Aufgabe, die auf einen Fall aus dem Material anwendet oder begründet. Keine zwei Aufgaben zum selben Satz. Die Antwort steht nicht in den zwei Zeilen darüber.
 - FALSCHANTWORTEN (Auswahl, Zuordnung): Jede ist ein übliches Missverständnis des Stoffs (das Material nennt oder nahelegt es) oder eine halbwegs plausible Verwechslung, die ein Kind wirklich wählen würde. Kein offensichtlicher Unsinn. Die `info` sagt, woran man den Irrtum erkennt.
@@ -58,6 +58,6 @@ Folge [plan.md](plan.md): Aufgaben je Phase, Checkpoints und die Skills, die du 
 - `node validate.mjs src/` ([Kit](validate.mjs)) → jeden `ERROR` beheben → `HINT`s prüfen → `OK:`
 - mit dem Material abgleichen (UMFANG)
 - Sieh dir jede Abbildung an, wenn du sie rendern kannst (zum Beispiel mit einem Browser ohne Oberfläche); sonst bitte den Creator, jede auf `/open/` zu prüfen (Beschriftungen, Zahlen, Marker)
-- erst dann: den Ordner `src/` als ZIP packen (im ZIP liegt `src/app.yaml`), dem Creator ZIP + **{{OPEN_URL}}** geben
-- `/open/` meldet Fehler oder Hinweise (Kopier-Button) → `src/` korrigieren → neu prüfen → neues ZIP
+- erst dann: den Ordner `src/` als App-ZIP packen (im App-ZIP liegt `src/app.yaml`), dem Creator das App-ZIP + **{{OPEN_URL}}** geben
+- `/open/` meldet Fehler oder Hinweise (Kopier-Button) → `src/` korrigieren → neu prüfen → neues App-ZIP
 - nenne am Ende, wo du raten musstest (Lücken in Anleitung, Skills oder Antworten) und was du gewählt hast: „Where I had to guess“ im Plan

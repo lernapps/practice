@@ -7,8 +7,8 @@ Dein KI-Assistent macht aus den Arbeitsblättern eine App zum Üben – **ohne I
 Zum Beispiel: „für die Mathearbeit nächste Woche“ oder „für eine Vertretungsstunde in Englisch, Klasse 7“.
 
 <div class="hinweis">
-<p><strong>Du hast schon ein ZIP von deinem Assistenten?</strong> <a href="open/">Übungs-App direkt im Browser öffnen →</a> Alles bleibt privat auf deinem Gerät, wird lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.</p>
-<p style="margin-top:0.5rem"><strong>Dein Chat kann keine Webseiten abrufen?</strong> Lade das <a href="agent/lernapps-practice-kit.zip">Starter-Paket herunter</a> und gib es zusammen mit den Fotos in den Chat.</p>
+<p><strong>Dein Chat kann keine Webseiten abrufen oder keine Dateien laden?</strong> Lade das <a href="agent/lernapps-practice-kit.zip"><strong>Starter-Paket</strong> herunter</a> und gib es zusammen mit den Fotos in den Chat. Es enthält die Anleitung, die Regeln und die Prüfung für deinen Assistenten. <a href="agent/">Was darin ist →</a></p>
+<p style="margin-top:0.5rem"><strong>Du hast schon ein App-ZIP von deinem Assistenten?</strong> <a href="open/">Übungs-App direkt im Browser öffnen →</a> Alles bleibt privat auf deinem Gerät, wird lokal gespeichert und lässt sich als einzelne Offline-HTML-Datei herunterladen.</p>
 </div>
 
 <ol class="steps" id="steps">
@@ -18,7 +18,7 @@ Zum Beispiel: „für die Mathearbeit nächste Woche“ oder „für eine Vertre
     <p>Fotos der Arbeitsblätter, dazu Fach, Klasse und was drankommt.</p>
   </li>
   <li>
-    <h2>Dein Assistent baut das ZIP</h2>
+    <h2>Dein Assistent baut das App-ZIP</h2>
     <p>Erklärungen, Abbildungen und Übungen, genau für diesen Stoff, in wenigen Minuten.</p>
   </li>
   <li>
