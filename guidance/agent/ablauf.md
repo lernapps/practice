@@ -14,7 +14,7 @@ ZIEL: ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. Alle 
 - AUFGABEN: Jede Seite hat ≥ 1 Aufgabe, die auf einen Fall aus dem Material anwendet oder begründet. Keine zwei Aufgaben zum selben Satz. Die Antwort steht nicht in den zwei Zeilen darüber.
 - FALSCHANTWORTEN (Auswahl, Zuordnung): Jede ist ein übliches Missverständnis des Stoffs (das Material nennt oder nahelegt es) oder eine halbwegs plausible Verwechslung, die ein Kind wirklich wählen würde. Kein offensichtlicher Unsinn. Die `info` sagt, woran man den Irrtum erkennt.
 - TEXT: Eigene Worte, keine Sätze des Materials. Die Erklärung bringt ein Beispiel oder eine Ursache, die nicht schon in der Aufgabe steht.
-- ABBILDUNG: Eine Beschriftung, die die Lösung der Seite verrät, gehört nicht ins Bild (`labelled-figure` mit Markern). Kein Text über Linien. Zeichne nur, was du erklären kannst.
+- ABBILDUNG: Im Bild steht keine Beschriftung, die die Lösung der Seite verrät (`labelled-figure` mit Markern). Kein Text über Linien. Zeichne nur, was du erklären kannst.
 - JE APP: ≥ ½ der Seiten mit Abbildung, Formel, Zeitleiste oder Zitat. Anlass „Arbeit“: `selfAssessment` vorn.
 - UMFANG: Nur das Material. Jede Aussage und Aufgabe stammt daraus. Vor der Übergabe: alles Ergänzte auflisten, dann streichen oder mit `(Vorschlag)` kennzeichnen.
 - PRIVAT: Keine Namen, Schule, Klasse, Lehrkraft, Handschrift, keine Fotos in `src/`. Unter **{{OPEN_URL}}** bleibt die App auf dem Gerät des Creators.

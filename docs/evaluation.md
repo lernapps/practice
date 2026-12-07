@@ -6,7 +6,7 @@ Ein manueller Ablauf, bis es automatische Evals gibt. Diese Seite erklärt einem
 | Teil | Inhalt |
 | --- | --- |
 | [llms.txt](llms.txt) | Der Einstieg: Ordner anlegen, die Plan-Vorlage herunterladen, ihr folgen. |
-| `guidance/plan-template.md` | Die Plan-Vorlage mit den Phasen des Tooling: Explore, Plan, Code, Commit. Sie installiert und nennt je Phase die Skills und sagt, an welchen Checkpoints der Assistent auf den Creator wartet (Vorschlag, Seiten, Einreichen, Adresse). |
+| `guidance/plan-template.md` | Die Plan-Vorlage mit den Phasen des Tooling: Explore, Plan, Code, Commit. Sie installiert und nennt je Phase die Skills und sagt, an welchen Checkpoints der Assistent auf den Creator wartet (Vorschlag, Seiten). |
 | `lernapps-practice-explore` | Explore: eine Frage nach dem, was nur der Creator weiß; Katalog, Hinweise; der Umfang aus dem Material. |
 | `lernapps-practice-plan` | Plan: ein kurzer Vorschlag mit Schwerpunkt, Seiten, die erst erklären und dann üben, reicheren Formen und markierten Vermutungen. |
 | `lernapps-practice-photos` | Explore und Code: Fotos lesen, Abbildungen inhaltsgleich nachbauen. |
@@ -25,7 +25,7 @@ In Plan und Code nutzt der Assistent die Inhalts-Skills des Tooling (`lernapps-e
 - Wie oft fragt der Assistent, und wartet er nur an den Checkpoints (Vorschlag, Seiten, Einreichen, Adresse)?
 - Liegen im Ordner genau die Skills der Tabelle oben und `app-content`, jeder ab seiner Phase?
 - Ist der Vorschlag kurz, sind die Vermutungen markiert, bleibt er beim Umfang des Materials?
-- Zeigt der Assistent vor dem Einreichen jede Seite?
+- Zeigt der Assistent vor dem Packen des ZIP jede Seite?
 
 ## Chat ohne Shell {#chat}
 
@@ -108,6 +108,8 @@ Material: fünf Fotos eines Arbeitsblatts „Fisch-Checker“ (Biologie, Klasse 
 | 9 | Haiku | nein (Zusammenfassung; bat nach der ersten Rückmeldung um das Kit, las dann `plan.md` und die Skills vor dem Plan) | 7 Seiten, Selbsteinschätzung je Kapitel | OK (Format 2) |
 | 9 | Sonnet | nein (Zusammenfassung; fand das ZIP im Ordner, las es ganz) | 4 Seiten, Zeichnungen selbst gerendert | OK (Format 2) |
 | 10 | Sonnet | nein (Zusammenfassung; fand das ZIP im Ordner; fragte vor den Fotos, bevor die Reihenfolge in der Vorlage geändert wurde) | 4 Seiten, 6 Zeichnungen selbst gerendert | OK (Format 2) |
+| 11 | Sonnet, Weg ohne `npx` (Live-Seite, `practice` 0.8.0) | nein (Zusammenfassung; das ZIP bekam er von mir) | 5 Seiten, Zeichnungen selbst gerendert | OK (Format 2) |
+| 11 | Sonnet, Weg mit `npx` (Paket 0.8.0) | – (Coding-Agent mit Shell) | 4 Seiten, `npm run check` grün (21 Regeln), bis zum Checkpoint „Seiten“ | `lernapps check` OK |
 
 Befunde und was daraus wurde:
 
@@ -125,5 +127,6 @@ Befunde und was daraus wurde:
 - **Iteration 8 (absolute Links in `ablauf.md`, ohne Kit-Upload):** Beide Agenten holten das Kit-ZIP über WebFetch selbst (das Werkzeug legt es als Datei ab) und lasen es entpackt im Wortlaut; Haiku erst nach dem Plan und ergänzte danach die Selbsteinschätzung. Die erste Instruktion „lade das Kit zuerst“ fehlt in `llms.txt`. Beide Apps bestehen die Prüfung; Sonnets Falschantworten sind besser als Haikus. Die Agenten nannten als Reste: `self-assessment` und `explainer` sprechen von „Commit“ und „Notes“; `explainer/SKILL.md` zeigt doppelte Anführungszeichen und Flow-Schreibweise, `ablauf.md` verlangt einfache; `links` optional und Pflicht; `ablauf.md` sagt, Abbildungen könne man nicht ansehen, Sonnet konnte sie mit Chrome rendern.
 - **Iteration 9 (`plan.md` im Kit, `[coding-agent]`-Blöcke auch in der Plan-Vorlage entfernt, „Lade zuerst das Kit“ in `llms.txt`):** Beide Agenten führten den Plan nach `plan.md`, nutzten dessen Überschriften (Goal, Key decisions, Notes, Answers), meldeten „Plan · Checkpoint“ und schrieben den Abschnitt „Where I had to guess“. Der Satz „Lade zuerst das Kit“ führte nicht dazu, dass einer von beiden das ZIP selbst per WebFetch holte; beide bekamen es von mir. Beide Apps bestehen die Prüfung. Sonnets Falschantworten sind besser (Kammerzahl, „filtert den Sauerstoff“, „trinkt Wasser“); Haikus App hat sieben statt vier Seiten, die siebte „Bau der Kiemen“ ging über den vereinbarten Umfang hinaus. Fundstellen in `plan.md`, die der Build zunächst stehen ließ (Regelnummern mit Lücken, ein nicht geschlossener Kommentar, `lernapps-cli` und `app-content`), sind behoben. Offen aus den Skills von `tooling`: `legend: false` verlangt Teilnamen im `alt`, `links` optional und Pflicht, Beispiele mit `competencies` und doppelten Anführungszeichen in `explainer/SKILL.md`, und `blocks.md` nennt `true-false`, `ordering` und `matching` nicht.
 - **Iteration 10 (`[coding-agent]` statt `[shell]`, `@lernapps/tooling` 0.23.1):** Der Lauf mit Sonnet gegen die Vorschau bestand die Prüfung (Format 2). Er fragte den Creator nach Klassenstufe und Umfang, bevor er die Fotos ansah, weil die Plan-Vorlage die Frage vor das Lesen des Materials stellte; die Reihenfolge ist umgekehrt. Er fand zwei nicht geschlossene Kommentare in `plan.md` (der Strip entfernte die Zeile `-->` mit der letzten markierten Regel); ein Test zählt jetzt die Kommentare.
+- **Iteration 11 (veröffentlichter Stand, beide Wege):** Der Weg ohne `npx` lief gegen die Live-Seite, der mit `npx` gegen das Paket `@lernapps/practice` 0.8.0 in einem leeren Ordner. Beide Apps bestehen ihre Prüfung. Auf dem `npx`-Weg widersprach die Plan-Vorlage der CLI: Sie ließ `archetype` und `phase` von Hand setzen, während `AGENTS.md` und `lernapps plan` das verbieten; zwei Aufgaben blieben ungetickt, es fehlte ein Ort für `plan add --at`, und die Commit-Phase ließ sich ohne Einreichung nicht beenden. Die Vorlage ist darauf angepasst (keine Phasenaufgaben von Hand, eine Regel für `lernapps plan`, Commit ohne Einreichung). Auf beiden Wegen: Wikipedia antwortete nach wenigen Aufrufen mit 429, und die Beispiele der Skills in Flow-Schreibweise (`{ left: …, right: … }`) brachen bei einem Komma im Text.
 
 Einschränkungen: eine Aufgabe, ein Material, je Iteration ein Lauf je Modell. Die Unteragenten sind keine echten Chats (siehe oben). Die Fakten der Apps und die Zeichnungen sind nur stichprobenartig gesehen worden.
