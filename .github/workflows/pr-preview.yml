@@ -22,9 +22,9 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@de26b95e4dbb05fd42107673272a4b594aef258e # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@541296791b70a88eaff63ee9c783e221edf6c114 # main
     with:
-      tooling-ref: de26b95e4dbb05fd42107673272a4b594aef258e # the classifier of the same commit
+      tooling-ref: 541296791b70a88eaff63ee9c783e221edf6c114 # the classifier of the same commit
     permissions:
       contents: read
 
@@ -36,7 +36,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.action == 'closed' || needs.changes.outputs.site == 'true')
     steps:
-      - uses: lernapps/tooling/actions/site-preview@de26b95e4dbb05fd42107673272a4b594aef258e # main
+      - uses: lernapps/tooling/actions/site-preview@541296791b70a88eaff63ee9c783e221edf6c114 # main
         with:
           site: /practice/
 
