@@ -165,3 +165,6 @@ Die Plan-Vorlage verweist auf die Skills statt deren Regeln zu wiederholen (kein
 
 ## Iteration 12/13 und Kit-Ordner
 - 0.8.1 brach den npx-Weg (kein Archetyp-Slot); 0.8.2 behebt es. Kit-ZIP legt die Dateien jetzt unter agent/ (Pfad wie in der Adresse). Offen: Skill lernapps-practice-submit (Entscheidung des Maintainers).
+
+## KD-19: kein Submit-Skill in practice
+Der Skill lernapps-practice-submit entfällt (Entscheidung des Maintainers): practice legt ihn nicht mehr an. Der Dienst (Formular, Bot, docs/submit.md) bleibt.
