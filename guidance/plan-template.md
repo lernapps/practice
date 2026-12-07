@@ -125,6 +125,7 @@ open questions. Never the material itself, never a name. -->
       reason, your own choices marked "(Vorschlag)".
 - [ ] The facts to check: each with its source (skill `lernapps-content-research`), or marked for the creator.
 - [ ] Write the Code tasks under "Code": one per page or component, with its content and exercises.
+- [ ] [coding-agent] Add each of them with `npx --no -- lernapps plan add --at pages "<task>"`, one call per task.
 - [ ] **Checkpoint:** proposal, as skill `lernapps-practice-plan` says. Ask for one yes or for changes. Stop and wait.
       Changes → change, write them under "Answers", show only what changed. No code before the yes.
 
@@ -132,6 +133,7 @@ open questions. Never the material itself, never a name. -->
 
 <!-- One line each: exercise patterns and where; figures and how they are made; data files; each component, what it
 checks and cannot. Becomes the content guide in Code. -->
+<!-- archetype: content-method -->
 
 ### Completed
 
@@ -159,7 +161,7 @@ checks and cannot. Becomes the content guide in Code. -->
 - [ ] Load skill `lernapps-explainer`. Questions with options and feedback: also skill `lernapps-content-questions`.
 - [ ] [coding-agent] Load the content guide `.agents/skills/app-content/SKILL.md`.
 - [ ] [coding-agent] Replace the example chapter "Prozent" and the example component `ProzentFeld` with the planned content.
-- [ ] <the tasks written in Plan; each: write it in `src/`>
+<!-- tasks: pages: one task per page or component of the plan -->
 - [ ] [coding-agent] After each page: `npm run build`.
 - [ ] The figures: as skill `lernapps-practice-photos` says, in `src/images/`, with `source` and `licence`.
 - [ ] The scope, once the pages stand, as skill `lernapps-explainer` says (`runtime.md`).
