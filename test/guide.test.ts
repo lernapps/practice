@@ -19,7 +19,7 @@ const folders = readdirSync(join(root, "skills")).flatMap((group) =>
 );
 
 /** The skills of this package, which init syncs with those of the tooling. */
-const PRACTICE = ["lernapps-practice-explore", "lernapps-practice-plan", "lernapps-practice-photos", "lernapps-practice-submit"];
+const PRACTICE = ["lernapps-practice-explore", "lernapps-practice-plan", "lernapps-practice-photos"];
 /** The skills of the tooling the plan loads: init syncs all but the archetype's, which `lernapps skills` adds. */
 const TOOLING = ["lernapps-content-questions", "lernapps-exercise-patterns", "lernapps-content-research", "lernapps-cli"];
 const ARCHETYPE = ["lernapps-explainer", "lernapps-explainer-design"];
@@ -111,8 +111,7 @@ describe("the plan template", () => {
     const phases = plan.split(/^## /m);
     const phase = (name: string) => phases.find((p) => p.startsWith(`${name}\n`)) ?? "";
     const flat = plan.replace(/\s+/g, " ");
-    // the plan no longer hands the app over by submission: the skill lernapps-practice-submit stays unused
-    for (const skill of [...PRACTICE.filter((name) => name !== "lernapps-practice-submit"), ...TOOLING, ...ARCHETYPE]) assert.ok(flat.includes(`\`${skill}\``), skill);
+    for (const skill of [...PRACTICE, ...TOOLING, ...ARCHETYPE]) assert.ok(flat.includes(`\`${skill}\``), skill);
     assert.match(phase("Explore"), /Load skill `lernapps-practice-explore`/);
     assert.match(phase("Code"), /Load skill `lernapps-cli`/);
     assert.match(phase("Code"), /app-content/);
@@ -152,7 +151,6 @@ describe("the skills", () => {
     const explore = read("skills/process/lernapps-practice-explore/SKILL.md");
     assert.ok(!/Urheber|Nutzungsbedingungen|Anbieter dieses Assistenten/.test(explore));
     assert.ok(!/zwei Wochen|öffentlich|einreich/i.test(explore), "publishing is the business of the last skill, not of Explore");
-    assert.match(read("skills/process/lernapps-practice-submit/SKILL.md"), /zwei Wochen öffentlich/);
   });
   it("mark what applies only to a coding agent; the agent bundle leaves it out", () => {
     for (const skill of ["explore", "plan"]) {
@@ -160,6 +158,6 @@ describe("the skills", () => {
     }
   });
   it("say that the app stores nothing about the learners", () => {
-    assert.match(read("skills/process/lernapps-practice-submit/SKILL.md"), /speichert nichts über die Lernenden/);
+    assert.match(read("skills/process/lernapps-practice-plan/SKILL.md"), /speichert nichts über die Lernenden/);
   });
 });

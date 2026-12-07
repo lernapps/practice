@@ -153,6 +153,11 @@ describe("no-npx agent bundle (scripts/build-agent-bundle.mjs)", () => {
       const kitBytes = readFileSync(join(agent, "lernapps-practice-kit.zip"));
       assert.equal(kitBytes.readUInt32LE(0), 0x04034b50);
       assert.ok(kitBytes.length > 20_000);
+      // the kit holds the files at the path of their address from /agent/ on, below the folder agent/
+      const names = execFileSync("unzip", ["-Z1", join(agent, "lernapps-practice-kit.zip")], { encoding: "utf8" }).split("\n");
+      for (const rel of ["agent/ablauf.md", "agent/plan.md", "agent/validate.mjs", "agent/skills/lernapps-practice-explore/SKILL.md"]) {
+        assert.ok(names.includes(`lernapps-practice-kit/${rel}`), `kit ZIP lacks ${rel}`);
+      }
     } finally {
       rmSync(out, { recursive: true, force: true });
     }
