@@ -8,7 +8,7 @@ ZIEL: App-ZIP mit `src/` (Archetyp `explainer`) aus dem Material des Creators. A
 
 ## Das Wichtigste (Verstoß = nochmal)
 
-- LESEN: Lies jede genannte Datei ganz, nacheinander. Fehlt dir eine oder bekommst du nur eine Zusammenfassung, sage das dem Creator und frage nach.
+- LESEN: Lies jede genannte Datei ganz, nacheinander, bis zur letzten Zeile. Kürzt dein Werkzeug (Zeilenlimit, „truncated“, Auszug), lies in Abschnitten weiter, bis du das Ende gesehen hast; `head`, `grep` und Teilbereiche sind kein Ersatz. Fehlt dir eine Datei oder bekommst du nur eine Zusammenfassung, sage das dem Creator und frage nach. Nenne am Ende die Dateien, die du nicht ganz gelesen hast.
 - ABLAUF: Erst prüfen, dann packen, nie im selben Befehl. `node validate.mjs src/` bis `OK:`. Geht das nicht: dem Creator vor dem ersten App-ZIP sagen.
 - JE SEITE: ≥ 4 Übungen, < 75 % Auswahlfragen. `open-task` ≤ 1–2, nie statt `matching`/`ordering`. `number` nur, wenn das Rechnen etwas erklärt.
 - AUFGABEN: Jede Seite hat ≥ 1 Aufgabe, die auf einen Fall aus dem Material anwendet oder begründet. Keine zwei Aufgaben zum selben Satz. Die Antwort steht nicht in den zwei Zeilen darüber.
