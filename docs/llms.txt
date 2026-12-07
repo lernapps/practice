@@ -6,7 +6,7 @@ Lies jede verlinkte Anleitung wörtlich bis zum Ende, nicht als Zusammenfassung.
 
 ## Weg 1 (Standard): Browser-Chat ohne `npx` (ChatGPT, Claude.ai, Gemini)
 
-Ohne Shell mit Node 22.18+ und `npx`: Lade zuerst das Kit `https://lernapps.net/practice/agent/lernapps-practice-kit.zip` (mit `validate.mjs`), entpacke es und lies darin `ablauf.md` (auch unter `https://lernapps.net/practice/agent/ablauf.md`). Der Creator öffnet das fertige ZIP unter `https://lernapps.net/practice/open/`.
+Ohne Shell mit Node 22.18+ und `npx`: Lade zuerst das Starter-Paket `https://lernapps.net/practice/agent/lernapps-practice-kit.zip` (mit `validate.mjs`), entpacke es und lies darin `ablauf.md` (auch unter `https://lernapps.net/practice/agent/ablauf.md`). Der Creator öffnet das fertige App-ZIP unter `https://lernapps.net/practice/open/`.
 
 ## Weg 2: Coding-Agent mit Shell, Node 22.18+, git und Zugang zur npm-Registry
 

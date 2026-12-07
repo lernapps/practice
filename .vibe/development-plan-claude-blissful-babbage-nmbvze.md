@@ -168,3 +168,6 @@ Die Plan-Vorlage verweist auf die Skills statt deren Regeln zu wiederholen (kein
 
 ## KD-19: kein Submit-Skill in practice
 Der Skill lernapps-practice-submit entfällt (Entscheidung des Maintainers): practice legt ihn nicht mehr an. Der Dienst (Formular, Bot, docs/submit.md) bleibt.
+
+## KD-20: Starter-Paket (Eingabe) und App-ZIP (Ausgabe)
+Zwei ZIP-Dateien tragen verschiedene Namen: das Starter-Paket (lernapps-practice-kit.zip, Dateiname bleibt) mit Anleitung, Regeln und Prüfung; das App-ZIP mit src/ der fertigen App. Startseite: Starter-Paket als eigener sichtbarer Absatz; Übersichtsseite unter /practice/agent/ (vorher 404).

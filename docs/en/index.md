@@ -7,8 +7,8 @@ Your AI assistant turns the worksheets into an app to practise with — **with n
 For example: “for my daughter's maths test next week” or “for a cover lesson in English, year 7”.
 
 <div class="hinweis">
-<p><strong>Already have a ZIP from your assistant?</strong> <a href="open/">Open your practice app directly in the browser →</a> Everything stays private on your device, is saved locally and can be downloaded as a single offline HTML file.</p>
-<p style="margin-top:0.5rem"><strong>Your chat cannot fetch web pages?</strong> Download the <a href="../agent/lernapps-practice-kit.zip">starter kit</a> and upload it together with your photos.</p>
+<p><strong>Your chat cannot fetch web pages or load files?</strong> Download the <a href="../agent/lernapps-practice-kit.zip"><strong>starter kit</strong></a> and upload it together with your photos. It holds the procedure, the rules and the check for your assistant. <a href="agent/">What is in it →</a></p>
+<p style="margin-top:0.5rem"><strong>Already have an app ZIP from your assistant?</strong> <a href="open/">Open your practice app directly in the browser →</a> Everything stays private on your device, is saved locally and can be downloaded as a single offline HTML file.</p>
 </div>
 
 <ol class="steps" id="steps">
@@ -18,7 +18,7 @@ For example: “for my daughter's maths test next week” or “for a cover less
     <p>Photos of the worksheets, plus subject, year and what will come up.</p>
   </li>
   <li>
-    <h2>Your assistant builds the ZIP</h2>
+    <h2>Your assistant builds the app ZIP</h2>
     <p>Explanations, figures and exercises, made for exactly this material, in a few minutes.</p>
   </li>
   <li>

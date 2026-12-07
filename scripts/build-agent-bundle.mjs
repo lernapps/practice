@@ -221,7 +221,7 @@ cpSync(minimalSrc, join(agentDir, "minimal/src"), { recursive: true });
 
 // 5. Downloadable starter kit ZIP (guide + validate.mjs + all skills + minimal example)
 const kitEntries = collectFiles(agentDir)
-  .filter((f) => f.name !== "lernapps-practice-kit.zip")
+  .filter((f) => f.name !== "lernapps-practice-kit.zip" && f.name !== "index.html")
   .map((f) => ({ name: `lernapps-practice-kit/agent/${f.name}`, data: f.data }));
 const kitZip = buildZip(kitEntries);
 writeFileSync(join(agentDir, "lernapps-practice-kit.zip"), kitZip);
