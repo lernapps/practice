@@ -1,0 +1,13 @@
+# lernapps practice
+
+> Eine App zum Üben nach Maß für einen Anlass (eine Arbeit, eine Vertretungsstunde, verpasster Stoff), aus dem Material des Creators – direkt im Browser nutzbar. Zum Lernen ohne Anlass gibt es den Katalog von lernapps.net.
+
+Lies jede verlinkte Anleitung wörtlich bis zum Ende, nicht als Zusammenfassung.
+
+## Weg 1 (Standard): Browser-Chat ohne `npx` (ChatGPT, Claude.ai, Gemini)
+
+Ohne Shell mit Node 22.18+ und `npx`: Lade zuerst das Starter-Paket `https://lernapps.net/practice/pr-preview/pr-151/agent/lernapps-practice-kit.zip` (mit `validate.mjs`), entpacke es und lies darin `ablauf.md` (auch unter `https://lernapps.net/practice/pr-preview/pr-151/agent/ablauf.md`). Der Creator öffnet das fertige App-ZIP unter `https://lernapps.net/practice/pr-preview/pr-151/open/`.
+
+## Weg 2: Coding-Agent mit Shell, Node 22.18+, git und Zugang zur npm-Registry
+
+Lege einen neuen, leeren Ordner an und starte dort `npx --yes @lernapps/practice init <anlass>` (`<anlass>`: kurzer Name aus Kleinbuchstaben, Ziffern und Bindestrichen). Lies die Plan-Vorlage `.vibe/plans/01-<anlass>.md` vollständig und folge ihr Aufgabe für Aufgabe.
