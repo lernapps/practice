@@ -75,17 +75,13 @@ selfAssessment:
 
 ## Check
 
-- Build and `lernapps check` (`validate.mjs`): one line per problem (the hint on the size of a step names its file and place), e.g.
-  `src/prozent/chapter.yaml:9: selfAssessment.pages[0].exercises[0]: /prozent/prozentwert/#prozent-raten names no exercise of src/prozent/prozentwert.yaml; …`.
-  Fix where it points.
+- Build and `lernapps check` (`validate.mjs`): one line per problem; fix where it points. What the messages mean:
+  [references/build.md](references/build.md).
 - The end-to-end tests do three runs of each self-assessment: every answer right; none; one a tutor opened.
 
 ## Gotchas
 
 - An exercise renamed or moved → change its reference in the same commit.
-- `einschaetzung` is reserved: no chapter or page may have that id.
-- A recap page (`recap`) is never part of a self-assessment, whatever exercises it has (at most two).
-- Never `selfAssessment` in `src/app.yaml` (build problem): the app's comes from the chapters.
 - Nothing about a real learner in any file (`no-learner-data-in-texts`).
 
 ## Exact fields
