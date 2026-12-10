@@ -43,7 +43,7 @@ interface Strings {
 const MESSAGES: Record<"de" | "en", Strings> = {
   de: {
     dropTitle: "App-ZIP hierher ziehen oder auswählen",
-    dropHint: "Deine App wird direkt in deinem Browser geprüft und geöffnet. Nichts wird hochgeladen.",
+    dropHint: "Dein Browser prüft und öffnet deine App direkt. Nichts wird hochgeladen.",
     chooseFile: "App-ZIP auswählen",
     checking: "Prüfe Inhalt und baue App …",
     errorHeading: "Im App-ZIP stimmt noch etwas nicht",
@@ -56,7 +56,7 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     hintsBadge: (n) => (n === 1 ? "1 Hinweis" : `${n} Hinweise`),
     hintsSummary: (n) =>
       n === 1 ? "1 Didaktik-Hinweis für deinen Assistenten" : `${n} Didaktik-Hinweise für deinen Assistenten`,
-    hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
+    hintsIntro: "Die App funktioniert schon. Mit diesen Punkten kann dein Assistent sie noch abwechslungsreicher machen, damit du mehr lernst.",
     copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
     pagesCount: (n) => (n === 1 ? "1 Seite" : `${n} Seiten`),
     savedHeading: "Auf diesem Gerät gespeichert",
@@ -70,7 +70,7 @@ const MESSAGES: Record<"de" | "en", Strings> = {
     exportHtmlBtn: "Als HTML",
     deleteBtn: "Löschen",
     deletedStatus: (title) => `„${title}“ wurde von diesem Gerät gelöscht.`,
-    readError: "Die Datei konnte nicht gelesen werden. Bitte wähle eine gültige .zip-Datei.",
+    readError: "Diese Datei lässt sich nicht lesen. Wähle bitte eine gültige .zip-Datei.",
     iframeTitle: (title) => `Lern-App: ${title}`,
   },
   en: {
