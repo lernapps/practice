@@ -2,6 +2,8 @@
 
 Reply as per ISO 24495
 
+Write German texts for people as Wolf Schneider taught: short sentences, strong verbs, concrete words, no filler.
+
 In texts for people, lead with the value they get, not with the handling: say what a step gives them, then, only where needed, what they do.
 
 If a message is ambiguous, ask before calling `whats_next`. Then state assumptions and tradeoffs, and say if a simpler approach exists.
