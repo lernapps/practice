@@ -55883,7 +55883,7 @@ async function V3(e) {
 var H3 = {
 	de: {
 		dropTitle: "App-ZIP hierher ziehen oder auswählen",
-		dropHint: "Deine App wird direkt in deinem Browser geprüft und geöffnet. Nichts wird hochgeladen.",
+		dropHint: "Dein Browser prüft und öffnet deine App direkt. Nichts wird hochgeladen.",
 		chooseFile: "App-ZIP auswählen",
 		checking: "Prüfe Inhalt und baue App …",
 		errorHeading: "Im App-ZIP stimmt noch etwas nicht",
@@ -55895,7 +55895,7 @@ var H3 = {
 		copyPromptFooter: "Achte auf die Feldtypen in den Markdown-Referenzen (lernapps-explainer) und lass alle vorhandenen Inhalte vollständig erhalten.",
 		hintsBadge: (e) => e === 1 ? "1 Hinweis" : `${e} Hinweise`,
 		hintsSummary: (e) => e === 1 ? "1 Didaktik-Hinweis für deinen Assistenten" : `${e} Didaktik-Hinweise für deinen Assistenten`,
-		hintsIntro: "Die App funktioniert schon – dein Assistent kann sie mit diesen Punkten aber noch abwechslungsreicher und lernwirksamer machen.",
+		hintsIntro: "Die App funktioniert schon. Mit diesen Punkten kann dein Assistent sie noch abwechslungsreicher machen, damit du mehr lernst.",
 		copyHints: "Verbesserungs-Prompt für den Assistenten kopieren",
 		pagesCount: (e) => e === 1 ? "1 Seite" : `${e} Seiten`,
 		savedHeading: "Auf diesem Gerät gespeichert",
@@ -55909,7 +55909,7 @@ var H3 = {
 		exportHtmlBtn: "Als HTML",
 		deleteBtn: "Löschen",
 		deletedStatus: (e) => `„${e}“ wurde von diesem Gerät gelöscht.`,
-		readError: "Die Datei konnte nicht gelesen werden. Bitte wähle eine gültige .zip-Datei.",
+		readError: "Diese Datei lässt sich nicht lesen. Wähle bitte eine gültige .zip-Datei.",
 		iframeTitle: (e) => `Lern-App: ${e}`
 	},
 	en: {
