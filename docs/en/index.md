@@ -6,11 +6,6 @@ Your AI assistant turns the worksheets into an app to practise with — **with n
 
 For example: “for my daughter's maths test next week” or “for a cover lesson in English, year 7”.
 
-<div class="hinweis">
-<p><strong>Your chat cannot fetch web pages or load files?</strong> Download the <a href="../agent/lernapps-practice-kit.zip"><strong>starter kit</strong></a> and upload it together with your photos. It holds the procedure, the rules and the check for your assistant. <a href="agent/">What is in it →</a></p>
-<p style="margin-top:0.5rem"><strong>Already have an app ZIP from your assistant?</strong> <a href="open/">Open your practice app directly in the browser →</a> Everything stays private on your device, is saved locally and can be downloaded as a single offline HTML file.</p>
-</div>
-
 <ol class="steps" id="steps">
   <li>
     <h2>Set the scope</h2>
@@ -28,11 +23,36 @@ For example: “for my daughter's maths test next week” or “for a cover less
   </li>
 </ol>
 
-## What you need {#needs}
+## Does it not work as above? {#fallback}
 
-- **An AI chat,** such as ChatGPT, Claude or Gemini — in the browser or as an app.
-- **Optional (for custom interactive components or a public share link):** a coding environment (or [Codespaces](codespaces.md)) and a free GitHub account to [submit](submit.md).
+<div class="cases">
+  <div class="case">
+    <h3>Your chat cannot fetch web pages</h3>
+    <p>The starter kit holds the procedure, the rules and the check. You upload it together with your photos.</p>
+    <p><a class="btn-case" href="../agent/lernapps-practice-kit.zip">Download the starter kit</a> <a href="agent/">What is in it →</a></p>
+  </div>
+  <div class="case">
+    <h3>You already have an app ZIP</h3>
+    <p>The practice app opens in your browser. You drop the ZIP there. The browser saves the app; you can download it as a single offline HTML file.</p>
+    <p><a class="btn-case" href="open/">Open the app ZIP</a></p>
+  </div>
+  <div class="case">
+    <h3>You want to make the app public</h3>
+    <p>For that you need a coding environment (or <a href="codespaces/">Codespaces</a>) and a free GitHub account.</p>
+    <p><a href="submit/">Submitting step by step →</a></p>
+  </div>
+</div>
 
-When you open an app locally in the browser, content and app stay private on your device. Content becomes public only if you choose to submit it. [See a real conversation](https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY) · [Submitting step by step](submit.md) · [Privacy](privacy.md)
+<div class="hinweis">
+<p><strong>Private for as long as you like.</strong> When you open an app locally in the browser, content and app stay on your device. Only what you choose to submit becomes public. <a href="https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY">See a real conversation</a> · <a href="privacy/">Privacy</a></p>
+</div>
 
-For maintainers: [Operations](operations.md) · [Checks](checks.md) · [Evaluating the guide](evaluation.md) · [Architecture](architecture/)
+<details class="more" id="needs">
+<summary>What do I need?</summary>
+<p>An AI chat, such as ChatGPT, Claude or Gemini, in the browser or as an app. Nothing else.</p>
+</details>
+
+<details class="more">
+<summary>For maintainers</summary>
+<p><a href="operations/">Operations</a> · <a href="checks/">Checks</a> · <a href="evaluation/">Evaluating the guide</a> · <a href="architecture/">Architecture</a></p>
+</details>
