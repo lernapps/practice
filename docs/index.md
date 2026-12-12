@@ -6,11 +6,6 @@ Dein KI-Assistent macht aus den Arbeitsblättern eine App zum Üben – **ohne I
 
 Zum Beispiel: „für die Mathearbeit nächste Woche“ oder „für eine Vertretungsstunde in Englisch, Klasse 7“.
 
-<div class="hinweis">
-<p><strong>Dein Chat ruft keine Webseiten ab oder lädt keine Dateien?</strong> Lade das <a href="agent/lernapps-practice-kit.zip"><strong>Starter-Paket</strong> herunter</a> und gib es mit den Fotos in den Chat. Es enthält die Anleitung, die Regeln und die Prüfung für deinen Assistenten. <a href="agent/">Was darin ist →</a></p>
-<p style="margin-top:0.5rem"><strong>Du hast schon ein App-ZIP von deinem Assistenten?</strong> <a href="open/">Übungs-App direkt im Browser öffnen →</a> Alles bleibt privat auf deinem Gerät. Der Browser speichert sie; du lädst sie als einzelne Offline-HTML-Datei herunter.</p>
-</div>
-
 <ol class="steps" id="steps">
   <li>
     <h2>Nenn den Stoff</h2>
@@ -28,11 +23,36 @@ Zum Beispiel: „für die Mathearbeit nächste Woche“ oder „für eine Vertre
   </li>
 </ol>
 
-## Das brauchst du {#needs}
+## Es klappt nicht wie oben? {#fallback}
 
-- **Einen KI-Chat,** etwa ChatGPT, Claude oder Gemini – im Browser oder als App.
-- **Nur für eigene interaktive Komponenten oder einen öffentlichen Link:** eine Entwicklungsumgebung (oder [Codespaces](codespaces.md)) und ein kostenloses GitHub-Konto zum [Einreichen](submit.md).
+<div class="cases">
+  <div class="case">
+    <h3>Dein Chat ruft keine Webseiten ab</h3>
+    <p>Das Starter-Paket bringt Anleitung, Regeln und Prüfung mit. Du gibst es mit den Fotos in den Chat.</p>
+    <p><a class="btn-case" href="agent/lernapps-practice-kit.zip">Starter-Paket laden</a> <a href="agent/">Was darin ist →</a></p>
+  </div>
+  <div class="case">
+    <h3>Du hast schon ein App-ZIP</h3>
+    <p>Die Übungs-App öffnet sich im Browser. Dort legst du das ZIP ab. Der Browser speichert die App; du lädst sie als einzelne Offline-HTML-Datei herunter.</p>
+    <p><a class="btn-case" href="open/">App-ZIP öffnen</a></p>
+  </div>
+  <div class="case">
+    <h3>Du willst die App öffentlich machen</h3>
+    <p>Dafür brauchst du eine Entwicklungsumgebung (oder <a href="codespaces/">Codespaces</a>) und ein kostenloses GitHub-Konto.</p>
+    <p><a href="submit/">Einreichen Schritt für Schritt →</a></p>
+  </div>
+</div>
 
-Beim direkten Öffnen im Browser bleiben Inhalt und App privat auf deinem Gerät. Nur wenn du eine App freiwillig einreichst, ist sie öffentlich. [Ein echtes Gespräch ansehen](https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY) · [Einreichen Schritt für Schritt](submit.md) · [Datenschutz](privacy.md)
+<div class="hinweis">
+<p><strong>Privat, solange du willst.</strong> Beim direkten Öffnen im Browser bleiben Inhalt und App auf deinem Gerät. Öffentlich wird nur, was du freiwillig einreichst. <a href="https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY">Ein echtes Gespräch ansehen</a> · <a href="privacy/">Datenschutz</a></p>
+</div>
 
-Für Maintainer: [Betrieb](operations.md) · [Prüfungen](checks.md) · [Evaluation der Anleitung](evaluation.md) · [Architektur](architecture/) (Englisch)
+<details class="more" id="needs">
+<summary>Was brauche ich dafür?</summary>
+<p>Einen KI-Chat, etwa ChatGPT, Claude oder Gemini, im Browser oder als App. Mehr nicht.</p>
+</details>
+
+<details class="more">
+<summary>Für Maintainer</summary>
+<p><a href="operations/">Betrieb</a> · <a href="checks/">Prüfungen</a> · <a href="evaluation/">Evaluation der Anleitung</a> · <a href="architecture/">Architektur</a> (Englisch)</p>
+</details>
