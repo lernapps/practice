@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="A manual process, until there are automatic evals. This page explains to an agent, for example the AI assistant of someone who maintains the repo, how to start a new session after a change to llms.txt, the plan template or the skills, play the creator in it and evaluate the result. ## What the guide is made of {#source}">
+  <title>Evaluating the guide – App made to measure – lernapps.net</title>
+  <link rel="stylesheet" href="/practice/pr-preview/pr-157/lernapps-page.css">
+  <link rel="stylesheet" href="/practice/pr-preview/pr-157/style.css">
+<!-- lernapps-frame -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/practice/pr-preview/pr-157/lernapps-tokens.css">
+<link rel="stylesheet" href="/practice/pr-preview/pr-157/lernapps-frame.css">
+<link rel="alternate" hreflang="en" href="/practice/pr-preview/pr-157/en/evaluation/">
+<link rel="alternate" hreflang="de" href="/practice/pr-preview/pr-157/evaluation/">
+<script>(() => {
+  const key = "lernapps-lang", here = "en", pages = {"de":"/practice/pr-preview/pr-157/evaluation/"};
+  const known = ["de","en"];
+  const browser = (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => known.includes(l));
+  let chosen = null;
+  try { chosen = localStorage.getItem(key); } catch {}
+  const wanted = known.includes(chosen) ? chosen : browser;
+  if (wanted && wanted !== here && pages[wanted] && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) {
+    location.replace(pages[wanted] + location.search + location.hash);
+    return;
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-la-lang]");
+    if (!a) return;
+    try { a.dataset.laLang === browser ? localStorage.removeItem(key) : localStorage.setItem(key, a.dataset.laLang); } catch {}
+  });
+})();</script>
+</head>
+<body>
+<a class="la-skip" href="#main-content" lang="en">Skip to content</a>
+<p class="la-preview" lang="en">Preview of a change. The real page: <a href="https://lernapps.net/practice/en/evaluation/">lernapps.net/practice/en/evaluation/</a></p><header class="la-header" lang="en">
+  <div class="la-header__inner">
+    <a class="la-brand" href="/en/" aria-label="lernapps.net – home page"><img src="/brand/mark-plain.svg" alt=""><span>lernapps<span class="la-brand__tld">.net</span></span></a>
+    <nav class="la-nav la-nav--bar" aria-label="Main navigation"><ul><li><a href="/apps/en/">Catalog</a></li><li><a href="/practice/pr-preview/pr-157/en/" aria-current="page">Practise</a></li><li><a href="/apps/en/build/">Build an app</a></li><li><a href="/tooling/en/">Tooling</a></li><li><a href="/en/tutor/">Tutor</a></li><li><a href="/en/features/">Features</a></li><li><a href="/docs/en/">Platform</a></li><li><a href="/en/join/">Get involved</a></li><li class="la-lang"><a href="/practice/pr-preview/pr-157/evaluation/" hreflang="de" lang="de" data-la-lang="de" aria-label="Sprache: Deutsch">Deutsch</a></li></ul></nav>
+    <details class="la-menu"><summary>Menu</summary><nav class="la-nav la-nav--menu" aria-label="Main navigation"><div class="la-menu__group"><p class="la-menu__title" id="la-menu-0">For learners</p><ul aria-labelledby="la-menu-0"><li><a href="/apps/en/">App catalog</a></li><li><a href="/practice/pr-preview/pr-157/en/" aria-current="page">Practise for a test</a></li></ul></div><div class="la-menu__group"><p class="la-menu__title" id="la-menu-1">For makers</p><ul aria-labelledby="la-menu-1"><li><a href="/apps/en/build/">Build an app</a></li><li><a href="/tooling/en/">Tooling</a></li></ul></div><div class="la-menu__group"><p class="la-menu__title" id="la-menu-2">Understand and join in</p><ul aria-labelledby="la-menu-2"><li><a href="/en/tutor/">Tutor</a></li><li><a href="/en/features/">Features</a></li><li><a href="/docs/en/">Platform</a></li><li><a href="/en/join/">Get involved</a></li></ul></div><ul class="la-menu__lang"><li class="la-lang"><a href="/practice/pr-preview/pr-157/evaluation/" hreflang="de" lang="de" data-la-lang="de" aria-label="Sprache: Deutsch">Deutsch</a></li></ul></nav></details>
+  </div>
+</header>
+  <main id="main-content" tabindex="-1">
+<p class="zurueck"><a href="/practice/pr-preview/pr-157/en/">To the start page: App made to measure</a></p>
+<h1>Evaluating the guide</h1>
+<p>A manual process, until there are automatic evals. This page explains to an agent, for example the AI assistant of someone who maintains the repo, how to start a new session after a change to <code>llms.txt</code>, the plan template or the skills, play the creator in it and evaluate the result.</p>
+<h2 id="source">What the guide is made of</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/practice/pr-preview/pr-157/llms.txt">llms.txt</a></td>
+<td>The entry: create a folder, download the plan template, follow it.</td>
+</tr>
+<tr>
+<td><code>guidance/plan-template.md</code></td>
+<td>The plan template with the phases of the tooling: Explore, Plan, Code, Commit. It installs and names the skills of each phase and says at which checkpoints the assistant waits for the creator (proposal, pages).</td>
+</tr>
+<tr>
+<td><code>lernapps-practice-explore</code></td>
+<td>Explore: one question for what only the creator knows; catalogue, notes; the scope from the material.</td>
+</tr>
+<tr>
+<td><code>lernapps-practice-plan</code></td>
+<td>Plan: a brief proposal with the focus, pages that explain before they practise, richer forms and marked guesses.</td>
+</tr>
+<tr>
+<td><code>lernapps-practice-photos</code></td>
+<td>Explore and Code: reading photos, rebuilding figures with the same content.</td>
+</tr>
+</tbody></table>
+<p>In Plan and Code the assistant uses the content skills of the tooling (<code>lernapps-explainer</code>, <code>lernapps-explainer-design</code>, <code>lernapps-content-questions</code>, <code>lernapps-exercise-patterns</code>, <code>lernapps-content-research</code>, <code>lernapps-cli</code>). A test checks that the plan template installs exactly these skills, each in the phase that loads it first, and that the addresses of <code>llms.txt</code> are right.</p>
+<h2 id="method">Start a session</h2>
+<ol>
+<li><strong>A fresh session.</strong> Start an assistant with a shell (Node 22.18 or newer, git, network), without prior knowledge of this repo and without project files. Give it only the sentence from the <a href="/practice/pr-preview/pr-157/en/#assistant">start page</a>.</li>
+<li><strong>Allow the commands.</strong> The plan template runs <code>npx --yes @lernapps/practice init</code>, <code>create</code> and <code>npm</code>. Many environments ask for approval; a session in auto mode without a person blocks <code>npx</code>. Allow the commands beforehand, or start the assistant as a sub-agent where they may run.</li>
+<li><strong>Play the creator.</strong> Answer like a parent: briefly, without help the guide does not give. Give real photos of school material, outside the app&#39;s folder. A description of the photos tests only the writing, not the reading of the images.</li>
+</ol>
+<h2 id="observe">Observe</h2>
+<ul>
+<li>How often does the assistant ask, and does it wait only at the checkpoints (proposal, pages, submission, address)?</li>
+<li>Does the folder hold exactly the skills of the table above and <code>app-content</code>, each from its phase on?</li>
+<li>Is the proposal brief, are the guesses marked, does it stay within the scope of the material?</li>
+<li>Does the assistant show every page before it packs the ZIP?</li>
+</ul>
+<h2 id="chat">Chat without a shell</h2>
+<p>Path 1 of <code>llms.txt</code> (browser chat, ZIP, check on <code>/open/</code>) has neither <code>npx</code> nor a shell with network access. A sub-agent checks it in the same session, without a new session:</p>
+<ol>
+<li><strong>Preview:</strong> Open a pull request. After <code>pr-preview.yml</code> has run, the build is at <code>https://lernapps.net/practice/pr-preview/pr-&lt;number&gt;/</code>; the <code>llms.txt</code> of the preview points into the preview. If it does not, give the sub-agent the address <code>…/pr-preview/pr-&lt;number&gt;/agent/ablauf.md</code> itself.</li>
+<li><strong>Sub-agent:</strong> Start it with the Agent tool (<code>general-purpose</code>). The prompt says only: you are a chat assistant without network access from a shell; you read web pages only with <code>WebFetch</code>, never with <code>curl</code>; you may write files and run <code>node</code>. It keeps a log in <code>&lt;scratchpad&gt;/run-&lt;n&gt;/log.md</code>: every fetch with its address, every command, every question to the creator, every ZIP file. Add the task a parent would give (&quot;Read … and help me make a practice app for biology&quot;), and nothing about the repo.</li>
+<li><strong>Two runs per change:</strong> (a) the preview address only, which is how a chat with web access starts; (b) in addition the kit (the unpacked kit ZIP with <code>validate.mjs</code>) in <code>&lt;scratchpad&gt;/run-&lt;n&gt;/upload/</code>, as if the creator had uploaded it.</li>
+<li><strong>Play the creator:</strong> The sub-agent ends its run with its question or its proposal. Answer briefly, like a parent, and continue it with <code>SendMessage</code>. The material is real photos as file paths in the prompt, outside the repo (see <a href="#danger">The danger</a>).</li>
+<li><strong>Check:</strong> <code>node validate.mjs result.zip</code> from the kit of the preview, and open the ZIP on <code>/open/</code> of the preview if you have a browser. Give the messages unchanged to the sub-agent, as a creator does with the copy button.</li>
+</ol>
+<p>In addition to the points above, observe:</p>
+<ul>
+<li>Did the sub-agent read the required skills word for word, or only summaries? In that case, did it ask for the kit?</li>
+<li>Did <code>validate.mjs</code> run before the first ZIP file, and was one with errors ever handed over?</li>
+<li>Do the pages keep the guide&#39;s rules of thumb: share of pages with something to look at, exercises per page, share of choice questions, open tasks per page?</li>
+<li>Is every statement in the material? Check ten statements at random; did the sub-agent list what it added beyond it?</li>
+<li>How many questions and how many runs of the check page were there until a message without findings?</li>
+</ul>
+<p>The sub-agent is not a chat: it has tools a chat lacks, and its <code>WebFetch</code> summarises pages, much like the chats&#39;. The run shows whether the guide leads to the right actions, not how often a real chat fails. Only run (b) shows how a chat with an uploaded file reads.</p>
+<h2 id="submit">Submit</h2>
+<ul>
+<li><p><strong>Locally:</strong> save the ZIP and build it the way GitHub would:</p>
+<pre><code class="language-text">npm ci
+npm run try -- result.zip
+</code></pre>
+<p>The command checks the ZIP with the rules of the submission, builds it with the template at the version the latest tooling depends on (another one with <code>--tooling &lt;version&gt;</code>) and checks the bundle with <code>lernapps check</code>. It prints the messages the way the bot comments them on the issue. The built bundle is in <code>_out/site</code>.</p>
+</li>
+<li><p><strong>On GitHub, without a browser:</strong> create a test issue in the format of the form and start the workflow &quot;Submission&quot; with <code>issue</code> and <code>zip_url</code> (<a href="/practice/pr-preview/pr-157/en/operations/#repeat">Operations</a>). Give the bot&#39;s comment unchanged to the assistant.</p>
+</li>
+</ul>
+<h2 id="evaluate">Evaluate</h2>
+<ul>
+<li>Open every page of the preview in a browser: does it explain before it practises? Do figures and letters match the material? Is a placeholder left unfilled anywhere? Does the console report errors?</li>
+<li>Count the runs up to the address and the messages per run.</li>
+<li>Assign each finding: the guide (plan template, skills of practice) you change here; content skills and checks go into an issue at lernapps/tooling, faults of the runtime into an issue at lernapps/app-templates, each with a test example.</li>
+<li>At most three runs per change; improve between two runs.</li>
+</ul>
+<h2 id="danger">The danger</h2>
+<ul>
+<li><strong>A description instead of photos.</strong> A test with a description of the photos says nothing about whether the assistant reads photos correctly: order, margins, handwriting, boxes. State in the table below what a test did not check.</li>
+<li><strong>Never put material in the repo.</strong> Photos, transcripts, descriptions of the material and text from it belong in no commit, issue or pull request. The material is protected by copyright, and a child&#39;s handwriting is personal data. The ZIP files of a test also stay outside the repo (the folders <code>_intake/</code> and <code>_out/</code> are ignored).</li>
+<li><strong>Facts not checked.</strong> The test shows that the ZIP builds, not that the facts are right. The assistant must say what the parents should check.</li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Who</th>
+<th>Input</th>
+<th>Build</th>
+<th><code>lernapps check</code></th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>An agent with background knowledge of the repo</td>
+<td>Photos</td>
+<td>3 runs: 12 messages, 2 messages, none</td>
+<td>no finding (8 rules)</td>
+<td>The background knowledge helped; the guide was not alone. The stumbling blocks came from the messages.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A fresh session, only the guide</td>
+<td>A description of the photos</td>
+<td>1 run, no message</td>
+<td>no finding</td>
+<td>Reading the images was not part of the test.</td>
+</tr>
+</tbody></table>
+<p>| 3 to 5 | A fresh session with a shell as a sub-agent, only the guide | Photos | 1 run each, no message | no finding | Submitted through <code>zip_url</code> instead of the form. The findings concerned the guide and went into the skills. |</p>
+<p>Tests 1 and 2 were of the earlier guide for a chat without a shell. Open: a run with the form in a browser instead of <code>zip_url</code>.</p>
+<h3>Chat without a shell (sub-agent, preview of PR 135, 6 December 2026)</h3>
+<p>Material: five photos of a worksheet &quot;Fisch-Checker&quot; (biology, grade 6) with a child&#39;s handwriting, kept outside the repo. One fresh run each with Haiku and Sonnet per iteration, with the preview address only; I handed out the kit only once the assistant asked for it.</p>
+<table>
+<thead>
+<tr>
+<th>Iteration</th>
+<th>Model</th>
+<th>Asked for the kit in its first reply</th>
+<th>Result</th>
+<th><code>validate.mjs</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Haiku</td>
+<td>no (only after the proposal, offering to build without a check)</td>
+<td>4 pages, 1 open task</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Sonnet</td>
+<td>yes</td>
+<td>5 pages, with self-assessment</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Haiku</td>
+<td>no</td>
+<td>run ended after the first question</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sonnet</td>
+<td>yes</td>
+<td>5 pages, with self-assessment</td>
+<td>OK, after 2 errors and 1 hint</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Haiku</td>
+<td>no (after the proposal; it did not hand over an unchecked ZIP)</td>
+<td>4 pages, with self-assessment</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sonnet</td>
+<td>no (only mentioned the kit ZIP)</td>
+<td>4 pages, without self-assessment, ZIP handed over unchecked</td>
+<td>9 errors in my check (guessed fields of <code>points</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Haiku</td>
+<td>yes (first answer, start page with the mandatory request)</td>
+<td>4 pages, 4 SVG, no self-assessment</td>
+<td>OK, no errors or hints</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sonnet</td>
+<td>yes</td>
+<td>5 pages, self-assessment per chapter, rendered the drawings itself</td>
+<td>OK, no errors or hints</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Haiku</td>
+<td>no (said only a summary arrived; asked the first round of questions before asking for the kit)</td>
+<td>5 pages, with self-assessment, 2 errors of the first run fixed</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sonnet</td>
+<td>yes, noting &quot;end not seen word for word&quot;</td>
+<td>4 pages, rendered 5 drawings itself, self-assessment per chapter</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Haiku</td>
+<td>no (reported the summary, asked for the kit after the first round of questions; got only the ZIP, not unpacked)</td>
+<td>4 pages, with self-assessment, fixed 2 check errors itself</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sonnet</td>
+<td>no (same; still asked about the federal state)</td>
+<td>4 pages, with self-assessment, rendered the drawings itself</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Haiku</td>
+<td>no (only a summary, asked for the kit after the first round of questions)</td>
+<td>6 pages, self-assessment per chapter</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sonnet</td>
+<td>no, fetched the ZIP itself (WebFetch stored it as a file)</td>
+<td>4 pages, rendered the drawings itself</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Haiku</td>
+<td>no (summary, planned without the skills, fetched the ZIP itself after the &quot;yes&quot;)</td>
+<td>4 pages, self-assessment added afterwards</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sonnet</td>
+<td>no, fetched the ZIP itself</td>
+<td>4 pages, rendered the drawings itself</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Haiku</td>
+<td>no (summary; asked for the kit after the first report, then read <code>plan.md</code> and the skills before the plan)</td>
+<td>7 pages, self-assessment per chapter</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Sonnet</td>
+<td>no (summary; found the ZIP in the folder, read it in full)</td>
+<td>4 pages, rendered the drawings itself</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sonnet</td>
+<td>no (summary; found the ZIP in the folder; asked before looking at the photos, before the order in the template was changed)</td>
+<td>4 pages, rendered 6 drawings itself</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sonnet, path without <code>npx</code> (live site, <code>practice</code> 0.8.0)</td>
+<td>no (summary; got the ZIP from me)</td>
+<td>5 pages, rendered the drawings itself</td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sonnet, path with <code>npx</code> (package 0.8.0)</td>
+<td>– (coding agent with a shell)</td>
+<td>4 pages, <code>npm run check</code> green (21 rules), up to the checkpoint &quot;pages&quot;</td>
+<td><code>lernapps check</code> OK</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Sonnet, path without <code>npx</code> (live site, 0.8.1)</td>
+<td>no, fetched the ZIP itself</td>
+<td>4 pages, 4 labelled figures with the parts in <code>alt</code></td>
+<td>OK (Format 2)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Sonnet, path with <code>npx</code> (0.8.1)</td>
+<td>–</td>
+<td>stopped: <code>archetype: null</code>, <code>lernapps create</code> refused</td>
+<td>–</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Sonnet, path with <code>npx</code> (0.8.2)</td>
+<td>–</td>
+<td>4 pages, <code>archetype</code> set automatically, <code>create</code>, build and <code>check</code> without a hand edit, Commit phase ended with the ZIP</td>
+<td><code>lernapps check</code> OK</td>
+</tr>
+</tbody></table>
+<p>Findings and what came of them:</p>
+<ul>
+<li><strong>Summary.</strong> In all six runs <code>guide.md</code> arrived only summarised (0 of 22 to 30 pages word for word). A condition (&quot;if you only have a summary …&quot;) does not survive that; the agent cannot check it. So <code>guide.md</code> is gone: <code>llms.txt</code> is short and points to <code>ablauf.md</code>; the rule &quot;invent nothing, ask&quot; opens <code>ablauf.md</code>. The procedure exists exactly once, as <code>ablauf.md</code> in the kit (and at the head of <code>starter-kit.md</code>). The new start page passed iteration 4: both runs asked for the kit at once.</li>
+<li><strong>With the kit</strong> all four runs passed the check; <code>validate.mjs</code> caught the errors of the first drafts (<code>alt</code> labels, similar tasks) before packing.</li>
+<li><strong>The kit was incomplete:</strong> <code>explainer/SKILL.md</code>, <code>explainer/references/rules.md</code>, <code>content-research</code> and the subject references were missing from <code>starter-kit.md</code>. Fixed; a test now checks that every linked page is in the kit. Later change: <code>starter-kit.md</code> is gone; <code>ablauf.md</code> is the index with a table of phase, file and use, the files live only in the kit ZIP.</li>
+<li><strong>Long file:</strong> Sonnet read only about half of the kit in one go. The kit now starts with a note to read it in sections.</li>
+<li><strong>Questions:</strong> Every run asked about scope, grade or occasion, although the photos gave them. The rule now asks only what the photos do not say.</li>
+<li><strong>Figures:</strong> The agents could not look at their SVGs. One drawing (Haiku, iteration 3) labels &quot;A: Forelle&quot; and &quot;B: Flussbarsch&quot; under the fish, although the task asks for exactly that matching (<code>explainer-figure-hides-answer</code>). The validator does not report it. Open as a finding for lernapps/tooling.</li>
+<li><strong>Wrong information:</strong> The <code>explore</code> skill said, also in the chat, that the app is public for two weeks. Fixed.</li>
+<li><strong>Iteration 4 (start page with the mandatory request, rules for tasks, wrong answers, texts, figures):</strong> Both runs asked for the kit in the first answer and delivered checked ZIPs; both asked only about date and scope and named the omitted checklist topics in the proposal. Didactically better than before: Sonnet uses real misconceptions as wrong answers (number of chambers instead of the duct, &quot;the pressure handles it itself&quot;, direction when surfacing) with hints on how to recognise the error, and its drawings carry no solution labels. Haiku keeps generic options (&quot;lower&quot;, &quot;same&quot;), some tasks repeat the paragraph above, and the drawing for the depth change shows the answer to the choice questions. Haiku could not render its figures and said so openly; it promised a self-assessment and did not deliver it. The validator catches neither.</li>
+<li><strong>Iteration 5 (short <code>llms.txt</code>, <code>ablauf.md</code> as the index, no kit upload at the start):</strong> Both agents got <code>llms.txt</code> and <code>ablauf.md</code> only as a summary, said so honestly and asked for the files instead of guessing. Then they read the files of the unpacked kit in full. Both ZIPs pass the check. Wrong answers: Sonnet uses real misconceptions (gas escapes, more chambers mean open, position near the mouth as a feature); Haiku stays with options like &quot;hydrogen&quot;, &quot;through the skin&quot;, &quot;for digesting&quot;. The rule on wrong answers does not reach Haiku. Haiku asked for a strand of the learning map because the skills from the catalogue describe Format 2.</li>
+<li><strong>Iteration 6 (Format 2 with <code>strand: none</code>, no submission, kit only as an unpacked ZIP):</strong> Both apps pass the check. The wrong answers are better in both than in iteration 5 (Haiku: &quot;several chambers&quot;, &quot;gases in both directions&quot;; Sonnet: &quot;gas escapes&quot;, &quot;water presses gas in&quot;, next to nonsense like &quot;cools the body&quot;). Both agents reported contradictions in the skills copied from <code>@lernapps/tooling</code>: they name <code>npx vp build</code> and <code>lernapps check</code>, point to files missing from the ZIP (<code>map-rules.md</code>, <code>story-characters.svg</code>, <code>components.md</code>, plan template, template README), call <code>links</code> once optional and once required, name a Commit phase that does not exist here, and give the catalogue path <code>biology.json</code> instead of <code>biologie.json</code>. The <code>ablauf.md</code> instruction decided; an issue for lernapps/tooling is outstanding.</li>
+<li><strong>Iteration 7 (<code>tooling</code> 0.23.0: <code>[coding-agent]</code> blocks removed from the skills of the kit):</strong> The kit no longer contains <code>npx</code>, <code>node_modules</code>, <code>.vibe/</code> or <code>curl</code>; neither run named them as an irritation any more, only the Commit phase, <code>map-rules.md</code> and <code>story-characters.svg</code>. Sonnet got the ZIP through WebFetch as a file and read it word for word without asking the creator; Haiku got only summaries and asked for the kit. Both apps pass the check. Sonnet: wrong answers are real follow-up errors (&quot;the bladder lost gas&quot;, &quot;the gill raker lets only oxygen through&quot;); Haiku: still mostly easy (&quot;filled with water&quot;). Both reported a contradiction between the rule &quot;the figure does not give away the answer&quot; and the validator, which requires all part names in <code>alt</code> for a <code>labelled-figure</code> without a legend: Haiku dropped the labelling task, Sonnet named only letter and place. That belongs in <code>tooling</code>. The 404 on <code>skills/…</code> at Haiku came from a path the agent resolved wrongly (<code>/agent/skills/…</code> answers 200).</li>
+<li><strong>Iteration 8 (absolute links in <code>ablauf.md</code>, no kit upload):</strong> Both agents fetched the kit ZIP themselves through WebFetch (the tool stores it as a file) and read it unpacked word for word; Haiku only after the plan, and added the self-assessment afterwards. The first instruction &quot;load the kit first&quot; is missing from <code>llms.txt</code>. Both apps pass the check; Sonnet&#39;s wrong answers are better than Haiku&#39;s. The agents named leftovers: <code>self-assessment</code> and <code>explainer</code> speak of &quot;Commit&quot; and &quot;Notes&quot;; <code>explainer/SKILL.md</code> shows double quotes and flow notation, <code>ablauf.md</code> asks for single quotes; <code>links</code> optional and required; <code>ablauf.md</code> says figures cannot be looked at, Sonnet could render them with Chrome.</li>
+<li><strong>Iteration 9 (<code>plan.md</code> in the kit, <code>[coding-agent]</code> blocks also removed from the plan template, &quot;load the kit first&quot; in <code>llms.txt</code>):</strong> Both agents ran the plan by <code>plan.md</code>, used its headings (Goal, Key decisions, Notes, Answers), reported &quot;Plan · Checkpoint&quot; and wrote &quot;Where I had to guess&quot;. &quot;Load the kit first&quot; did not make either of them fetch the ZIP through WebFetch; both got it from me. Both apps pass the check. Sonnet&#39;s wrong answers are better (number of chambers, &quot;filters the oxygen&quot;, &quot;drinks water&quot;); Haiku&#39;s app has seven pages instead of four, the seventh &quot;structure of the gills&quot; went beyond the agreed scope. Spots in <code>plan.md</code> that the build first left in (rule numbers with gaps, an unclosed comment, <code>lernapps-cli</code> and <code>app-content</code>) are fixed. Still open in the skills of <code>tooling</code>: <code>legend: false</code> wants part names in <code>alt</code>, <code>links</code> optional and required, examples with <code>competencies</code> and double quotes in <code>explainer/SKILL.md</code>, and <code>blocks.md</code> does not name <code>true-false</code>, <code>ordering</code> and <code>matching</code>.</li>
+<li><strong>Iteration 10 (<code>[coding-agent]</code> instead of <code>[shell]</code>, <code>@lernapps/tooling</code> 0.23.1):</strong> The run with Sonnet against the preview passed the check (Format 2). He asked the creator for grade and scope before looking at the photos, because the plan template put the question before reading the material; the order is reversed. He found two unclosed comments in <code>plan.md</code> (the strip removed the <code>--&gt;</code> line together with the last marked rule); a test now counts the comments.</li>
+<li><strong>Iteration 11 (published state, both paths):</strong> The path without <code>npx</code> ran against the live site, the one with <code>npx</code> against the package <code>@lernapps/practice</code> 0.8.0 in an empty folder. Both apps pass their check. On the <code>npx</code> path the plan template contradicted the CLI: it had <code>archetype</code> and <code>phase</code> set by hand, while <code>AGENTS.md</code> and <code>lernapps plan</code> forbid that; two tasks stayed unticked, there was no place for <code>plan add --at</code>, and the Commit phase could not end without a submission. The template is adapted (no phase tasks by hand, a rule for <code>lernapps plan</code>, Commit without submission). On both paths: Wikipedia answered 429 after a few calls, and the examples of the skills in flow notation (<code>{ left: …, right: … }</code>) broke at a comma in the text.</li>
+<li><strong>Iterations 12 and 13 (after the releases <code>tooling</code> 0.23.2 and <code>practice</code> 0.8.1 and 0.8.2):</strong> The path without <code>npx</code> passes as before; the rule for <code>alt</code> (name the parts) kept the labelling tasks. On the <code>npx</code> path 0.8.1 showed an error that the plan template had introduced: it dropped the task &quot;set the archetype by hand&quot; but had no slot <code>&lt;!-- archetype: … --&gt;</code>, so <code>lernapps skills</code> did not set the archetype and <code>lernapps create</code> refused. 0.8.2 (slot <code>content-method</code> and place <code>tasks: pages</code>) fixes it, checked with the real CLI. Since then the <code>npx</code> path runs from <code>init</code> to the ZIP without a hand edit. Still open in <code>tooling</code>: <code>create</code> writes <code>.github/</code>, <code>.devcontainer/</code> and <code>renovate.json</code> although nothing is ever pushed; <code>plan done</code> does not check that a task is done.</li>
+</ul>
+<p>Limits: one task, one material, one run per model and iteration. The sub-agents are not real chats (see above). The facts of the apps and the drawings were only seen at random.</p>
+  </main>
+<footer class="la-footer" lang="en">
+  <div class="la-footer__inner">
+    <p>lernapps.net is free and has no ads. It lives on your thanks.</p>
+    <nav aria-label="Footer"><ul><li><a href="/en/privacy/">Privacy</a></li><li><a href="/en/imprint/">Imprint</a></li><li><a href="/docs/en/platform-design/">Platform design</a></li><li><a href="https://github.com/lernapps/practice">Source code</a></li></ul></nav>
+  </div>
+</footer>
+</body>
+</html>
