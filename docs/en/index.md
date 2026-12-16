@@ -1,56 +1,55 @@
 # Practise with <mark class="mark">exactly the material</mark> that will come up
 
-Your AI assistant turns the worksheets into an app to practise with — **with nothing to install and no GitHub account required**. Copy this sentence into ChatGPT, Claude, Gemini or your coding assistant:
+Your AI assistant turns the worksheets into an app to practise with — **with nothing to install and no GitHub account required**. All you need is an AI chat, such as ChatGPT, Claude or Gemini. Copy this sentence into it:
 
 <pre id="assistant"><code>Read https://lernapps.net/practice/llms.txt and help me make an app to practise for &lt;occasion&gt;.</code></pre>
 
 For example: “for my daughter's maths test next week” or “for a cover lesson in English, year 7”.
 
-<ol class="steps" id="steps">
+<div class="motive">
+  <div>
+    <h2>What it looks like</h2>
+    <p>Photos of the worksheets become an app with explanations, figures and exercises in minutes. You practise with it on a phone or tablet.</p>
+    <p><a href="https://lernapps.net/practice/i/19/">Try the RE example (in German) →</a></p>
+  </div>
+  <a href="https://lernapps.net/practice/i/19/"><img src="../example/card-result.webp" alt="Three pages of the finished app on a phone: self-check, redrawn floor plan of a synagogue, an exercise." width="720" height="540"></a>
+</div>
+
+## How it works {#steps}
+
+<ol class="steps">
   <li>
-    <h2>Set the scope</h2>
+    <div class="step-body">
+      <h3>Set the scope</h3>
+      <p>Send photos of the worksheets, plus subject, year and what will come up. Your assistant then knows what to cover.</p>
+    </div>
     <a href="https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY"><img src="../example/card-conversation.webp" alt="Part of the conversation, in German: the father gives five photos and writes “year 6, Protestant RE, Judaism”; Claude asks about the letters in the floor plan." width="720" height="540"></a>
-    <p>Photos of the worksheets, plus subject, year and what will come up.</p>
   </li>
   <li>
-    <h2>Your assistant builds the app ZIP</h2>
-    <p>Explanations, figures and exercises, made for exactly this material, in a few minutes.</p>
+    <div class="step-body">
+      <h3>Your assistant builds the app ZIP</h3>
+      <p>Explanations, figures and exercises, made for exactly this material, in a few minutes.</p>
+      <div class="hinweis">
+        <p><strong>Your chat cannot fetch the guide?</strong> The starter kit holds the procedure, the rules and the check. Upload it together with your photos. <a href="../agent/lernapps-practice-kit.zip"><strong>Download the starter kit</strong></a></p>
+      </div>
+    </div>
+  </li>
+  <li class="step-main">
+    <div class="step-body">
+      <h3>Practise right away, private or offline</h3>
+      <p>You practise at once in the browser. Save the app or hand it to a tablet as a single HTML file.</p>
+      <p><a class="btn-case" href="open/">Open the app ZIP</a> Everything stays private on your device.</p>
+    </div>
   </li>
   <li>
-    <h2>Practise right away — private or offline</h2>
-    <a href="https://lernapps.net/practice/i/19/"><img src="../example/card-result.webp" alt="Three pages of the finished app on a phone: self-check, redrawn floor plan of a synagogue, an exercise." width="720" height="540"></a>
-    <p><a href="open/">Open in your browser</a>, save locally or export as a single HTML file for a tablet. <a href="https://lernapps.net/practice/i/19/">Try the RE example (in German) →</a></p>
+    <div class="step-body">
+      <h3>Share it with your class</h3>
+      <p>You pass the single HTML file on to your class. Everyone practises with it, no account needed.</p>
+      <p><a class="btn-case btn-quiet" href="https://www.lernapp.it/">To lernapp.it →</a> You can share such exports with your class there.</p>
+      <p class="more-note"><strong>Should the exercise become a lasting app?</strong> Then use it as the basis for a learning app. <a href="https://lernapps.net/tooling/">How it works →</a></p>
+    </div>
   </li>
 </ol>
-
-## Does it not work as above? {#fallback}
-
-<div class="cases">
-  <div class="case">
-    <h3>Your chat cannot fetch web pages</h3>
-    <p>The starter kit holds the procedure, the rules and the check. You upload it together with your photos.</p>
-    <p><a class="btn-case" href="../agent/lernapps-practice-kit.zip">Download the starter kit</a> <a href="agent/">What is in it →</a></p>
-  </div>
-  <div class="case">
-    <h3>You already have an app ZIP</h3>
-    <p>The practice app opens in your browser. You drop the ZIP there. The browser saves the app; you can download it as a single offline HTML file.</p>
-    <p><a class="btn-case" href="open/">Open the app ZIP</a></p>
-  </div>
-  <div class="case">
-    <h3>You want to make the app public</h3>
-    <p>For that you need a coding environment (or <a href="codespaces/">Codespaces</a>) and a free GitHub account.</p>
-    <p><a href="submit/">Submitting step by step →</a></p>
-  </div>
-</div>
-
-<div class="hinweis">
-<p><strong>Private for as long as you like.</strong> When you open an app locally in the browser, content and app stay on your device. Only what you choose to submit becomes public. <a href="https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY">See a real conversation</a> · <a href="privacy/">Privacy</a></p>
-</div>
-
-<details class="more" id="needs">
-<summary>What do I need?</summary>
-<p>An AI chat, such as ChatGPT, Claude or Gemini, in the browser or as an app. Nothing else.</p>
-</details>
 
 <details class="more">
 <summary>For maintainers</summary>
