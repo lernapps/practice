@@ -38,15 +38,14 @@ Zum Beispiel: „für die Mathearbeit nächste Woche“ oder „für eine Vertre
     <div class="step-body">
       <h3>Direkt üben, privat oder offline</h3>
       <p>Du übst sofort im Browser. Speichere die App oder gib sie als einzelne HTML-Datei aufs Tablet.</p>
-      <p><a class="btn-case" href="open/">App-ZIP öffnen</a> Alles bleibt privat auf deinem Gerät.</p>
+      <a class="dropzone" href="open/"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="dz-text"><strong>Du hast das App-ZIP?</strong> Die App startet sofort im Browser.</span><span class="btn-case">App-ZIP öffnen</span></a>
     </div>
   </li>
   <li>
     <div class="step-body">
       <h3>Mit der Klasse teilen</h3>
-      <p>Die einzelne HTML-Datei gibst du an deine Klasse weiter. Alle üben damit, ohne Konto.</p>
-      <p><a class="btn-case btn-quiet" href="https://www.lernapp.it/">Zu lernapp.it →</a> Dort teilst du solche Exporte mit der Klasse.</p>
-      <p class="more-note"><strong>Soll aus der Übung eine dauerhafte App werden?</strong> Dann nutze sie als Grundlage für eine Lern-App. <a href="https://lernapps.net/tooling/">Wie das geht →</a></p>
+      <p>Die einzelne HTML-Datei gibst du an deine Klasse weiter. Alle üben damit, ohne Konto. Solche Exporte teilst du auf <a href="https://www.lernapp.it/">lernapp.it</a>.</p>
+      <p>Soll aus der Übung eine dauerhafte App werden? Nutze sie als Grundlage für eine Lern-App. <a href="https://lernapps.net/tooling/">Wie das geht →</a></p>
     </div>
   </li>
 </ol>
