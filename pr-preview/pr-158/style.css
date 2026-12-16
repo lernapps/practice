@@ -28,8 +28,12 @@ img { max-width: 100%; height: auto; }
 .steps img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border: 1px solid var(--la-line); border-radius: 0.75rem; background: #0f172a; }
 .steps .hinweis { margin: 0.9rem 0 0; }
 .steps .hinweis p { color: inherit; margin: 0; }
-.more-note { margin-top: 1rem !important; padding-top: 0.9rem; border-top: 1px solid var(--la-line); }
 .btn-case { display: inline-block; margin: 0 0.75rem 0.25rem 0; padding: 0.5rem 1rem; min-height: 44px; box-sizing: border-box; line-height: 1.6; border: 2px solid var(--la-button); border-radius: var(--la-radius); font-weight: 700; text-decoration: none; }
+.dropzone { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: center; margin-top: 1rem; padding: 1.5rem; border: 3px dashed var(--la-button); border-radius: 1rem; background: var(--la-bg); color: var(--la-text); text-decoration: none; }
+.dropzone svg { flex: none; color: var(--la-link); }
+.dz-text { flex: 1 1 14rem; min-width: 0; line-height: 1.5; }
+.dz-text strong { display: block; font-size: 1.25rem; line-height: 1.25; }
+.dropzone .btn-case { margin: 0; padding: 0.7rem 1.75rem; font-size: 1.1rem; }
 .step-main .btn-case { background: var(--la-button); color: var(--la-on-button); }
 .step-main .btn-case:hover { background: var(--la-button-hover); }
 .hinweis { margin: 1.5rem 0; padding: 0.9rem 1.1rem; border: 1px solid var(--la-line); border-left: 4px solid var(--la-accent); border-radius: var(--la-radius); background: var(--la-surface); }
