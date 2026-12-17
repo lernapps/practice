@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Your AI assistant turns the worksheets into an app to practise with — with nothing to install and no GitHub account required. All you need is an AI chat, such as ChatGPT, Claude or Gemini. Copy this sentence into it:">
+  <title>Practise with exactly the material that will come up – lernapps.net</title>
+  <link rel="stylesheet" href="/practice/pr-preview/pr-163/lernapps-page.css">
+  <link rel="stylesheet" href="/practice/pr-preview/pr-163/style.css">
+<!-- lernapps-frame -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/practice/pr-preview/pr-163/lernapps-tokens.css">
+<link rel="stylesheet" href="/practice/pr-preview/pr-163/lernapps-frame.css">
+<link rel="alternate" hreflang="en" href="/practice/pr-preview/pr-163/en/">
+<link rel="alternate" hreflang="de" href="/practice/pr-preview/pr-163/">
+<script>(() => {
+  const key = "lernapps-lang", here = "en", pages = {"de":"/practice/pr-preview/pr-163/"};
+  const known = ["de","en"];
+  const browser = (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => known.includes(l));
+  let chosen = null;
+  try { chosen = localStorage.getItem(key); } catch {}
+  const wanted = known.includes(chosen) ? chosen : browser;
+  if (wanted && wanted !== here && pages[wanted] && !/bot|crawl|spider|slurp/i.test(navigator.userAgent)) {
+    location.replace(pages[wanted] + location.search + location.hash);
+    return;
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-la-lang]");
+    if (!a) return;
+    try { a.dataset.laLang === browser ? localStorage.removeItem(key) : localStorage.setItem(key, a.dataset.laLang); } catch {}
+  });
+})();</script>
+</head>
+<body>
+<a class="la-skip" href="#main-content" lang="en">Skip to content</a>
+<p class="la-preview" lang="en">Preview of a change. The real page: <a href="https://lernapps.net/practice/en/">lernapps.net/practice/en/</a></p><header class="la-header" lang="en">
+  <div class="la-header__inner">
+    <a class="la-brand" href="/en/" aria-label="lernapps.net – home page"><img src="/brand/mark-plain.svg" alt=""><span>lernapps<span class="la-brand__tld">.net</span></span></a>
+    <nav class="la-nav la-nav--bar" aria-label="Main navigation"><ul><li><a href="/apps/en/">Catalog</a></li><li><a href="/practice/pr-preview/pr-163/en/" aria-current="page">Practise</a></li><li><a href="/apps/en/build/">Build an app</a></li><li><a href="/tooling/en/">Tooling</a></li><li><a href="/en/tutor/">Tutor</a></li><li><a href="/en/features/">Features</a></li><li><a href="/docs/en/">Platform</a></li><li><a href="/en/join/">Get involved</a></li><li class="la-lang"><a href="/practice/pr-preview/pr-163/" hreflang="de" lang="de" data-la-lang="de" aria-label="Sprache: Deutsch">Deutsch</a></li></ul></nav>
+    <details class="la-menu"><summary>Menu</summary><nav class="la-nav la-nav--menu" aria-label="Main navigation"><div class="la-menu__group"><p class="la-menu__title" id="la-menu-0">For learners</p><ul aria-labelledby="la-menu-0"><li><a href="/apps/en/">App catalog</a></li><li><a href="/practice/pr-preview/pr-163/en/" aria-current="page">Practise for a test</a></li></ul></div><div class="la-menu__group"><p class="la-menu__title" id="la-menu-1">For makers</p><ul aria-labelledby="la-menu-1"><li><a href="/apps/en/build/">Build an app</a></li><li><a href="/tooling/en/">Tooling</a></li></ul></div><div class="la-menu__group"><p class="la-menu__title" id="la-menu-2">Understand and join in</p><ul aria-labelledby="la-menu-2"><li><a href="/en/tutor/">Tutor</a></li><li><a href="/en/features/">Features</a></li><li><a href="/docs/en/">Platform</a></li><li><a href="/en/join/">Get involved</a></li></ul></div><ul class="la-menu__lang"><li class="la-lang"><a href="/practice/pr-preview/pr-163/" hreflang="de" lang="de" data-la-lang="de" aria-label="Sprache: Deutsch">Deutsch</a></li></ul></nav></details>
+  </div>
+</header>
+  <main id="main-content" tabindex="-1">
+<h1>Practise with <mark class="mark">exactly the material</mark> that will come up</h1>
+<p>Your AI assistant turns the worksheets into an app to practise with — <strong>with nothing to install and no GitHub account required</strong>. All you need is an AI chat, such as ChatGPT, Claude or Gemini. Copy this sentence into it:</p>
+<pre id="assistant"><code>Read https://lernapps.net/practice/llms.txt and help me make an app to practise for &lt;occasion&gt;.</code></pre><p>For example: “for my daughter&#39;s maths test next week” or “for a cover lesson in English, year 7”.</p>
+<div class="motive">
+  <div>
+    <h2>What it looks like</h2>
+    <p>Photos of the worksheets become an app with explanations, figures and exercises in minutes. You practise with it on a phone or tablet.</p>
+    <p><a href="https://lernapps.net/practice/i/19/">Try the RE example (in German) →</a></p>
+  </div>
+  <a href="https://lernapps.net/practice/i/19/"><img src="../example/card-result.webp" alt="Three pages of the finished app on a phone: self-check, redrawn floor plan of a synagogue, an exercise." width="720" height="540"></a>
+</div><h2 id="steps">How it works</h2>
+<ol class="steps">
+  <li>
+    <div class="step-body">
+      <h3>Set the scope</h3>
+      <p>Send photos of the worksheets, plus subject, year and what will come up. Your assistant then knows what to cover.</p>
+    </div>
+    <a href="https://claude.ai/code/cshk_016NmpwdFN1zQTE4S4W9Mu3XYRYcNBKLgoHcMwkR1dQpfY"><img src="../example/card-conversation.webp" alt="Part of the conversation, in German: the father gives five photos and writes “year 6, Protestant RE, Judaism”; Claude asks about the letters in the floor plan." width="720" height="540"></a>
+  </li>
+  <li>
+    <div class="step-body">
+      <h3>Your assistant builds the app ZIP</h3>
+      <p>Explanations, figures and exercises, made for exactly this material, in a few minutes.</p>
+      <div class="hinweis">
+        <p><strong>Your chat cannot fetch the guide?</strong> The starter kit holds the procedure, the rules and the check. Upload it together with your photos. <a href="../agent/lernapps-practice-kit.zip"><strong>Download the starter kit</strong></a></p>
+      </div>
+    </div>
+  </li>
+  <li class="step-main">
+    <div class="step-body">
+      <h3>Practise right away, private or offline</h3>
+      <p>You practise at once in the browser. Save the app or hand it to a tablet as a single HTML file.</p>
+      <a class="dropzone" href="open/"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="dz-text"><strong>Got the app ZIP?</strong> The app starts at once in your browser.</span><span class="btn-case">Open the app ZIP</span></a>
+    </div>
+  </li>
+  <li>
+    <div class="step-body">
+      <h3>Share it with your class</h3>
+      <p>You pass the single HTML file on to your class. Everyone practises with it, no account needed. You can share such exports at <a href="https://www.lernapp.it/">lernapp.it</a>.</p>
+      <p>Should the exercise become a lasting app? Use it as the basis for a learning app. <a href="https://lernapps.net/tooling/">How it works →</a></p>
+    </div>
+  </li>
+</ol><details class="more">
+<summary>For maintainers</summary>
+<p><a href="operations/">Operations</a> · <a href="checks/">Checks</a> · <a href="evaluation/">Evaluating the guide</a> · <a href="architecture/">Architecture</a></p>
+</details>
+  </main>
+<footer class="la-footer" lang="en">
+  <div class="la-footer__inner">
+    <p>lernapps.net is free and has no ads. It lives on your thanks.</p>
+    <nav aria-label="Footer"><ul><li><a href="/en/privacy/">Privacy</a></li><li><a href="/en/imprint/">Imprint</a></li><li><a href="/docs/en/platform-design/">Platform design</a></li><li><a href="https://github.com/lernapps/practice">Source code</a></li></ul></nav>
+  </div>
+</footer>
+</body>
+</html>
